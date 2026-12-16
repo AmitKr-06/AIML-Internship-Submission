@@ -289,3 +289,8 @@ Thumbs.db
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Local backups and experimental outputs
+/configs/input_gate_contract.before_repair.json
+/models/fraud/experiments/
+/reports/utils_test/
