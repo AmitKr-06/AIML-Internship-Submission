@@ -56,27 +56,32 @@ The project combines independently evaluated machine-learning components into an
 ## Key Features
 
 ### AI-powered damage assessment
+
 - Classifies vehicle images as damaged or whole.
 - Detects visible damage categories using YOLOv8.
 - Extracts detection-based features for downstream severity assessment.
 - Produces indicative severity and repair-cost estimates.
 
 ### Fraud-risk screening
+
 - Uses claim-related features to estimate suspicious-claim risk.
 - Provides risk signals to support further investigation.
 - Keeps fraud predictions advisory rather than treating them as proof of fraud.
 
 ### Explainable AI
+
 - Generates Grad-CAM visualizations for image classification.
 - Displays detection results and damage bounding boxes.
 - Communicates the distinction between classifier explanations and actual damage localization.
 
 ### Adjuster decision platform
+
 - Supports claim assessment and review workflows.
 - Allows authorized users to record review decisions and overrides.
 - Maintains audit records for relevant application actions.
 
 ### Application and infrastructure
+
 - FastAPI backend.
 - React-based frontend.
 - PostgreSQL persistence.
@@ -84,50 +89,119 @@ The project combines independently evaluated machine-learning components into an
 - Docker-based deployment.
 - Structured application logging and Prometheus metrics.
 
+---
+
 ## System Architecture
 
-```text
-                 Adjuster / Administrator
-                           |
-                           v
-                 React Web Dashboard
-                           |
-                           v
-                    FastAPI Backend
-                           |
-             +-------------+-------------+
-             |             |             |
-             v             v             v
-       PostgreSQL     Image Upload    Authentication
-             |             |
-             |             v
-             |       Assessment Pipeline
-             |             |
-             |     +-------+--------+
-             |     |       |        |
-             |     v       v        v
-             |  Damage  YOLOv8   Fraud-Risk
-             |  Class.  Detection Screening
-             |     |       |        |
-             |     +-------+--------+
-             |             |
-             |             v
-             |       Severity & Cost
-             |          Estimates
-             |             |
-             +-------------+
-                           |
-                           v
-                  Assessment Results
-                           |
-                           v
-                  Human Adjuster Review
-                           |
-                           v
-                    Audit Records
+The following architecture illustrates the complete InsureClaim Vision workflow, from vehicle image submission and AI-powered assessment to database persistence and final human adjuster review.
+
+```mermaid
+flowchart TD
+
+    A["Motor Insurance Claim<br/>Vehicle Damage Images"] --> B["React Web Dashboard"]
+
+    B --> C["FastAPI Backend"]
+
+    C --> D["Authentication & Authorization<br/>JWT + Role-Based Access"]
+
+    D --> E["Claim & Image Validation"]
+
+    E --> F["AI-Powered Assessment Pipeline"]
+
+    F --> G["Vehicle Damage Classification<br/>ResNet18"]
+
+    F --> H["Vehicle Damage Detection<br/>YOLOv8s"]
+
+    F --> I["Fraud-Risk Screening<br/>LightGBM"]
+
+    G --> J["Damage Assessment Results"]
+
+    H --> J
+
+    J --> K["Severity & Repair-Cost Estimation<br/>CatBoost / Exploratory Severity Model"]
+
+    G --> L["Explainable AI<br/>Grad-CAM"]
+
+    H --> L
+
+    I --> M["Fraud-Risk Assessment"]
+
+    K --> N["Integrated Claim Assessment"]
+
+    L --> N
+
+    M --> N
+
+    N --> O[("PostgreSQL Database")]
+
+    O --> P["Human Adjuster Review"]
+
+    P --> Q{"Adjuster Decision"}
+
+    Q --> R["Record Decision / Override"]
+
+    R --> S["Audit Trail & Claim Records"]
+
+    S --> O
+
+    O --> T["Assessment Results<br/>React Dashboard"]
+
+    classDef input fill:#263746,stroke:#90a4ae,color:#ffffff
+    classDef backend fill:#174b70,stroke:#64b5f6,color:#ffffff
+    classDef ml fill:#244d3b,stroke:#81c784,color:#ffffff
+    classDef database fill:#59452a,stroke:#ffcc80,color:#ffffff
+    classDef human fill:#583b65,stroke:#ce93d8,color:#ffffff
+
+    class A,B input
+    class C,D,E backend
+    class F,G,H,I,J,K,L,M,N ml
+    class O,S database
+    class P,Q,R,T human
 ```
 
+### Architecture Overview
+
 The architecture separates model inference, application APIs, persistence, and user-facing workflows.
+
+**1. Input Layer**
+
+The adjuster submits a motor insurance claim along with vehicle damage images through the React web dashboard.
+
+**2. Backend Layer**
+
+FastAPI manages incoming requests, authentication, authorization, claim processing, and image validation.
+
+**3. AI Assessment Layer**
+
+The assessment pipeline combines multiple independently developed machine-learning components:
+
+- ResNet18: Classifies vehicle images as damaged or whole.
+- YOLOv8s: Detects and localizes six vehicle damage categories.
+- LightGBM: Generates an advisory fraud-risk score.
+
+**4. Severity and Cost Estimation**
+
+Detection-derived features are passed to downstream models for binary damage-risk estimation, exploratory severity classification, and indicative repair-cost calculations.
+
+**5. Explainability Layer**
+
+Grad-CAM visualizations help explain which image regions influenced the damage classification model. YOLOv8s bounding boxes provide separate damage-localization evidence.
+
+**6. Database Layer**
+
+PostgreSQL stores application information, including claims, assessment records, adjuster reviews, overrides, and audit events.
+
+**7. Human Review Layer**
+
+Authorized adjusters examine the AI-generated assessment and record their decisions or overrides.
+
+**8. Dashboard Layer**
+
+The React dashboard presents claim information, AI assessment results, and review information to authorized application users.
+
+> **Human-in-the-loop principle:** AI provides recommendations and supporting evidence. Authorized human adjusters remain responsible for final insurance claim decisions.
+
+---
 
 ## End-to-End Workflow
 
@@ -195,6 +269,7 @@ Detection outputs include bounding boxes, class labels, and confidence scores.
 Detection-derived features are used for downstream severity and cost estimation.
 
 The system includes:
+
 - Binary damage-risk estimation.
 - Exploratory three-class severity classification.
 - Indicative repair-cost calculations using illustrative cost assumptions.
@@ -212,6 +287,8 @@ The model is intended to prioritize further investigation, not establish fraud o
 Grad-CAM is used to visualize regions that influenced the damage classifier.
 
 **Grad-CAM highlights classifier-influential regions. It does not independently identify or localize actual vehicle damage.**
+
+---
 
 ## Model Evaluation Results
 
@@ -331,6 +408,8 @@ When running through Docker Compose, open:
 ```text
 http://localhost:8000/ui/
 ```
+
+---
 
 ## Project Setup
 
