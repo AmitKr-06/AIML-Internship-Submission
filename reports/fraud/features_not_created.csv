@@ -1,0 +1,3 @@
+feature,reason
+policy age,No policy start date or tenure column in the dataset
+Deductible 500 x AddressChange 2 to 3 years flag,Hand-picked from fraud rates on all rows; revisit after the split

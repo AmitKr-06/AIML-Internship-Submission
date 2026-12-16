@@ -1,0 +1,232 @@
+[
+  {
+    "title": "Highest-risk claim",
+    "test_row": 1527,
+    "fraud_probability": 0.859684,
+    "baseline_probability": 0.014762,
+    "review_threshold": 0.1,
+    "above_review_threshold": true,
+    "actual_fraud_label": 1,
+    "factors": [
+      {
+        "feature": "AddressChange_Claim",
+        "value": "2 to 3 years",
+        "effect": "raises",
+        "odds_multiplier": 11.12,
+        "shap_log_odds": 2.409
+      },
+      {
+        "feature": "Deductible",
+        "value": "500",
+        "effect": "raises",
+        "odds_multiplier": 10.42,
+        "shap_log_odds": 2.344
+      },
+      {
+        "feature": "PolicyType",
+        "value": "Sedan - All Perils",
+        "effect": "raises",
+        "odds_multiplier": 2.62,
+        "shap_log_odds": 0.963
+      },
+      {
+        "feature": "AgeOfPolicyHolder",
+        "value": "36 to 40",
+        "effect": "raises",
+        "odds_multiplier": 2.38,
+        "shap_log_odds": 0.866
+      },
+      {
+        "feature": "Fault",
+        "value": "Third Party",
+        "effect": "lowers",
+        "odds_multiplier": 1.57,
+        "shap_log_odds": -0.453
+      }
+    ]
+  },
+  {
+    "title": "Lowest-risk claim",
+    "test_row": 1359,
+    "fraud_probability": 0.000172,
+    "baseline_probability": 0.014762,
+    "review_threshold": 0.1,
+    "above_review_threshold": false,
+    "actual_fraud_label": 0,
+    "factors": [
+      {
+        "feature": "Fault",
+        "value": "Third Party",
+        "effect": "lowers",
+        "odds_multiplier": 24.59,
+        "shap_log_odds": -3.202
+      },
+      {
+        "feature": "AgeOfPolicyHolder",
+        "value": "41 to 50",
+        "effect": "lowers",
+        "odds_multiplier": 1.83,
+        "shap_log_odds": -0.602
+      },
+      {
+        "feature": "PolicyType",
+        "value": "Sedan - All Perils",
+        "effect": "raises",
+        "odds_multiplier": 1.42,
+        "shap_log_odds": 0.354
+      },
+      {
+        "feature": "Month",
+        "value": "Sep",
+        "effect": "lowers",
+        "odds_multiplier": 1.38,
+        "shap_log_odds": -0.323
+      },
+      {
+        "feature": "vehicle_age_num",
+        "value": "8",
+        "effect": "lowers",
+        "odds_multiplier": 1.28,
+        "shap_log_odds": -0.248
+      }
+    ]
+  },
+  {
+    "title": "Claim just above the review threshold",
+    "test_row": 2026,
+    "fraud_probability": 0.100019,
+    "baseline_probability": 0.014762,
+    "review_threshold": 0.1,
+    "above_review_threshold": true,
+    "actual_fraud_label": 0,
+    "factors": [
+      {
+        "feature": "Fault",
+        "value": "Policy Holder",
+        "effect": "raises",
+        "odds_multiplier": 3.52,
+        "shap_log_odds": 1.259
+      },
+      {
+        "feature": "PolicyType",
+        "value": "Sedan - Collision",
+        "effect": "raises",
+        "odds_multiplier": 1.72,
+        "shap_log_odds": 0.544
+      },
+      {
+        "feature": "AgeOfPolicyHolder",
+        "value": "36 to 40",
+        "effect": "raises",
+        "odds_multiplier": 1.34,
+        "shap_log_odds": 0.293
+      },
+      {
+        "feature": "Make",
+        "value": "Pontiac",
+        "effect": "lowers",
+        "odds_multiplier": 1.12,
+        "shap_log_odds": -0.116
+      },
+      {
+        "feature": "Month",
+        "value": "Aug",
+        "effect": "raises",
+        "odds_multiplier": 1.09,
+        "shap_log_odds": 0.082
+      }
+    ]
+  },
+  {
+    "title": "Missed fraud below threshold",
+    "test_row": 310,
+    "fraud_probability": 0.099482,
+    "baseline_probability": 0.014762,
+    "review_threshold": 0.1,
+    "above_review_threshold": false,
+    "actual_fraud_label": 1,
+    "factors": [
+      {
+        "feature": "Fault",
+        "value": "Policy Holder",
+        "effect": "raises",
+        "odds_multiplier": 4.09,
+        "shap_log_odds": 1.408
+      },
+      {
+        "feature": "PolicyType",
+        "value": "Sedan - All Perils",
+        "effect": "raises",
+        "odds_multiplier": 2.15,
+        "shap_log_odds": 0.767
+      },
+      {
+        "feature": "Month",
+        "value": "Mar",
+        "effect": "raises",
+        "odds_multiplier": 1.31,
+        "shap_log_odds": 0.273
+      },
+      {
+        "feature": "vehicle_age_num",
+        "value": "8",
+        "effect": "lowers",
+        "odds_multiplier": 1.24,
+        "shap_log_odds": -0.217
+      },
+      {
+        "feature": "Make",
+        "value": "Pontiac",
+        "effect": "lowers",
+        "odds_multiplier": 1.17,
+        "shap_log_odds": -0.161
+      }
+    ]
+  },
+  {
+    "title": "False alarm",
+    "test_row": 478,
+    "fraud_probability": 0.527817,
+    "baseline_probability": 0.014762,
+    "review_threshold": 0.1,
+    "above_review_threshold": true,
+    "actual_fraud_label": 0,
+    "factors": [
+      {
+        "feature": "PolicyType",
+        "value": "Sport - Collision",
+        "effect": "raises",
+        "odds_multiplier": 5.98,
+        "shap_log_odds": 1.788
+      },
+      {
+        "feature": "Fault",
+        "value": "Policy Holder",
+        "effect": "raises",
+        "odds_multiplier": 4.31,
+        "shap_log_odds": 1.462
+      },
+      {
+        "feature": "AgeOfPolicyHolder",
+        "value": "16 to 17",
+        "effect": "raises",
+        "odds_multiplier": 1.99,
+        "shap_log_odds": 0.686
+      },
+      {
+        "feature": "Month",
+        "value": "Mar",
+        "effect": "raises",
+        "odds_multiplier": 1.39,
+        "shap_log_odds": 0.33
+      },
+      {
+        "feature": "WeekOfMonth",
+        "value": "4",
+        "effect": "raises",
+        "odds_multiplier": 1.24,
+        "shap_log_odds": 0.214
+      }
+    ]
+  }
+]

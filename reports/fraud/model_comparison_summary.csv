@@ -1,0 +1,5 @@
+model,PR_AUC,PR_AUC_95CI,ROC_AUC,fraud_precision,fraud_recall,fraud_F1,claims_flagged,frauds_in_top10pct,fit_seconds,predict_seconds_2313_rows,file_MB
+LogReg,0.159,"(np.float64(0.124), np.float64(0.205))",0.804,0.1613,0.5036,0.2443,434,36,0.13,0.008,0.01
+RandomForest,0.226,"(np.float64(0.17), np.float64(0.287))",0.808,0.1708,0.446,0.247,363,46,0.68,0.068,23.71
+XGBoost,0.25,"(np.float64(0.184), np.float64(0.317))",0.829,0.1773,0.518,0.2642,406,48,0.3,0.014,0.73
+LightGBM,0.239,"(np.float64(0.181), np.float64(0.304))",0.822,0.2044,0.3309,0.2527,225,49,0.27,0.017,0.47

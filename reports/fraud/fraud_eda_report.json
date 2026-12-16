@@ -1,0 +1,108 @@
+{
+  "fraud_cases": 923,
+  "legitimate_cases": 14497,
+  "fraud_percent": 5.99,
+  "top_cramers_v": {
+    "PolicyType": 0.168,
+    "BasePolicy": 0.162,
+    "VehicleCategory": 0.137,
+    "Fault": 0.131,
+    "AddressChange_Claim": 0.082,
+    "VehiclePrice": 0.066,
+    "Make": 0.062,
+    "PastNumberOfClaims": 0.059,
+    "MonthClaimed": 0.052,
+    "AgeOfPolicyHolder": 0.046
+  },
+  "numeric_corr_with_target": {
+    "Age": -0.0297,
+    "Deductible": 0.0173,
+    "DriverRating": 0.0073,
+    "RepNumber": -0.0076,
+    "WeekOfMonth": -0.0119,
+    "WeekOfMonthClaimed": -0.0058,
+    "Year": -0.0248
+  },
+  "top_high_risk_segments": [
+    {
+      "value": 500,
+      "claims": 263,
+      "fraud_cases": 47,
+      "fraud_rate": 0.179,
+      "lift": 2.986,
+      "feature": "Deductible"
+    },
+    {
+      "value": "2 to 3 years",
+      "claims": 291,
+      "fraud_cases": 51,
+      "fraud_rate": 0.175,
+      "lift": 2.928,
+      "feature": "AddressChange_Claim"
+    },
+    {
+      "value": "21 to 25",
+      "claims": 108,
+      "fraud_cases": 16,
+      "fraud_rate": 0.148,
+      "lift": 2.475,
+      "feature": "AgeOfPolicyHolder"
+    },
+    {
+      "value": "Sport - Collision",
+      "claims": 348,
+      "fraud_cases": 48,
+      "fraud_rate": 0.138,
+      "lift": 2.304,
+      "feature": "PolicyType"
+    },
+    {
+      "value": "Accura",
+      "claims": 472,
+      "fraud_cases": 59,
+      "fraud_rate": 0.125,
+      "lift": 2.088,
+      "feature": "Make"
+    },
+    {
+      "value": "Utility - All Perils",
+      "claims": 340,
+      "fraud_cases": 41,
+      "fraud_rate": 0.121,
+      "lift": 2.015,
+      "feature": "PolicyType"
+    },
+    {
+      "value": "Utility",
+      "claims": 391,
+      "fraud_cases": 44,
+      "fraud_rate": 0.113,
+      "lift": 1.88,
+      "feature": "VehicleCategory"
+    },
+    {
+      "value": "Saab",
+      "claims": 108,
+      "fraud_cases": 11,
+      "fraud_rate": 0.102,
+      "lift": 1.702,
+      "feature": "Make"
+    },
+    {
+      "value": "All Perils",
+      "claims": 4449,
+      "fraud_cases": 452,
+      "fraud_rate": 0.102,
+      "lift": 1.697,
+      "feature": "BasePolicy"
+    },
+    {
+      "value": "Sedan - All Perils",
+      "claims": 4087,
+      "fraud_cases": 411,
+      "fraud_rate": 0.101,
+      "lift": 1.68,
+      "feature": "PolicyType"
+    }
+  ]
+}

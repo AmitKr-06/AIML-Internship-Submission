@@ -1,0 +1,14 @@
+feature,available_at_assessment,decision,reason
+PolicyNumber,identifier,EXCLUDE,"Sequential row ID; blocks align exactly with Year, so it would leak time position"
+Year,known,REVIEW (lean exclude),Fraud rate falls 6.7% to 5.2% over 1994 to 1996; new claims will have unseen years. Test in Stage 6
+Age,known,"REVIEW (candidate, finer resolution)",AgeOfPolicyHolder is a deterministic recoding of Age with shifted labels; Age = 0 marks the whole 16 to 17 band
+AgeOfPolicyHolder,known,KEEP (primary age column),"Complete, no placeholders; same information as Age at lower resolution. Confirm label meaning with data owner"
+RepNumber,unclear,REVIEW (lean exclude),Single-feature AUC 0.506; assignment may happen after submission
+Fault,unclear,KEEP (confirm timing),96% of fraud is policy-holder-at-fault; fault is often decided during claim handling
+NumberOfSuppliments,likely after submission,REVIEW,AUC 0.527; supplements are usually added after the original claim
+PolicyType,known,KEEP ONE of the 3 policy columns,Determines BasePolicy and VehicleCategory (V = 1.0). Choose representation in Stage 6
+BasePolicy,known,REVIEW (redundant),Equals the suffix of PolicyType
+VehicleCategory,known,REVIEW (redundant),Fully determined by PolicyType; all Sedan - Liability claims are labelled Sport
+Days_Policy_Accident,known,KEEP (weak),"98.9% 'more than 30', near-constant"
+Days_Policy_Claim,known,KEEP (weak),"99.5% 'more than 30', near-constant"
+MonthClaimed / WeekOfMonthClaimed / DayOfWeekClaimed,known at submission,KEEP,Used to derive claim reporting delay in Stage 5

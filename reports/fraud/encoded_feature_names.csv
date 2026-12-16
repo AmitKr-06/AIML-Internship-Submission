@@ -1,0 +1,60 @@
+encoded_feature
+num__WeekOfMonth
+num__vehicle_age_num
+cat__Month_Apr
+cat__Month_Aug
+cat__Month_Dec
+cat__Month_Feb
+cat__Month_Jan
+cat__Month_Jul
+cat__Month_Jun
+cat__Month_Mar
+cat__Month_May
+cat__Month_Nov
+cat__Month_Oct
+cat__Month_Sep
+cat__Make_Acura
+cat__Make_Chevrolet
+cat__Make_Dodge
+cat__Make_Ford
+cat__Make_Honda
+cat__Make_Mazda
+cat__Make_Mercury
+cat__Make_Nissan
+cat__Make_Pontiac
+cat__Make_Saab
+cat__Make_Saturn
+cat__Make_Toyota
+cat__Make_VW
+cat__Make_infrequent_sklearn
+cat__Fault_Policy Holder
+cat__Fault_Third Party
+cat__PolicyType_Sedan - All Perils
+cat__PolicyType_Sedan - Collision
+cat__PolicyType_Sedan - Liability
+cat__PolicyType_Sport - Collision
+cat__PolicyType_Utility - All Perils
+cat__PolicyType_Utility - Collision
+cat__PolicyType_infrequent_sklearn
+cat__Deductible_400
+cat__Deductible_500
+cat__Deductible_700
+cat__Deductible_infrequent_sklearn
+cat__AgeOfPolicyHolder_16 to 17
+cat__AgeOfPolicyHolder_21 to 25
+cat__AgeOfPolicyHolder_26 to 30
+cat__AgeOfPolicyHolder_31 to 35
+cat__AgeOfPolicyHolder_36 to 40
+cat__AgeOfPolicyHolder_41 to 50
+cat__AgeOfPolicyHolder_51 to 65
+cat__AgeOfPolicyHolder_over 65
+cat__AgeOfPolicyHolder_infrequent_sklearn
+cat__NumberOfSuppliments_1 to 2
+cat__NumberOfSuppliments_3 to 5
+cat__NumberOfSuppliments_more than 5
+cat__NumberOfSuppliments_none
+cat__AddressChange_Claim_1 year
+cat__AddressChange_Claim_2 to 3 years
+cat__AddressChange_Claim_4 to 8 years
+cat__AddressChange_Claim_no change
+cat__AddressChange_Claim_infrequent_sklearn

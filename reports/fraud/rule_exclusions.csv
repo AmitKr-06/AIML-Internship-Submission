@@ -1,0 +1,4 @@
+feature,reason
+PolicyNumber,identifier; sequential and aligned with Year
+Year,"calendar period, not a claim characteristic; future claims will carry unseen years"
+MonthClaimed,exactly determined by Month + report_delay_months

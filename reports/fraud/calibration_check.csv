@@ -1,0 +1,13 @@
+model,method,probabilities,Brier,mean_pred,max_prob,PR_AUC
+LogReg,none,raw,0.0532,0.0613,0.623,0.1587
+LogReg,none,isotonic,0.0527,0.0611,0.24,0.1476
+LogReg,none,Platt,0.0531,0.0613,0.593,0.1587
+RandomForest,none,raw,0.0518,0.0633,0.816,0.2263
+RandomForest,none,isotonic,0.0511,0.0623,1.0,0.2119
+RandomForest,none,Platt,0.0513,0.062,0.6,0.2263
+XGBoost,weight x15.7,raw,0.1726,0.3208,0.971,0.2495
+XGBoost,weight x15.7,isotonic,0.05,0.0618,1.0,0.228
+XGBoost,weight x15.7,Platt,0.0504,0.0624,0.69,0.2495
+LightGBM,none,raw,0.0508,0.0617,0.904,0.2393
+LightGBM,none,isotonic,0.0501,0.0616,1.0,0.228
+LightGBM,none,Platt,0.0505,0.0621,0.827,0.2393

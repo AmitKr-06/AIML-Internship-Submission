@@ -1,0 +1,68 @@
+{
+  "input_columns": [
+    "Month",
+    "WeekOfMonth",
+    "Make",
+    "Fault",
+    "PolicyType",
+    "Deductible",
+    "AgeOfPolicyHolder",
+    "NumberOfSuppliments",
+    "AddressChange_Claim",
+    "vehicle_age_num"
+  ],
+  "numeric": [
+    "WeekOfMonth",
+    "vehicle_age_num"
+  ],
+  "categorical": [
+    "Month",
+    "Make",
+    "Fault",
+    "PolicyType",
+    "Deductible",
+    "AgeOfPolicyHolder",
+    "NumberOfSuppliments",
+    "AddressChange_Claim"
+  ],
+  "numeric_imputer": "median",
+  "categorical_imputer": "most_frequent",
+  "encoder": {
+    "type": "OneHotEncoder",
+    "handle_unknown": "infrequent_if_exist",
+    "min_frequency": 20
+  },
+  "scaling": {
+    "pre_linear": "StandardScaler on numeric",
+    "pre_tree": "none"
+  },
+  "infrequent_levels": {
+    "Make": [
+      "BMW",
+      "Ferrari",
+      "Jaguar",
+      "Lexus",
+      "Mercedes",
+      "Porsche"
+    ],
+    "PolicyType": [
+      "Sport - All Perils",
+      "Sport - Liability",
+      "Utility - Liability"
+    ],
+    "Deductible": [
+      "300"
+    ],
+    "AgeOfPolicyHolder": [
+      "18 to 20"
+    ],
+    "AddressChange_Claim": [
+      "under 6 months"
+    ]
+  },
+  "encoded_feature_count": 59,
+  "fitted_on": "training rows only",
+  "text_columns_when_reloading_csv": [
+    "Deductible"
+  ]
+}

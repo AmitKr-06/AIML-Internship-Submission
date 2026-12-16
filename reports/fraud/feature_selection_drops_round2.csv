@@ -1,0 +1,17 @@
+label,model,d_prauc,sd_prauc,d_roc,sd_roc
+drop Sex,LogReg,0.0003,0.001,-0.0003,0.0012
+drop Sex,RF,0.0046,0.0089,0.0018,0.0026
+drop AgentType,LogReg,-0.0001,0.0007,-0.0008,0.0011
+drop AgentType,RF,0.0009,0.0073,-0.001,0.0028
+drop AccidentArea,LogReg,0.0002,0.0011,0.0003,0.001
+drop AccidentArea,RF,-0.0013,0.0102,0.0002,0.0052
+drop WeekOfMonth,LogReg,0.0005,0.0015,0.0005,0.001
+drop WeekOfMonth,RF,-0.0021,0.0066,0.0029,0.0042
+drop VehiclePrice,LogReg,0.0028,0.0031,0.0017,0.002
+drop VehiclePrice,RF,0.0022,0.0106,0.0037,0.0059
+drop PastNumberOfClaims,LogReg,0.0008,0.0012,0.0008,0.0008
+drop PastNumberOfClaims,RF,0.0035,0.0114,0.0011,0.0042
+drop Month,LogReg,-0.0016,0.008,-0.0032,0.0038
+drop Month,RF,-0.0045,0.0094,-0.003,0.0041
+drop Make,LogReg,-0.0034,0.0032,-0.0038,0.0024
+drop Make,RF,-0.006,0.0061,-0.003,0.0037
