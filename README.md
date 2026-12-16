@@ -1,12 +1,12 @@
 # 🚗 InsureClaim Vision
 
-### AI-Powered Motor Insurance Claims Assessment, Fraud Screening & Adjuster Decision Platform
+**AI-Powered Motor Insurance Claims Assessment, Fraud Screening & Adjuster Decision Platform**
 
-InsureClaim Vision is an end-to-end AI-assisted motor insurance claims platform that combines computer vision, machine learning, fraud-risk prioritization, repair-cost estimation, and human adjuster decision-making.
+InsureClaim Vision is an AI-assisted motor insurance claims platform that combines computer vision, machine learning, fraud-risk screening, and human adjuster review in a single application.
 
-The platform helps insurance teams analyze vehicle damage images, identify potential damage regions, estimate severity and repair costs, prioritize claims for further investigation, and record human adjuster decisions through a web-based dashboard.
+The platform analyzes vehicle damage images, identifies visible damage, estimates damage severity and indicative repair costs, and provides fraud-risk signals to support claim assessment.
 
-**Important:** All AI outputs are advisory. Final claim decisions remain with authorized human adjusters. The platform does not automatically approve or reject insurance claims.
+> **Important:** InsureClaim Vision is a decision-support system. AI outputs are advisory only. Final claim decisions must be made by authorized human adjusters. The platform does not automatically approve or reject insurance claims.
 
 ---
 
@@ -33,212 +33,153 @@ The platform helps insurance teams analyze vehicle damage images, identify poten
 - [Model and Application Limitations](#model-and-application-limitations)
 - [Security and Responsible AI](#security-and-responsible-ai)
 - [Future Improvements](#future-improvements)
+- [Project Philosophy](#project-philosophy)
 
 ---
 
 ## Project Overview
 
-Motor insurance claims often require manual image inspection, damage classification, severity assessment, fraud investigation and repair-cost estimation.
+Motor insurance claim assessment often involves manually reviewing vehicle photographs, identifying damaged components, estimating repair costs, and checking claims for potentially suspicious patterns.
 
-InsureClaim Vision brings these activities into one integrated application.
-
-The platform combines:
+InsureClaim Vision aims to support this workflow through:
 
 1. Vehicle damage classification.
-2. Vehicle damage object detection.
-3. Damage severity and risk assessment.
-4. Illustrative repair-cost estimation.
-5. Fraud-risk screening.
-6. Explainability support through Grad-CAM.
-7. Human adjuster review and decision recording.
-8. REST API integration.
-9. PostgreSQL persistence.
-10. Role-based access control.
-11. React-based adjuster dashboard.
-12. Docker-based deployment.
+2. Damage detection and localization.
+3. Damage severity and indicative repair-cost estimation.
+4. Fraud-risk screening.
+5. Visual explainability using Grad-CAM.
+6. Human adjuster review and decision recording.
+7. A REST API and web-based adjuster dashboard.
 
-The project follows a human-in-the-loop approach: AI provides evidence and recommendations, while authorized adjusters retain responsibility for final decisions.
-
----
+The project combines independently evaluated machine-learning components into an integrated assessment pipeline.
 
 ## Key Features
 
-### Computer Vision
+### AI-powered damage assessment
+- Classifies vehicle images as damaged or whole.
+- Detects visible damage categories using YOLOv8.
+- Extracts detection-based features for downstream severity assessment.
+- Produces indicative severity and repair-cost estimates.
 
-- Vehicle damage classification using fine-tuned ResNet18.
-- Vehicle damage detection using YOLOv8s.
-- Detection categories:
-  - Dent
-  - Scratch
-  - Crack
-  - Glass shatter
-  - Lamp broken
-  - Tire flat
-- Bounding-box predictions for detected damage.
-- Grad-CAM explainability implementation.
+### Fraud-risk screening
+- Uses claim-related features to estimate suspicious-claim risk.
+- Provides risk signals to support further investigation.
+- Keeps fraud predictions advisory rather than treating them as proof of fraud.
 
-### Severity and Repair-Cost Assessment
+### Explainable AI
+- Generates Grad-CAM visualizations for image classification.
+- Displays detection results and damage bounding boxes.
+- Communicates the distinction between classifier explanations and actual damage localization.
 
-- Damage-related feature extraction.
-- Binary severity/risk prioritization.
-- Exploratory three-class severity prediction.
-- Illustrative repair-cost ranges in INR.
-- Human review for uncertain or high-risk assessments.
+### Adjuster decision platform
+- Supports claim assessment and review workflows.
+- Allows authorized users to record review decisions and overrides.
+- Maintains audit records for relevant application actions.
 
-### Fraud-Risk Screening
-
-- Historical insurance-data-based fraud-risk model.
-- LightGBM-based risk prediction.
-- Claim and policy metadata inputs.
-- Investigation-priority categorization.
-- Human investigation requirement.
-
-### Claims Management
-
-- Create and retrieve insurance claims.
-- Upload vehicle damage images.
-- Store image metadata and SHA-256 integrity hashes.
-- Run AI assessments.
-- View assessment history.
-- View fraud-screening history.
-- Record human adjuster reviews.
-- Maintain review history.
-
-### Adjuster Dashboard
-
-- Claim overview and status.
-- Image and assessment details.
-- Damage detection results.
-- Severity and repair-cost recommendations.
-- Fraud-risk information.
-- Human decision recording.
-- Severity and cost overrides.
-- Review history.
-
-### Security
-
-- JWT-based authentication.
-- Admin, adjuster and viewer roles.
-- Role-based access restrictions.
-- Protected API endpoints.
-- Human decision and review records.
-
----
+### Application and infrastructure
+- FastAPI backend.
+- React-based frontend.
+- PostgreSQL persistence.
+- JWT-based authentication and role-based access controls.
+- Docker-based deployment.
+- Structured application logging and Prometheus metrics.
 
 ## System Architecture
 
-The application uses a React frontend, FastAPI backend, PostgreSQL database and containerized deployment.
-
 ```text
-                  USER
-                   |
-                   v
-           React Web Application
-                   |
-                   v
-              FastAPI API
-                   |
-          Authentication / RBAC
-                   |
-          +--------+---------+
-          |                  |
-          v                  v
-      PostgreSQL        AI Inference
-          |                  |
-          |          +-------+--------+
-          |          |       |        |
-          |          v       v        v
-          |       ResNet18  YOLOv8  Fraud Model
-          |          |       |        |
-          |          +-------+--------+
-          |                  |
-          |           Severity / Cost
-          |                  |
-          +--------+---------+
-                   |
-                   v
-          Assessment Results
-                   |
-                   v
-           Human Adjuster Review
-                   |
-                   v
-          Recorded Final Decision
-
-          Docker Deployment
-          API + PostgreSQL
+                 Adjuster / Administrator
+                           |
+                           v
+                 React Web Dashboard
+                           |
+                           v
+                    FastAPI Backend
+                           |
+             +-------------+-------------+
+             |             |             |
+             v             v             v
+       PostgreSQL     Image Upload    Authentication
+             |             |
+             |             v
+             |       Assessment Pipeline
+             |             |
+             |     +-------+--------+
+             |     |       |        |
+             |     v       v        v
+             |  Damage  YOLOv8   Fraud-Risk
+             |  Class.  Detection Screening
+             |     |       |        |
+             |     +-------+--------+
+             |             |
+             |             v
+             |       Severity & Cost
+             |          Estimates
+             |             |
+             +-------------+
+                           |
+                           v
+                  Assessment Results
+                           |
+                           v
+                  Human Adjuster Review
+                           |
+                           v
+                    Audit Records
 ```
 
----
+The architecture separates model inference, application APIs, persistence, and user-facing workflows.
 
 ## End-to-End Workflow
 
-1. An authorized user logs into the application.
-2. A motor insurance claim is created.
-3. Vehicle damage images are uploaded.
-4. The system validates the uploaded image.
-5. The classification model evaluates potential vehicle damage.
-6. YOLO identifies potential damage regions.
-7. Extracted features are passed to the severity assessment component.
-8. The system generates an illustrative repair-cost range.
-9. Fraud screening evaluates available policy and claim metadata.
-10. Assessment and screening results are stored.
-11. The adjuster reviews the available evidence.
-12. The adjuster approves, rejects, escalates or requests additional information.
-13. Overrides and comments are recorded in review history.
+1. An authenticated user submits a motor insurance claim and vehicle images.
+2. The backend validates the uploaded input.
+3. The image assessment pipeline performs damage classification and detection.
+4. Detection features are passed to the severity and cost estimation components.
+5. Fraud screening produces an advisory risk signal.
+6. The backend combines the available results into a structured assessment.
+7. The adjuster reviews the assessment, image evidence, and explanations.
+8. The authorized adjuster records a decision or override.
+9. Relevant actions are stored in the audit trail.
 
-AI predictions are never treated as verified damage findings or proof of fraud.
-
----
+**The AI pipeline provides recommendations; the human adjuster remains responsible for the final decision.**
 
 ## Technology Stack
 
-| Category | Technology |
+| Area | Technologies |
 |---|---|
-| Programming language | Python |
-| Computer vision | OpenCV |
-| Deep learning | PyTorch |
-| Image classification | ResNet18 |
-| Object detection | YOLOv8 |
-| Machine learning | Scikit-learn |
-| Gradient boosting | LightGBM, CatBoost |
+| Programming | Python |
+| Deep Learning | PyTorch, Torchvision |
+| Computer Vision | OpenCV, YOLOv8 |
+| Machine Learning | Scikit-learn, CatBoost, LightGBM |
 | Explainability | Grad-CAM |
-| Backend | FastAPI |
-| Database | PostgreSQL |
-| ORM | SQLAlchemy |
-| Database migrations | Alembic |
-| Frontend | React |
-| Frontend tooling | Vite |
-| API communication | REST |
-| Authentication | JWT |
-| Containerization | Docker |
-| Experiment tracking/versioning | DVC |
-| Testing | Pytest, Vitest |
-| Build tooling | npm |
-
----
+| Backend | FastAPI, Uvicorn |
+| Frontend | React, Vite |
+| Database | PostgreSQL, SQLAlchemy |
+| Migrations | Alembic |
+| Authentication | JWT, role-based access |
+| Monitoring | Prometheus metrics, structured logging |
+| Experiment Tracking | MLflow |
+| Data and Model Versioning | DVC |
+| Containerization | Docker, Docker Compose |
+| CI/CD | GitHub Actions |
+| Image Registry | Docker Hub |
 
 ## Machine Learning Components
 
 ### 1. Vehicle Damage Classification
 
-**Model:** Fine-tuned ResNet18.
+A fine-tuned ResNet18 model classifies vehicle images into:
 
-The classification pipeline predicts whether an uploaded vehicle image contains visible damage.
+- Damaged
+- Whole
 
-The model was trained and evaluated using a group-aware dataset split to reduce leakage caused by duplicate and near-duplicate images.
+The selected model was trained using a group-aware dataset split to reduce duplicate-image leakage between training, validation, and test sets.
 
-The selected model is:
+The classification threshold can be configured independently of the default probability threshold.
 
-`models/classification/exp03_resnet18_finetuned.pth`
+### 2. Vehicle Damage Detection
 
-### 2. Damage Object Detection
-
-**Model:** YOLOv8s.
-
-The detector identifies potential damage regions and predicts their categories and bounding boxes.
-
-Supported categories:
+YOLOv8s detects visible vehicle damage and predicts six damage categories:
 
 - Dent
 - Scratch
@@ -247,503 +188,340 @@ Supported categories:
 - Lamp broken
 - Tire flat
 
-Selected artifact:
+Detection outputs include bounding boxes, class labels, and confidence scores.
 
-`models/yolo/yolov8s_cardd/weights/best.pt`
+### 3. Severity and Repair-Cost Estimation
 
-The detector assists adjusters but is not independently reliable enough to decide whether a claim is valid.
+Detection-derived features are used for downstream severity and cost estimation.
 
-### 3. Severity Assessment
+The system includes:
+- Binary damage-risk estimation.
+- Exploratory three-class severity classification.
+- Indicative repair-cost calculations using illustrative cost assumptions.
 
-The severity component uses extracted detection-related features to estimate damage risk.
+Cost estimates are not verified repair quotations and should be reviewed by an adjuster.
 
-The project includes:
+### 4. Fraud-Risk Screening
 
-- Binary severity/risk assessment.
-- An exploratory three-class severity model.
-- Minor, moderate and severe categories.
-- Human review for final severity determination.
+A LightGBM-based model provides an advisory fraud-risk score using available claim-related features.
 
-Selected artifacts:
+The model is intended to prioritize further investigation, not establish fraud or automatically reject a claim.
 
-- `models/severity/severity_final_v3.pkl`
-- `models/severity/severity_3class_v1.pkl`
+### 5. Explainability
 
-The three-class model remains exploratory and must not be presented as a fully validated production-grade severity classifier.
+Grad-CAM is used to visualize regions that influenced the damage classifier.
 
-### 4. Repair-Cost Estimation
-
-The application produces illustrative repair-cost ranges based on severity-related outputs and configured cost assumptions.
-
-The estimates use INR and uncertainty ranges.
-
-They are not official garage quotations, insurer-approved rates or guaranteed repair costs.
-
-### 5. Fraud-Risk Screening
-
-**Model:** LightGBM.
-
-The fraud model uses historical insurance claim and policy metadata to generate a risk score for investigation prioritization.
-
-Selected artifacts include:
-
-- `models/fraud/fraud_model.pkl`
-- `models/fraud/fraud_preprocessor.pkl`
-- `models/fraud/fraud_pipeline.pkl`
-- `models/fraud/fraud_config.json`
-- `models/fraud/fraud_feature_columns.json`
-
-The fraud score is not proof of fraudulent activity and cannot independently justify claim rejection.
-
-### 6. Explainability
-
-Grad-CAM is implemented using the final ResNet18 convolutional block:
-
-`layer4[-1]`
-
-It highlights image regions that influenced the classifier.
-
-Grad-CAM regions must not be interpreted as verified damage locations.
-
----
+**Grad-CAM highlights classifier-influential regions. It does not independently identify or localize actual vehicle damage.**
 
 ## Model Evaluation Results
 
-The following results are from the project's completed experiments.
+The following results are from the project's recorded experiments and evaluation datasets.
 
 | Component | Evaluation | Result |
 |---|---|---:|
-| ResNet18 classifier | Test accuracy | 95.95% |
-| ResNet18 classifier | ROC-AUC | 0.993 |
-| ResNet18 classifier | Recall at threshold 0.25 | 97.1% |
-| ResNet18 classifier | Precision at threshold 0.25 | 93.3% |
-| YOLOv8s detector | mAP@0.5 | 0.741 |
-| YOLOv8s detector | mAP@0.5:0.95 | 0.552 |
+| Fine-tuned ResNet18 | Test accuracy | 95.95% |
+| Fine-tuned ResNet18 | ROC-AUC | 0.993 |
+| ResNet18 at selected threshold | Recall | 97.1% |
+| ResNet18 at selected threshold | Precision | 93.3% |
+| YOLOv8s | mAP@0.5 | 0.741 |
+| YOLOv8s | mAP@0.5:0.95 | 0.552 |
 | CatBoost binary risk model | ROC-AUC | 0.937 |
-| CatBoost binary risk model | Recall at threshold 0.15 | 95.1% |
-| CatBoost binary risk model | Precision at threshold 0.15 | 91.6% |
+| CatBoost binary risk model | Recall at selected threshold | 95.1% |
+| CatBoost binary risk model | Precision at selected threshold | 91.6% |
 | LightGBM fraud model | ROC-AUC | 0.809 |
 
-Additional experiment observations:
+### Additional observations
 
-- ResNet18 inference: approximately 3.6 ms/image in the measured environment.
-- YOLO inference: approximately 22 ms/image in the measured environment.
-- Integrated pipeline: approximately 29.5 ms median GPU inference and 88 ms CPU inference in the measured environment.
-
-These measurements are experiment-specific and depend on hardware, image size, batch size and runtime configuration.
-
-The exploratory three-class severity model achieved approximately 0.58 macro-F1, with severe-class recall around 0.53. This result indicates that three-class severity prediction requires further improvement.
-
----
+- Fine-tuned ResNet18 was selected over the other evaluated classification models.
+- The YOLO damage detector is used to identify visible damage categories; it is not a replacement for the binary damage classifier.
+- Three-class severity classification remains exploratory, with a recorded macro-F1 of 0.58 and severe-class recall of 0.53.
+- Recorded inference timings depend on the hardware and execution environment and should not be interpreted as universal production benchmarks.
 
 ## Dataset and Experimental Limitations
 
-### Vehicle Damage Classification Dataset
+### Vehicle damage classification dataset
 
-The classification dataset contained:
+- 2,300 source images.
+- Group-aware train, validation, and test split.
+- 1,611 training images.
+- 343 validation images.
+- 346 test images.
 
-- 2,300 images.
-- 1,840 training images and 460 validation images in the original dataset.
-- Binary labels: damaged and whole.
+Duplicate and near-duplicate images were investigated during dataset preparation.
 
-The audit identified exact duplicates, near-duplicates and resolution-related shortcuts.
+### CarDD damage detection dataset
 
-A group-aware split was subsequently created:
+- 4,000 images.
+- 8,740 annotated damage bounding boxes.
+- Six damage categories.
+- Converted from COCO annotations to YOLO format.
 
-| Split | Images |
-|---|---:|
-| Train | 1,611 |
-| Validation | 343 |
-| Test | 346 |
-| Total | 2,300 |
+### Fraud dataset
 
-The original classification dataset does not provide complete damage bounding-box, segmentation-mask or severity annotations.
+The fraud-model experiments use historical data from 1994–1996.
 
-### CarDD Damage Detection Dataset
+This dataset does not represent current insurance fraud patterns and should not be treated as evidence of present-day real-world fraud performance.
 
-The detector dataset used:
+### Severity labels
 
-| Split | Images |
-|---|---:|
-| Train | 2,816 |
-| Validation | 810 |
-| Test | 374 |
-| Total | 4,000 |
-
-It contains six damage categories and approximately 8,740 bounding boxes.
-
-### Fraud Dataset
-
-The fraud model uses historical data from 1994–1996.
-
-The dataset is not representative of all current insurance products, fraud patterns, geographic regions or policy conditions.
-
-The model is therefore used for investigation prioritization only.
-
----
+The severity experiments use a relatively small manually reviewed dataset. Three-class severity results are exploratory and require further validation using a larger, independently collected dataset.
 
 ## Application Roles
 
-### Admin
+The application supports role-based access for authorized users.
 
-- Manage users.
-- Activate and deactivate accounts.
-- Access administrative functionality.
-- View claims and assessments.
+Depending on configured permissions, application users can perform claim-management, assessment, review, and administrative operations.
 
-### Adjuster
-
-- View claims.
-- Review AI assessments.
-- Inspect damage detection outputs.
-- Review fraud-screening results.
-- Record human claim decisions.
-- Override severity and repair-cost recommendations.
-- Provide review comments and reasons.
-
-### Viewer
-
-- Access permitted dashboards.
-- View claims and uploaded images.
-- View AI assessments and screening history.
-- View human review history.
-- Cannot perform claim-changing or adjuster decision actions.
-
----
+The final claim decision remains a human responsibility.
 
 ## API Overview
 
-The FastAPI backend exposes versioned endpoints under `/api/v1`.
+The backend exposes REST endpoints under:
 
-### Authentication
+```text
+/api/v1
+```
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/api/v1/auth/login` | Authenticate and obtain access token |
+FastAPI interactive API documentation:
 
-### Claims
+```text
+http://localhost:8000/docs
+```
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/api/v1/claims` | Create claim |
-| GET | `/api/v1/claims` | List claims |
-| GET | `/api/v1/claims/{claim_id}` | Retrieve claim |
-| POST | `/api/v1/claims/{claim_id}/images` | Upload image |
-| GET | `/api/v1/claims/{claim_id}/images/{image_id}/file` | Retrieve protected image |
+Health endpoint:
 
-### Assessments
+```text
+http://localhost:8000/api/v1/health
+```
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/api/v1/claims/{claim_id}/assess` | Run assessment |
-| GET | `/api/v1/claims/{claim_id}/assessment` | Retrieve latest assessment |
-| GET | `/api/v1/claims/{claim_id}/assessments` | Assessment history |
-| GET | `/api/v1/assessments/{assessment_id}` | Retrieve assessment |
-| GET | `/api/v1/assessments/{assessment_id}/reviews` | Review history |
-| POST | `/api/v1/assessments/{assessment_id}/review` | Submit human review |
+Prometheus metrics:
 
-### Fraud Screening
+```text
+http://localhost:8000/metrics
+```
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/v1/claims/{claim_id}/fraud-signals` | Retrieve fraud signals |
-| POST | `/api/v1/claims/{claim_id}/fraud-screenings` | Submit screening |
-| GET | `/api/v1/claims/{claim_id}/fraud-screenings` | Screening history |
-| GET | `/api/v1/claims/{claim_id}/fraud-screenings/latest` | Latest screening |
+The API supports the application's authentication, claim, assessment, fraud-screening, review, and user-management workflows.
 
-### User Management
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/v1/users` | List users |
-| POST | `/api/v1/users` | Create user |
-| POST | `/api/v1/users/{user_id}/activate` | Activate user |
-| POST | `/api/v1/users/{user_id}/deactivate` | Deactivate user |
-
-Interactive API documentation is available at:
-
-`http://localhost:8000/docs`
-
----
+Refer to the interactive API documentation for the currently available routes, request schemas, and response formats.
 
 ## Database
 
-The application uses PostgreSQL for persistent application data.
+PostgreSQL is used for persistent application data.
 
-The database stores application entities including:
+The database supports application records such as:
 
 - Users and roles.
-- Claims.
-- Uploaded image metadata.
+- Claims and uploaded-image references.
 - Assessment records.
-- Fraud-screening records.
-- Human adjuster reviews.
-- Related audit and operational records implemented by the backend.
+- Adjuster reviews and overrides.
+- Audit events.
 
-SQLAlchemy provides database access and Alembic manages schema migrations.
+Alembic manages database schema migrations.
 
----
+The Docker deployment runs database migrations before starting the API service.
 
 ## Frontend
 
 The frontend is built with React and Vite.
 
-It provides:
+The web interface provides the adjuster-facing application experience, including claim workflows and assessment-result presentation.
 
-- Login.
-- Dashboard.
-- Claims list.
-- Claim creation.
-- Image upload.
-- AI assessment.
-- Fraud-risk screening.
-- Assessment history.
-- Adjuster review.
-- Review history.
-- User management for administrators.
+When running through Docker Compose, open:
 
-The frontend uses the `/ui/` application path.
-
----
+```text
+http://localhost:8000/ui/
+```
 
 ## Project Setup
 
 ### Prerequisites
 
-- Python 3.11.
-- Node.js and npm.
-- Docker Desktop with Docker Compose.
+For the recommended Docker deployment:
+
 - Git.
-- DVC for experiment/data versioning workflows.
+- Docker Desktop with Docker Engine and Docker Compose.
+- A configured root `.env` file.
 
-Clone the repository:
+You do not need to install Python, PyTorch, Node.js, or the ML dependencies separately to run the published Docker image.
 
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+### Clone the repository
+
+```powershell
+git clone https://github.com/<your-github-username>/InsureClaim-Vision.git
 cd InsureClaim-Vision
 ```
 
-Create and configure the environment file using the provided example:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Fill in the required local environment values privately.
-
-Never commit `.env`.
-
----
+Replace the repository URL with the actual GitHub repository URL.
 
 ## Environment Configuration
 
-The application uses environment variables for configuration.
+Create the root `.env` file using `.env.example` as a reference.
 
-Typical configuration categories include:
+The deployment requires these variables:
 
-- Database connection.
-- JWT signing secret.
-- Application runtime settings.
-- Upload and storage paths.
-- Logging configuration.
+```dotenv
+POSTGRES_PASSWORD=your_secure_database_password
+JWT_SECRET_KEY=your_long_random_secret_key
+```
 
-Use `.env.example` as the reference for the exact required variable names.
+Use strong, unique values.
 
-Generate strong private secrets for your own deployment. Do not reuse development secrets in production.
+Keep `.env` private. Never commit it to Git or publish its contents.
 
----
+The Compose configuration reads these values from the root `.env` file.
 
 ## Run with Docker
 
-The Docker deployment files are located in the `docker/` directory.
+The recommended deployment uses the published Docker Hub image:
 
-Build and start the application:
-
-```powershell
-docker compose --env-file .\.env -f .\docker\docker-compose.yml up -d --build
+```text
+amiitkr/insureclaim-vision:latest
 ```
 
-Check running containers:
+### 1. Start Docker Desktop
+
+Wait until Docker Engine is running.
+
+### 2. Pull the latest application image
+
+From the project root:
 
 ```powershell
-docker compose --env-file .\.env -f .\docker\docker-compose.yml ps
+docker compose --env-file .env -f docker/docker-compose.yml pull
 ```
 
-View API logs:
+### 3. Start the application
 
 ```powershell
-docker compose --env-file .\.env -f .\docker\docker-compose.yml logs -f api
+docker compose --env-file .env -f docker/docker-compose.yml up -d
 ```
 
-Open the application:
+Docker Compose starts PostgreSQL and the API service. The API waits for the database health check, runs database migrations, and then starts Uvicorn.
 
-- Frontend: `http://localhost:8000/ui/`
-- API documentation: `http://localhost:8000/docs`
-
-Stop services without deleting persistent data:
+### 4. Check service status
 
 ```powershell
-docker compose --env-file .\.env -f .\docker\docker-compose.yml down
+docker compose --env-file .env -f docker/docker-compose.yml ps
 ```
 
-Do not use `down -v` unless intentionally deleting persistent database and upload volumes.
+### 5. View application logs
 
----
+```powershell
+docker compose --env-file .env -f docker/docker-compose.yml logs -f api
+```
+
+Press `Ctrl+C` to stop following the logs. This does not stop the containers.
+
+### 6. Open the application
+
+| Service | URL |
+|---|---|
+| Web dashboard | http://localhost:8000/ui/ |
+| API documentation | http://localhost:8000/docs |
+| Health check | http://localhost:8000/api/v1/health |
+| Prometheus metrics | http://localhost:8000/metrics |
+
+### Stop the application
+
+```powershell
+docker compose --env-file .env -f docker/docker-compose.yml down
+```
+
+This stops and removes the Compose containers and network. It **does not remove the named database, uploads, or logs volumes**.
+
+### Start it again later
+
+Start Docker Desktop, navigate to the project root, and run:
+
+```powershell
+docker compose --env-file .env -f docker/docker-compose.yml up -d
+```
+
+The named volumes preserve the database and persisted application data across normal container restarts and recreation.
 
 ## Local Development
 
-### Backend
+The Docker Hub deployment is the recommended way to run the integrated application.
 
-Activate your Python environment and install the project's development dependencies using its existing dependency configuration.
+For development or model experimentation, use the repository's Python environment and frontend development setup.
 
-Start the FastAPI application using the project's configured Uvicorn entry point.
+Typical development tools include:
 
-The Docker deployment is the verified production-oriented execution path.
+- Python and the dependencies listed in `requirements.txt`.
+- Node.js and npm for frontend development.
+- PostgreSQL for database-backed development.
+- DVC when working with versioned datasets and model artifacts.
 
-### Frontend
-
-```powershell
-cd frontend
-npm install
-npm run dev
-```
-
-The local Vite application is available at:
-
-`http://localhost:5173/ui/`
-
-Run frontend tests:
-
-```powershell
-npm test
-```
-
-Create a frontend production build:
-
-```powershell
-npm run build
-```
-
----
+The Docker deployment and local development workflows serve different purposes: the published image provides a packaged application, while local development supports code changes and experimentation.
 
 ## Testing
 
-### Backend
+The project includes backend and frontend tests.
 
-```powershell
-python -m pytest -q
-```
+Recorded validation results:
 
-Previously recorded backend test result:
+- Backend: 287 tests passed.
+- Frontend: 4 tests passed.
 
-**287 passed, 0 failed, 1 warning.**
+The project also includes checks for data handling, model inference, API behavior, and application workflows.
 
-### Frontend
-
-```powershell
-cd frontend
-npm test
-npm run build
-```
-
-Previously recorded frontend results:
-
-- 2 test files passed.
-- 4 tests passed.
-- Vite production build successful.
-
-These are historical test results. Run the commands again after repository changes to obtain the final release results.
-
----
+Run the relevant test commands from the project environment when making code changes.
 
 ## DVC and Experiment Reproducibility
 
-DVC is used for dataset and experiment versioning.
+DVC is used to track experiment dependencies, parameters, and model/data artifacts.
 
-The project already contains DVC-related configuration files:
+Tracked project configuration includes:
 
-- `.dvcignore`
 - `dvc.yaml`
 - `dvc.lock`
 - `params.yaml`
+- `.dvcignore`
 
-The exact pipeline stages, dependencies, outputs and remote storage configuration should be maintained in these files according to the actual experiment workflow.
+The project uses a configured DVC remote for local artifact storage. The current local remote is machine-specific and is not automatically available to other users.
 
-Useful commands:
-
-```powershell
-dvc status
-dvc dag
-dvc repro
-dvc params diff
-```
-
-Configure a DVC remote separately if one is not already configured:
-
-```powershell
-dvc remote list
-```
-
-Large datasets and model artifacts should be managed through the established DVC workflow where appropriate rather than unnecessarily committed as ordinary Git files.
-
-Do not overwrite existing DVC stages, lock information or experiment parameters without checking their current definitions.
-
----
+DVC is primarily required for reproducing experiments and retrieving versioned artifacts. It is not required simply to run the published Docker Hub application image.
 
 ## Model and Application Limitations
 
-- Classification performance depends on the dataset and image quality.
-- Damage detection outputs are predictions and may contain false positives or missed damage.
-- YOLO detection is not a standalone claim-validity decision.
-- Severity estimation, especially three-class prediction, requires further validation.
-- Repair-cost estimates are illustrative and not official quotations.
-- Fraud screening is based on historical 1994–1996 data and requires modern validation.
-- Location anomaly detection is not fully implemented and verified as a production feature.
-- Grad-CAM identifies classifier-influential regions, not verified damage locations.
-- Model outputs must always be interpreted with human review.
-
----
+- The classification and detection models are evaluated on specific datasets; performance may differ on real insurance submissions.
+- The damage detector can produce false positives and false negatives.
+- Severity estimates are limited by the size and quality of the manually labeled dataset.
+- Repair-cost estimates are illustrative and require validation against actual repair data.
+- Fraud screening is based on historical data and should not be treated as a definitive fraud determination.
+- Grad-CAM is a model explanation visualization, not a damage segmentation output.
+- Input-gate predictions are not a standalone basis for automatically clearing or rejecting a claim.
+- Human review remains necessary for claim decisions.
 
 ## Security and Responsible AI
 
-InsureClaim Vision follows a human-in-the-loop decision model.
+The project incorporates security and responsible-use measures, including:
 
-Security and safety principles include:
+- JWT-based authentication.
+- Role-based authorization.
+- Database-backed application records.
+- Audit logging for relevant actions.
+- Environment-based secret configuration.
+- Input validation and structured API responses.
+- Advisory-only AI assessment outputs.
 
-- Authenticated access.
-- Role-based permissions.
-- Protected image retrieval.
-- Recorded human decisions.
-- Review comments and override reasons.
-- No automatic claim approval.
-- No automatic claim rejection.
-- Fraud scores are not proof of fraud.
-- Model predictions are advisory only.
-
-Never expose passwords, JWT tokens, database credentials or private environment configuration in source control.
-
----
+Production deployment would require additional security review, operational monitoring, privacy controls, and validation against real-world insurance workflows.
 
 ## Future Improvements
 
-Potential future improvements include:
+Potential improvements include:
 
-- Modern and more diverse fraud datasets.
-- Better location and claim-frequency anomaly detection.
-- Improved severity classification with more reliable labels.
-- More comprehensive repair-cost validation against real repair invoices.
-- Further Grad-CAM and damage visualization integration.
-- Model monitoring and drift detection.
-- Expanded API and frontend integration tests.
-- Cloud deployment and CI/CD automation.
-- Improved model evaluation across vehicle types, lighting and image quality.
-
----
+- Larger and more diverse vehicle-damage datasets.
+- More robust damage localization and severity labeling.
+- Validation against real repair-cost data.
+- Updated and representative fraud datasets.
+- Improved model calibration and external validation.
+- Expanded monitoring and operational observability.
+- Additional deployment and security hardening.
+- Broader automated integration and end-to-end testing.
 
 ## Project Philosophy
 
-InsureClaim Vision is designed to support insurance professionals, not replace their judgment.
-
-The platform combines machine learning predictions, computer vision, explainability, structured claim information and human decision records into one workflow.
-
 **AI assists. Human adjusters decide.**
+
+InsureClaim Vision is designed to help insurance professionals review claims more efficiently while keeping transparency, human oversight, and responsible AI use at the center of the assessment process.

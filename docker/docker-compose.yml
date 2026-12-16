@@ -1,3 +1,4 @@
+
 services:
   db:
     image: postgres:16
@@ -17,9 +18,8 @@ services:
       start_period: 10s
 
   api:
-    build:
-      context: ..
-      dockerfile: docker/Dockerfile
+    image: amiitkr/insureclaim-vision:latest
+    pull_policy: always
     container_name: insureclaim-api
     restart: unless-stopped
     environment:
