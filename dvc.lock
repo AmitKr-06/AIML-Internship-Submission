@@ -5,13 +5,13 @@ stages:
     deps:
     - path: configs/input_gate_contract.json
       hash: md5
-      md5: 43d5e063d2e27325b14b44a15ab15596
-      size: 4180
+      md5: cf6b29a022957f4c54b15ea5fa862eb8
+      size: 5344
     - path: models
       hash: md5
-      md5: bf706729115cfc068dc68021c63e56c1.dir
-      size: 746239439
-      nfiles: 49
+      md5: 507f77a49c5830d44c139ef06f655239.dir
+      size: 772112772
+      nfiles: 61
     - path: scripts/verify_contract.py
       hash: md5
       md5: 4dcfa0e8d1b6f7f7d296c0419e436909

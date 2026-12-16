@@ -1,5 +1,5 @@
 outs:
-- md5: 43d5e063d2e27325b14b44a15ab15596
-  size: 4180
+- md5: cf6b29a022957f4c54b15ea5fa862eb8
+  size: 5344
   hash: md5
   path: input_gate_contract.json
