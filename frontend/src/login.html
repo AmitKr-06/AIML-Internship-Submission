@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InsureClaim Vision — Sign in</title>
+  <link rel="stylesheet" href="/ui/style.css">
+  <style>
+    .login-card { max-width: 380px; margin: 60px auto; }
+    input[type="password"] {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      padding: 9px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font: inherit;
+      font-size: 14px;
+      color: #1a1a1a;
+      background: white;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🚗 InsureClaim Vision</h1>
+  </header>
+
+  <main>
+    <section class="card login-card">
+      <h2>Sign in</h2>
+
+      <form id="loginForm">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          autocomplete="username"
+          required
+          maxlength="64"
+          autofocus
+        >
+
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          autocomplete="current-password"
+          required
+          maxlength="72"
+        >
+
+        <div style="margin-top:14px">
+          <button type="submit" id="loginBtn">Sign in</button>
+          <span id="loginMsg" class="muted" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="/ui/config.js"></script>
+  <script src="/ui/app.js"></script>
+  <script>
+    "use strict";
+
+    // Only same-site /ui/ paths are accepted as a return address.
+    function safeNext() {
+      const next = new URLSearchParams(location.search).get("next");
+
+      return next && next.startsWith("/ui/") && !next.startsWith("//")
+        ? next
+        : "/ui/";
+    }
+
+    if (auth.isLoggedIn()) {
+      location.replace(safeNext());
+    }
+
+    const loginForm = $("#loginForm");
+    const loginBtn = $("#loginBtn");
+    const loginMsg = $("#loginMsg");
+    const usernameInput = $("#username");
+    const passwordInput = $("#password");
+
+    function showMessage(element, message, isError = false) {
+      element.textContent = message;
+      element.style.color = isError ? "#b91c1c" : "";
+    }
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!username || !password) {
+        showMessage(loginMsg, "Enter your username and password.", true);
+        return;
+      }
+
+      loginBtn.disabled = true;
+      showMessage(loginMsg, "Signing in…");
+
+      try {
+        const data = await api("/api/v1/auth/login", {
+          method: "POST",
+          body: { username, password },
+          useAuth: false,
+        });
+
+        if (!data || !data.access_token) {
+          throw new Error("The API returned an invalid login response.");
+        }
+
+        auth.save(data.access_token, username);
+        passwordInput.value = "";
+
+        location.replace(safeNext());
+      } catch (error) {
+        passwordInput.value = "";
+        showMessage(loginMsg, error.message, true);
+        loginBtn.disabled = false;
+        passwordInput.focus();
+      }
+    });
+  </script>
+</body>
+</html>

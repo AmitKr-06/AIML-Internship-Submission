@@ -1,0 +1,886 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="InsureClaim Vision claim assessment and adjuster review">
+  <title>InsureClaim Vision — Claim</title>
+  <link rel="stylesheet" href="/ui/style.css">
+</head>
+<body>
+  <header>
+    <h1>🚗 InsureClaim Vision</h1>
+    <nav id="nav"></nav>
+  </header>
+
+  <main>
+    <p><a href="/ui/">← Back to dashboard</a></p>
+
+    <section class="card">
+      <div id="claimHeader">
+        <span class="muted">Loading claim…</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>📤 Upload image</h2>
+      <form id="uploadForm">
+        <input
+          type="file"
+          id="file"
+          accept="image/jpeg,image/png,image/webp,image/bmp"
+          required
+        >
+        <div style="margin-top:10px">
+          <button type="submit" id="uploadBtn">Upload</button>
+          <span id="uploadMsg" class="muted" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+      <div id="imagesList" style="margin-top:16px"></div>
+    </section>
+
+    <section class="card">
+      <h2>🧠 Damage assessment</h2>
+      <p class="muted">
+        Runs the AI pipeline on the latest uploaded image, or on a selected image.
+        Results are advisory and require adjuster review.
+      </p>
+
+      <label for="imageSelect">Image</label>
+      <select id="imageSelect">
+        <option value="">Latest uploaded image</option>
+      </select>
+
+      <div style="margin-top:10px">
+        <button type="button" id="assessBtn">Run assessment</button>
+        <span id="assessMsg" class="muted" role="status" aria-live="polite"></span>
+      </div>
+
+      <div id="assessResult" style="margin-top:16px;display:none">
+        <h3>Assessment result</h3>
+        <div id="assessSummary"></div>
+
+        <div id="preview" style="display:none;margin:12px 0">
+          <canvas
+            id="boxCanvas"
+            style="max-width:100%;border:1px solid #e5e7eb;border-radius:8px"
+          ></canvas>
+          <p class="muted">
+            Detection boxes are model outputs to assist the adjuster.
+            They are not verified findings or proof of damage.
+          </p>
+        </div>
+
+        <details>
+          <summary>View complete assessment response</summary>
+          <pre id="assessJson"></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🔎 Fraud-risk screening</h2>
+      <p class="muted">
+        Enter the historical-model input fields after the claim fault has been
+        assessed. The model is trained on historical 1994–1996 data.
+        Its provisional risk score prioritises investigation; it does not
+        establish fraud or automatically reject a claim.
+      </p>
+
+      <form id="fraudForm">
+        <div class="row">
+          <div>
+            <label for="fraudMonth">Month *</label>
+            <select id="fraudMonth" required>
+              <option value="">Select month</option>
+              <option>Jan</option><option>Feb</option>
+              <option>Mar</option><option>Apr</option>
+              <option>May</option><option>Jun</option>
+              <option>Jul</option><option>Aug</option>
+              <option>Sep</option><option>Oct</option>
+              <option>Nov</option><option>Dec</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="fraudWeek">Week of month *</label>
+            <select id="fraudWeek" required>
+              <option value="">Select week</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="fraudMake">Vehicle make *</label>
+            <select id="fraudMake" required>
+              <option value="">Select make</option>
+              <option>Acura</option><option>BMW</option>
+              <option>Chevrolet</option><option>Dodge</option>
+              <option>Ferrari</option><option>Ford</option>
+              <option>Honda</option><option>Jaguar</option>
+              <option>Lexus</option><option>Mazda</option>
+              <option>Mercedes</option><option>Mercury</option>
+              <option>Nissan</option><option>Pontiac</option>
+              <option>Porsche</option><option>Saab</option>
+              <option>Saturn</option><option>Toyota</option>
+              <option>VW</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="fraudFault">Fault *</label>
+            <select id="fraudFault" required>
+              <option value="">Select fault</option>
+              <option>Policy Holder</option>
+              <option>Third Party</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="fraudPolicyType">Policy type *</label>
+            <select id="fraudPolicyType" required>
+              <option value="">Select policy type</option>
+              <option>Sedan - All Perils</option>
+              <option>Sedan - Collision</option>
+              <option>Sedan - Liability</option>
+              <option>Sport - All Perils</option>
+              <option>Sport - Collision</option>
+              <option>Sport - Liability</option>
+              <option>Utility - All Perils</option>
+              <option>Utility - Collision</option>
+              <option>Utility - Liability</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="fraudDeductible">Deductible *</label>
+            <select id="fraudDeductible" required>
+              <option value="">Select deductible</option>
+              <option>300</option>
+              <option>400</option>
+              <option>500</option>
+              <option>700</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="fraudHolderAge">Age of policyholder *</label>
+            <select id="fraudHolderAge" required>
+              <option value="">Select age group</option>
+              <option>16 to 17</option>
+              <option>18 to 20</option>
+              <option>21 to 25</option>
+              <option>26 to 30</option>
+              <option>31 to 35</option>
+              <option>36 to 40</option>
+              <option>41 to 50</option>
+              <option>51 to 65</option>
+              <option>over 65</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="fraudAddressChange">Time since address change *</label>
+            <select id="fraudAddressChange" required>
+              <option value="">Select period</option>
+              <option>1 year</option>
+              <option>2 to 3 years</option>
+              <option>4 to 8 years</option>
+              <option>no change</option>
+              <option>under 6 months</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="fraudVehicleAge">Age of vehicle *</label>
+            <select id="fraudVehicleAge" required>
+              <option value="">Select vehicle age</option>
+              <option>new</option>
+              <option>2 years</option>
+              <option>3 years</option>
+              <option>4 years</option>
+              <option>5 years</option>
+              <option>6 years</option>
+              <option>7 years</option>
+              <option>more than 7</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="muted">
+          These fields must reflect the actual claim and policy records.
+          Do not guess missing values. Fault is mandatory for this model.
+        </p>
+
+        <button type="submit" id="fraudBtn">Run fraud screening</button>
+        <span id="fraudMsg" class="muted" role="status" aria-live="polite"></span>
+      </form>
+
+      <div id="fraudResult" style="display:none;margin-top:16px">
+        <h3>Latest fraud-screening result</h3>
+        <div id="fraudSummary"></div>
+        <details style="margin-top:10px">
+          <summary>View screening details</summary>
+          <pre id="fraudJson"></pre>
+        </details>
+      </div>
+
+      <div id="fraudHistory" style="margin-top:16px"></div>
+    </section>
+
+    <section class="card">
+      <h2>🧑‍⚖️ Adjuster review</h2>
+      <p class="muted">
+        Record the human decision for the selected assessment.
+        Model outputs do not make this decision automatically.
+      </p>
+
+      <form id="reviewForm">
+        <div class="row">
+          <div>
+            <label for="decision">Decision *</label>
+            <select id="decision" required>
+              <option value="approve">Approve</option>
+              <option value="reject">Reject</option>
+              <option value="escalate">Escalate</option>
+              <option value="request_more_info">Request more information</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="overrideSeverity">Override severity</label>
+            <select id="overrideSeverity">
+              <option value="">No override</option>
+              <option value="minor">Minor</option>
+              <option value="moderate">Moderate</option>
+              <option value="severe">Severe</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="overrideLow">Override cost low (₹)</label>
+            <input type="number" id="overrideLow" min="0" step="1" placeholder="12000">
+          </div>
+
+          <div>
+            <label for="overrideHigh">Override cost high (₹)</label>
+            <input type="number" id="overrideHigh" min="0" step="1" placeholder="18000">
+          </div>
+        </div>
+
+        <label for="overrideReason">Override reason</label>
+        <textarea id="overrideReason" rows="2" maxlength="2000"></textarea>
+
+        <label for="comments">Comments</label>
+        <textarea id="comments" rows="2" maxlength="2000"></textarea>
+
+        <div style="margin-top:12px">
+          <button type="submit" id="reviewBtn">Submit review</button>
+          <span id="reviewMsg" class="muted" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <div id="reviewsList" style="margin-top:16px"></div>
+    </section>
+  </main>
+
+  <script src="/ui/config.js"></script>
+  <script src="/ui/app.js"></script>
+  <script>
+    "use strict";
+
+    requireLogin();
+    renderHeader("");
+
+    const claimId = new URLSearchParams(location.search).get("id");
+
+    if (!claimId) {
+      location.replace("/ui/");
+    } else {
+      initializeClaimPage();
+    }
+
+    let currentAssessmentId = null;
+
+    const CLASS_COLORS = {
+      "dent": "#e11d48",
+      "scratch": "#2563eb",
+      "crack": "#16a34a",
+      "glass shatter": "#f59e0b",
+      "lamp broken": "#9333ea",
+      "tire flat": "#0891b2"
+    };
+
+    function showMessage(element, message, isError = false) {
+      element.textContent = message;
+      element.style.color = isError ? "#b91c1c" : "";
+    }
+
+    async function initializeClaimPage() {
+      await loadClaim();
+      await loadFraudHistory();
+    }
+
+    async function loadClaim() {
+      try {
+        const claim = await api(`/api/v1/claims/${encodeURIComponent(claimId)}`);
+
+        $("#claimHeader").innerHTML = `
+          <h2 style="margin:0 0 8px">${esc(claim.claim_number)}</h2>
+          <div class="muted">Claim ID: <code>${esc(claim.claim_id)}</code></div>
+          <div class="muted">Customer ref: ${esc(claim.customer_reference || "—")}</div>
+          <div class="muted">
+            Status: <span class="badge">${esc(claim.status)}</span>
+            • Created: ${esc(fmtDate(claim.created_at))}
+          </div>
+        `;
+
+        renderImages(claim.images || []);
+
+        try {
+          const assessment = await api(
+            `/api/v1/claims/${encodeURIComponent(claimId)}/assessment`
+          );
+          showAssessment(assessment);
+        } catch (error) {
+          if (error.status !== 404) {
+            showMessage($("#assessMsg"), error.message, true);
+          }
+        }
+      } catch (error) {
+        $("#claimHeader").innerHTML =
+          `<p style="color:#b91c1c">Unable to load claim: ${esc(error.message)}</p>`;
+      }
+    }
+
+    function renderImages(images) {
+      const list = $("#imagesList");
+      const select = $("#imageSelect");
+
+      if (!Array.isArray(images) || images.length === 0) {
+        list.innerHTML = '<p class="muted">No images uploaded yet.</p>';
+        select.innerHTML = '<option value="">Latest uploaded image</option>';
+        return;
+      }
+
+      list.innerHTML = images.map(image => `
+        <div style="border:1px solid #eef2f7;border-radius:8px;padding:10px;margin:8px 0">
+          <div>
+            <b>${esc(image.original_filename)}</b>
+            <span class="muted">
+              (${esc(image.file_bytes)} bytes,
+              ${esc(image.width ?? "?")} × ${esc(image.height ?? "?")})
+            </span>
+          </div>
+          <div class="muted" style="font-size:12px">
+            ID: <code>${esc(image.image_id)}</code>
+            • SHA-256:
+            <code>${esc(String(image.sha256 || "").slice(0, 16))}…</code>
+            • ${esc(fmtDate(image.uploaded_at))}
+          </div>
+        </div>
+      `).join("");
+
+      select.innerHTML =
+        '<option value="">Latest uploaded image</option>' +
+        images.map(image => `
+          <option value="${esc(image.image_id)}">
+            ${esc(image.original_filename)}
+            (${esc(String(image.image_id).slice(0, 8))}…)
+          </option>
+        `).join("");
+    }
+
+    $("#uploadForm").addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const button = $("#uploadBtn");
+      const message = $("#uploadMsg");
+      const file = $("#file").files[0];
+
+      if (!file) {
+        showMessage(message, "Select an image first.", true);
+        return;
+      }
+
+      button.disabled = true;
+      showMessage(message, "Uploading…");
+
+      try {
+        const formData = new FormData();
+        formData.append("file", file);
+
+        await api(`/api/v1/claims/${encodeURIComponent(claimId)}/images`, {
+          method: "POST",
+          body: formData,
+          isForm: true
+        });
+
+        $("#file").value = "";
+        showMessage(message, "Image uploaded successfully.");
+
+        const claim = await api(`/api/v1/claims/${encodeURIComponent(claimId)}`);
+        renderImages(claim.images || []);
+      } catch (error) {
+        showMessage(message, `Upload failed: ${error.message}`, true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    $("#assessBtn").addEventListener("click", async () => {
+      const button = $("#assessBtn");
+      const message = $("#assessMsg");
+
+      button.disabled = true;
+      $("#assessResult").style.display = "none";
+      showMessage(message, "Running assessment…");
+
+      try {
+        const imageId = $("#imageSelect").value || null;
+
+        const assessment = await api(
+          `/api/v1/claims/${encodeURIComponent(claimId)}/assess`,
+          {
+            method: "POST",
+            body: { image_id: imageId }
+          }
+        );
+
+        showAssessment(assessment);
+        showMessage(message, "Assessment completed.");
+      } catch (error) {
+        showMessage(message, `Assessment failed: ${error.message}`, true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    function drawBoxes(assessment) {
+      const preview = $("#preview");
+      const canvas = $("#boxCanvas");
+      const detections =
+        assessment.result?.severity_assessment?.detections || [];
+
+      if (!assessment.image_id) {
+        preview.style.display = "none";
+        return;
+      }
+
+      const image = new Image();
+
+      image.onload = () => {
+        const scale = Math.min(1, 700 / image.naturalWidth);
+
+        canvas.width = Math.round(image.naturalWidth * scale);
+        canvas.height = Math.round(image.naturalHeight * scale);
+
+        const context = canvas.getContext("2d");
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+        context.lineWidth = 3;
+        context.font = "bold 13px system-ui";
+
+        for (const detection of detections) {
+          if (!Array.isArray(detection.bbox) || detection.bbox.length !== 4) {
+            continue;
+          }
+
+          const [x, y, width, height] = detection.bbox;
+
+          if (![x, y, width, height].every(Number.isFinite)) {
+            continue;
+          }
+
+          const color = CLASS_COLORS[detection.class] || "#111827";
+
+          context.strokeStyle = color;
+          context.strokeRect(
+            x * canvas.width,
+            y * canvas.height,
+            width * canvas.width,
+            height * canvas.height
+          );
+
+          const confidence = Number(detection.confidence);
+          const label = `${detection.class} ${
+            Number.isFinite(confidence) ? Math.round(confidence * 100) : 0
+          }%`;
+
+          const labelY = Math.max(0, y * canvas.height - 18);
+
+          context.fillStyle = color;
+          context.fillRect(
+            x * canvas.width,
+            labelY,
+            context.measureText(label).width + 8,
+            18
+          );
+
+          context.fillStyle = "#ffffff";
+          context.fillText(label, x * canvas.width + 4, labelY + 13);
+        }
+
+        preview.style.display = "";
+      };
+
+      image.onerror = () => {
+        preview.style.display = "none";
+      };
+
+      // The file route needs the bearer token, so load it with fetch and show it from a blob URL.
+      apiBlobUrl(
+        `/api/v1/claims/${encodeURIComponent(claimId)}` +
+        `/images/${encodeURIComponent(assessment.image_id)}/file`
+      )
+        .then((url) => {
+          image.addEventListener("load", () => URL.revokeObjectURL(url), { once: true });
+          image.addEventListener("error", () => URL.revokeObjectURL(url), { once: true });
+          image.src = url;
+        })
+        .catch(() => {
+          preview.style.display = "none";
+        });
+    }
+
+    function showAssessment(assessment) {
+      if (!assessment || !assessment.assessment_id) {
+        throw new Error("The API returned an invalid assessment response.");
+      }
+
+      currentAssessmentId = assessment.assessment_id;
+
+      const result = assessment.result || {};
+      const severity = result.severity_assessment || {};
+      const gate = result.gate || {};
+      const cost = severity.cost_estimate?.plain || {};
+
+      $("#assessResult").style.display = "";
+
+      $("#assessSummary").innerHTML = `
+        <div class="muted">
+          Assessment <code>${esc(assessment.assessment_id)}</code>
+          • ${esc(fmtDate(assessment.created_at))}
+        </div>
+
+        <div class="row" style="margin-top:8px">
+          <div class="card" style="margin:0">
+            <div class="muted">Gate outcome</div>
+            <b>${esc(gate.outcome || "—")}</b>
+          </div>
+
+          <div class="card" style="margin:0">
+            <div class="muted">Severity</div>
+            <b>${esc(severity.severity_class || "—")}</b>
+            (tier: ${esc(severity.triage_tier || "—")})
+          </div>
+
+          <div class="card" style="margin:0">
+            <div class="muted">Risk score</div>
+            <b>${esc(severity.risk_score ?? "—")}</b>
+          </div>
+
+          <div class="card" style="margin:0">
+            <div class="muted">Illustrative cost</div>
+            <b>₹${esc(cost.low ?? "—")} – ₹${esc(cost.high ?? "—")}</b>
+          </div>
+        </div>
+      `;
+
+      $("#assessJson").textContent = JSON.stringify(result, null, 2);
+
+      drawBoxes(assessment);
+      loadReviews(assessment.assessment_id);
+    }
+
+    async function loadReviews(assessmentId) {
+      const element = $("#reviewsList");
+
+      try {
+        const reviews = await api(
+          `/api/v1/assessments/${encodeURIComponent(assessmentId)}/reviews`
+        );
+
+        if (!Array.isArray(reviews) || reviews.length === 0) {
+          element.innerHTML = '<p class="muted">No reviews recorded yet.</p>';
+          return;
+        }
+
+        element.innerHTML = '<h3>Review history</h3>' + reviews.map(review => `
+          <div style="border:1px solid #eef2f7;border-radius:8px;padding:10px;margin:6px 0">
+            <div>
+              <b>${esc(review.decision)}</b>
+              by ${esc(review.reviewer_id)}
+              • ${esc(fmtDate(review.reviewed_at))}
+            </div>
+            ${review.comments
+              ? `<div class="muted">Comments: ${esc(review.comments)}</div>`
+              : ""}
+            ${review.override_severity
+              ? `<div class="muted">Severity override: ${esc(review.override_severity)}</div>`
+              : ""}
+            ${review.override_cost_low_inr !== null && review.override_cost_low_inr !== undefined
+              ? `<div class="muted">Override cost: ₹${esc(review.override_cost_low_inr)} – ₹${esc(review.override_cost_high_inr ?? "—")}</div>`
+              : ""}
+            ${review.override_reason
+              ? `<div class="muted">Override reason: ${esc(review.override_reason)}</div>`
+              : ""}
+          </div>
+        `).join("");
+      } catch (error) {
+        element.innerHTML =
+          `<p class="muted">Unable to load review history: ${esc(error.message)}</p>`;
+      }
+    }
+
+    $("#reviewForm").addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const button = $("#reviewBtn");
+      const message = $("#reviewMsg");
+
+      if (!currentAssessmentId) {
+        showMessage(message, "Run an assessment before submitting a review.", true);
+        return;
+      }
+
+      const lowText = $("#overrideLow").value.trim();
+      const highText = $("#overrideHigh").value.trim();
+
+      const low = lowText === "" ? null : Number(lowText);
+      const high = highText === "" ? null : Number(highText);
+
+      if (
+        (low !== null && (!Number.isSafeInteger(low) || low < 0)) ||
+        (high !== null && (!Number.isSafeInteger(high) || high < 0))
+      ) {
+        showMessage(message, "Override costs must be non-negative whole numbers.", true);
+        return;
+      }
+
+      if (low !== null && high !== null && low > high) {
+        showMessage(message, "Override low cost cannot exceed override high cost.", true);
+        return;
+      }
+
+      const severity = $("#overrideSeverity").value || null;
+      const reason = $("#overrideReason").value.trim() || null;
+      const hasOverride = severity !== null || low !== null || high !== null;
+
+      if (hasOverride && !reason) {
+        showMessage(message, "Provide an override reason when changing model values.", true);
+        return;
+      }
+
+      if (!hasOverride && reason) {
+        showMessage(message, "An override reason requires at least one override value.", true);
+        return;
+      }
+
+      const body = {
+        decision: $("#decision").value,
+        comments: $("#comments").value.trim() || null,
+        override_severity: severity,
+        override_cost_low_inr: low,
+        override_cost_high_inr: high,
+        override_reason: reason
+      };
+
+      button.disabled = true;
+      showMessage(message, "Saving review…");
+
+      try {
+        await api(
+          `/api/v1/assessments/${encodeURIComponent(currentAssessmentId)}/review`,
+          { method: "POST", body }
+        );
+
+        showMessage(message, "Review saved successfully.");
+        $("#reviewForm").reset();
+
+        await loadReviews(currentAssessmentId);
+      } catch (error) {
+        showMessage(message, `Unable to save review: ${error.message}`, true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    function getFraudPayload() {
+      const week = Number($("#fraudWeek").value);
+
+      return {
+        Month: $("#fraudMonth").value,
+        WeekOfMonth: week,
+        Make: $("#fraudMake").value,
+        Fault: $("#fraudFault").value,
+        PolicyType: $("#fraudPolicyType").value,
+        Deductible: $("#fraudDeductible").value,
+        AgeOfPolicyHolder: $("#fraudHolderAge").value,
+        AddressChange_Claim: $("#fraudAddressChange").value,
+        AgeOfVehicle: $("#fraudVehicleAge").value
+      };
+    }
+
+    function showFraudResult(screening) {
+      $("#fraudResult").style.display = "";
+
+      const probability = Number(screening.fraud_probability);
+      const percentage = Number.isFinite(probability)
+        ? `${(probability * 100).toFixed(2)}%`
+        : "Unavailable";
+
+      $("#fraudSummary").innerHTML = `
+        <div class="row">
+          <div class="card" style="margin:0">
+            <div class="muted">Fraud probability</div>
+            <b>${esc(percentage)}</b>
+          </div>
+
+          <div class="card" style="margin:0">
+            <div class="muted">Priority band</div>
+            <b>${esc(screening.priority_band || "—")}</b>
+          </div>
+
+          <div class="card" style="margin:0">
+            <div class="muted">Investigation required</div>
+            <b>${screening.investigation_required ? "Yes" : "No"}</b>
+          </div>
+
+          <div class="card" style="margin:0">
+            <div class="muted">Threshold</div>
+            <b>${esc(screening.decision_threshold)}</b>
+            <div class="muted">${esc(screening.threshold_status)}</div>
+          </div>
+        </div>
+
+        <p class="muted">
+          Automatic rejection: ${screening.automatic_rejection ? "Yes" : "No"}.
+          Human review required: ${screening.human_review_required ? "Yes" : "No"}.
+        </p>
+
+        <p class="muted">
+          Dataset period: ${esc(screening.dataset_period || "—")}
+        </p>
+
+        <p>${esc(screening.note || "")}</p>
+      `;
+
+      $("#fraudJson").textContent = JSON.stringify(screening, null, 2);
+    }
+
+    async function loadFraudHistory() {
+      const element = $("#fraudHistory");
+
+      try {
+        const history = await api(
+          `/api/v1/claims/${encodeURIComponent(claimId)}/fraud-screenings`
+        );
+
+        const screenings = history.screenings || [];
+
+        if (screenings.length === 0) {
+          element.innerHTML =
+            '<p class="muted">No fraud-screening history recorded for this claim.</p>';
+          return;
+        }
+
+        element.innerHTML = `
+          <h3>Fraud-screening history</h3>
+          ${screenings.map(screening => `
+            <div style="border:1px solid #eef2f7;border-radius:8px;padding:10px;margin:6px 0">
+              <div>
+                <b>${esc(screening.priority_band)}</b>
+                • Probability:
+                ${esc((Number(screening.fraud_probability) * 100).toFixed(2))}%
+              </div>
+              <div class="muted">
+                ${esc(fmtDate(screening.created_at))}
+                • Investigation:
+                ${screening.investigation_required ? "Required" : "Not flagged"}
+              </div>
+              <div class="muted">
+                Human review required:
+                ${screening.human_review_required ? "Yes" : "No"}
+              </div>
+            </div>
+          `).join("")}
+        `;
+      } catch (error) {
+        if (error.status === 404) {
+          element.innerHTML =
+            '<p class="muted">No fraud-screening history recorded for this claim.</p>';
+        } else {
+          element.innerHTML =
+            `<p class="muted">Unable to load fraud history: ${esc(error.message)}</p>`;
+        }
+      }
+    }
+
+    $("#fraudForm").addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const button = $("#fraudBtn");
+      const message = $("#fraudMsg");
+
+      const payload = getFraudPayload();
+
+      if (Object.values(payload).some(value => value === "" || value === null)) {
+        showMessage(message, "Complete all required fraud-screening fields.", true);
+        return;
+      }
+
+      if (!Number.isInteger(payload.WeekOfMonth) ||
+          payload.WeekOfMonth < 1 ||
+          payload.WeekOfMonth > 5) {
+        showMessage(message, "Week of month must be between 1 and 5.", true);
+        return;
+      }
+
+      button.disabled = true;
+      showMessage(message, "Running fraud screening…");
+
+      try {
+        const screening = await api(
+          `/api/v1/claims/${encodeURIComponent(claimId)}/fraud-screenings`,
+          {
+            method: "POST",
+            body: payload
+          }
+        );
+
+        showFraudResult(screening);
+        showMessage(message, "Fraud screening saved. Adjuster investigation remains a human decision.");
+
+        await loadFraudHistory();
+      } catch (error) {
+        showMessage(message, `Fraud screening failed: ${error.message}`, true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    
+    // Viewers are read-only. This is cosmetic; the server enforces it too.
+    if (!auth.canWrite()) {
+      const readOnly = "Read-only access: your role cannot do this.";
+
+      disableForm($("#uploadForm"));
+      disableForm($("#fraudForm"));
+      disableForm($("#reviewForm"));
+      $("#assessBtn").disabled = true;
+
+      showMessage($("#uploadMsg"), readOnly);
+      showMessage($("#assessMsg"), readOnly);
+      showMessage($("#fraudMsg"), readOnly);
+      showMessage($("#reviewMsg"), readOnly);
+    }
+    
+  </script>
+</body>
+</html>

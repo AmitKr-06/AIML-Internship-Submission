@@ -1,102 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>InsureClaim Vision — Dashboard</title>
-  <link rel="stylesheet" href="/ui/style.css">
-</head>
-<body>
-  <header>
-    <h1>🚗 InsureClaim Vision</h1>
-    <nav id="nav"></nav>
-  </header>
-
-  <main>
-    <div class="card">
-      <h2>➕ New claim</h2>
-      <form id="createForm">
-        <div class="row">
-          <div>
-            <label>Claim number *</label>
-            <input type="text" id="claimNumber" required maxlength="64" placeholder="CLM-2026-0001">
-          </div>
-          <div>
-            <label>Customer reference (optional)</label>
-            <input type="text" id="customerRef" maxlength="64" placeholder="CUST-REF-123">
-          </div>
-        </div>
-        <div style="margin-top:14px">
-          <button type="submit" id="createBtn">Create claim</button>
-          <span class="muted" id="createMsg" style="margin-left:10px"></span>
-        </div>
-      </form>
-    </div>
-
-    <div class="card">
-      <div style="display:flex;align-items:center;justify-content:space-between">
-        <h2 style="margin:0">📋 Claims</h2>
-        <button class="secondary" id="refreshBtn">↻ Refresh</button>
-      </div>
-      <p class="muted" id="claimsMsg">Loading…</p>
-      <table id="claimsTable" style="display:none">
-        <thead><tr>
-          <th>Claim #</th><th>Customer ref</th><th>Status</th><th>Created</th><th></th>
-        </tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-  </main>
-
-  <script src="/ui/config.js"></script>
-  <script src="/ui/app.js"></script>
-  <script>
-    renderHeader('home');
-
-    async function loadClaims() {
-      const msg = $("#claimsMsg");
-      const tbl = $("#claimsTable");
-      msg.textContent = "Loading…"; msg.style.display = "";
-      tbl.style.display = "none";
-      try {
-        const claims = await api("/api/v1/claims?limit=200");
-        if (!claims || claims.length === 0) {
-          msg.textContent = "No claims yet. Create one above to get started.";
-          return;
-        }
-        const tbody = tbl.querySelector("tbody");
-        tbody.innerHTML = claims.map(c => `
-          <tr>
-            <td><b>${esc(c.claim_number)}</b><div class="muted">${esc(c.claim_id.slice(0,8))}…</div></td>
-            <td>${esc(c.customer_reference || "—")}</td>
-            <td><span class="badge">${esc(c.status)}</span></td>
-            <td class="muted">${fmtDate(c.created_at)}</td>
-            <td><a href="/ui/claim.html?id=${encodeURIComponent(c.claim_id)}">Open →</a></td>
-          </tr>`).join("");
-        tbl.style.display = "";
-        msg.style.display = "none";
-      } catch (e) {
-        msg.textContent = "❌ " + e.message;
-      }
-    }
-
-    $("#createForm").onsubmit = async (ev) => {
-      ev.preventDefault();
-      const btn = $("#createBtn"), msg = $("#createMsg");
-      btn.disabled = true; msg.textContent = "Creating…";
-      try {
-        const claim_number = $("#claimNumber").value.trim();
-        const customer_reference = $("#customerRef").value.trim() || null;
-        const c = await api("/api/v1/claims", { method: "POST", body: { claim_number, customer_reference } });
-        msg.innerHTML = `✅ Created. <a href="/ui/claim.html?id=${encodeURIComponent(c.claim_id)}">Open claim →</a>`;
-        $("#claimNumber").value = ""; $("#customerRef").value = "";
-        loadClaims();
-      } catch (e) {
-        msg.textContent = "❌ " + e.message;
-      } finally { btn.disabled = false; }
-    };
-
-    $("#refreshBtn").onclick = loadClaims;
-    loadClaims();
-  </script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="InsureClaim Vision claim assessment and adjuster review" />
+    <title>InsureClaim Vision</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
