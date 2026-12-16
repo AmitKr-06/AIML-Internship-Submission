@@ -9,9 +9,9 @@ stages:
       size: 5344
     - path: models
       hash: md5
-      md5: 507f77a49c5830d44c139ef06f655239.dir
-      size: 772112772
-      nfiles: 61
+      md5: ae02449fe850a422e3467cd1630af0e8.dir
+      size: 772113413
+      nfiles: 67
     - path: scripts/verify_contract.py
       hash: md5
       md5: 4dcfa0e8d1b6f7f7d296c0419e436909
