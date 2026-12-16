@@ -1,0 +1,5 @@
+outs:
+- md5: 5cbe827fc241c8b39bb3c872e3f567fc
+  size: 461844
+  hash: md5
+  path: fraud_model.pkl
