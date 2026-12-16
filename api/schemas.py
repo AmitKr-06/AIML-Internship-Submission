@@ -4,15 +4,76 @@ Request and response models of the claim endpoints (the assessment result itself
 from datetime import datetime
 from typing import Any, Dict, List, Literal, Optional, Union
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, AwareDatetime, Field, model_validator
 
 from src.schemas.assessment import AssessmentResponse, ErrorResponse
 
 
 class ClaimCreate(BaseModel):
     claim_number: str = Field(min_length=1, max_length=64)
-    customer_reference: Optional[str] = Field(default=None, max_length=64)    # a reference only, no names or contact details
+    customer_reference: Optional[str] = Field(
+        default=None, max_length=64
+    )
     vehicle_details: Optional[Dict[str, Any]] = None
+
+    incident_at: Optional[AwareDatetime] = None
+    reported_at: Optional[AwareDatetime] = None
+
+    incident_latitude: Optional[float] = Field(
+        default=None, ge=-90, le=90
+    )
+    incident_longitude: Optional[float] = Field(
+        default=None, ge=-180, le=180
+    )
+
+    @model_validator(mode="after")
+    def validate_incident_coordinates(self):
+        if (
+            (self.incident_latitude is None)
+            != (self.incident_longitude is None)
+        ):
+            raise ValueError(
+                "incident_latitude and incident_longitude must be "
+                "provided together"
+            )
+        return self
+
+
+class FraudMetadataIn(BaseModel):
+    """Raw metadata required by the frozen fraud model."""
+    Month: str
+    WeekOfMonth: int = Field(ge=1, le=5, strict=True)
+    Make: str
+    Fault: str
+    PolicyType: str
+    Deductible: str
+    AgeOfPolicyHolder: str
+    AddressChange_Claim: str
+    AgeOfVehicle: str
+
+
+class FraudScreeningRecord(BaseModel):
+    """One persisted fraud-screening result."""
+    screening_id: str
+    claim_id: str
+    fraud_probability: float
+    priority_band: Literal["LOW", "MEDIUM", "HIGH"]
+    investigation_required: bool
+    decision_threshold: float
+    threshold_status: str
+    automatic_rejection: bool
+    human_review_required: bool
+    dataset_period: str
+    note: str
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class FraudScreeningHistoryOut(BaseModel):
+    """Fraud-screening history for one claim."""
+    claim_id: str
+    screenings: List[FraudScreeningRecord]
 
 
 class ImageOut(BaseModel):
@@ -29,10 +90,17 @@ class ImageOut(BaseModel):
 
 class ClaimOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
+
     claim_id: str
     claim_number: str
     customer_reference: Optional[str] = None
     vehicle_details: Optional[Dict[str, Any]] = None
+
+    incident_at: Optional[datetime] = None
+    reported_at: Optional[datetime] = None
+    incident_latitude: Optional[float] = None
+    incident_longitude: Optional[float] = None
+
     status: str
     created_at: datetime
     images: List[ImageOut]
@@ -81,3 +149,40 @@ class ReviewOut(BaseModel):
     override_reason: Optional[str] = None
     comments: Optional[str] = None
     reviewed_at: datetime
+
+# One rule that fired. evidence tells the adjuster where to look.
+class FraudSignalOut(BaseModel):
+    rule: str
+    description: str
+    evidence: Dict[str, Any]
+
+
+class FraudScreeningOut(BaseModel):
+    claim_id: str
+    status: str                          # no_rule_triggered | review_required | insufficient_information
+    signals: List[FraudSignalOut]
+    note: str
+
+
+class LoginIn(BaseModel):
+    """Username and password submitted to the login endpoint."""
+    username: str = Field(min_length=1, max_length=64)
+    password: str = Field(min_length=1, max_length=72)
+
+
+class TokenOut(BaseModel):
+    """JWT access token returned after successful authentication."""
+    access_token: str
+    token_type: Literal["bearer"] = "bearer"
+    expires_in: int
+
+
+class UserOut(BaseModel):
+    """Safe user representation; never exposes password hashes."""
+    model_config = ConfigDict(from_attributes=True)
+
+    user_id: str
+    username: str
+    role: Literal["admin", "adjuster", "viewer"]
+    is_active: bool
+    created_at: datetime
