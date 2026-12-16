@@ -1,13 +1,19 @@
 """
-Database connection. The address comes from the DATABASE_URL environment variable, never from the code:
+Database connection management.
 
-  development / tests   sqlite:///insureclaim_dev.db   (default, no install needed)
-  production            postgresql+psycopg2://user:password@host:5432/insureclaim
+Development and tests:
+    SQLite, with automatic table creation.
+
+Production:
+    PostgreSQL, with schema managed exclusively by Alembic.
 """
+
 import os
+from pathlib import Path
 from typing import Optional
 
-from sqlalchemy import create_engine
+from dotenv import load_dotenv
+from sqlalchemy import create_engine, inspect
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
@@ -15,22 +21,54 @@ from api.db.models import Base
 
 DEFAULT_URL = "sqlite:///insureclaim_dev.db"
 
+# Load project-root .env without overriding explicitly supplied environment variables.
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(PROJECT_ROOT / ".env", override=False)
 
-# Creates the engine for the given URL (or DATABASE_URL, or the SQLite default).
+
 def make_engine(url: Optional[str] = None):
-    url = url or os.environ.get("DATABASE_URL", DEFAULT_URL)
+    """Create the database engine using an explicit URL or DATABASE_URL."""
+
+    if url is None:
+        load_dotenv(PROJECT_ROOT / ".env", override=False)
+        url = os.environ.get("DATABASE_URL", DEFAULT_URL)
+
     options = {}
+
     if url.startswith("sqlite"):
         options["connect_args"] = {"check_same_thread": False}
+
         if url in ("sqlite://", "sqlite:///:memory:"):
-            options["poolclass"] = StaticPool          # one shared in-memory database for all threads (tests)
+            options["poolclass"] = StaticPool
+
     return create_engine(url, **options)
 
 
-# Creates the tables that do not exist yet (development and tests; PostgreSQL gets migrations later).
 def init_db(engine) -> None:
-    Base.metadata.create_all(engine)
+    """
+    Initialize SQLite tables for development and tests.
 
-# A factory that gives one database session per request.
+    PostgreSQL schema changes must be applied through Alembic.
+    """
+
+    if engine.dialect.name == "sqlite":
+        Base.metadata.create_all(engine)
+        return
+
+    if engine.dialect.name == "postgresql":
+        if not inspect(engine).has_table("alembic_version"):
+            raise RuntimeError(
+                "PostgreSQL schema is not initialized. "
+                "Run 'alembic upgrade head' before starting the API."
+            )
+        return
+
+    raise RuntimeError(
+        f"Unsupported database dialect: {engine.dialect.name}"
+    )
+
+
 def make_session_factory(engine):
+    """Create one database session per request."""
+
     return sessionmaker(bind=engine, expire_on_commit=False)

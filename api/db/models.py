@@ -15,7 +15,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import List, Optional
 
-from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint, CheckConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 # What an adjuster can decide. The model never makes these decisions.
@@ -36,13 +36,70 @@ class Base(DeclarativeBase):
 
 class Claim(Base):
     __tablename__ = "claims"
-    claim_id: Mapped[str] = mapped_column(String(32), primary_key=True, default=_new_id)
-    claim_number: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+
+    claim_id: Mapped[str] = mapped_column(
+        String(32), primary_key=True, default=_new_id
+    )
+    claim_number: Mapped[str] = mapped_column(
+        String(64), unique=True, index=True
+    )
     customer_reference: Mapped[Optional[str]] = mapped_column(String(64))
     vehicle_details: Mapped[Optional[dict]] = mapped_column(JSON)
+
+    # Claim lifecycle timestamps. created_at remains the submission timestamp.
+    incident_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    reported_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+
+    # Coordinates of the reported incident, not a trusted policy location.
+    incident_latitude: Mapped[Optional[float]] = mapped_column(
+        Float, nullable=True
+    )
+    incident_longitude: Mapped[Optional[float]] = mapped_column(
+        Float, nullable=True
+    )
+
     status: Mapped[str] = mapped_column(String(32), default="open")
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_now
+    )
+
+    images: Mapped[List["ClaimImage"]] = relationship(
+        back_populates="claim"
+    )
+
+
+class ClaimFraudProfile(Base):
+    """Validated-source metadata supplied for fraud screening; one profile per claim."""
+    __tablename__ = "claim_fraud_profiles"
+
+    profile_id: Mapped[str] = mapped_column(String(32), primary_key=True, default=_new_id)
+    claim_id: Mapped[str] = mapped_column(ForeignKey("claims.claim_id"), unique=True, index=True)
+    raw_metadata: Mapped[dict] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
-    images: Mapped[List["ClaimImage"]] = relationship(back_populates="claim")
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)
+
+
+class FraudScreening(Base):
+    """Immutable result of one fraud-risk screening run."""
+    __tablename__ = "fraud_screenings"
+
+    screening_id: Mapped[str] = mapped_column(String(32), primary_key=True, default=_new_id)
+    claim_id: Mapped[str] = mapped_column(ForeignKey("claims.claim_id"), index=True)
+    fraud_probability: Mapped[float] = mapped_column(Float)
+    priority_band: Mapped[str] = mapped_column(String(16))
+    investigation_required: Mapped[bool] = mapped_column(Boolean)
+    decision_threshold: Mapped[float] = mapped_column(Float)
+    threshold_status: Mapped[str] = mapped_column(String(32))
+    automatic_rejection: Mapped[bool] = mapped_column(Boolean, default=False)
+    human_review_required: Mapped[bool] = mapped_column(Boolean, default=True)
+    dataset_period: Mapped[str] = mapped_column(String(32))
+    note: Mapped[str] = mapped_column(Text)
+    result: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
 class ClaimImage(Base):
@@ -53,6 +110,7 @@ class ClaimImage(Base):
     storage_path: Mapped[str] = mapped_column(String(500))
     original_filename: Mapped[str] = mapped_column(String(200))
     sha256: Mapped[str] = mapped_column(String(64), index=True)       # same hash in another claim = duplicate signal (later)
+    phash: Mapped[Optional[str]] = mapped_column(String(32), index=True)          # 64-bit perceptual hash (hex), for near-duplicate checks
     file_bytes: Mapped[int] = mapped_column(Integer)
     width: Mapped[Optional[int]] = mapped_column(Integer)
     height: Mapped[Optional[int]] = mapped_column(Integer)
@@ -116,3 +174,39 @@ class AuditLog(Base):
     entity_id: Mapped[str] = mapped_column(String(32), index=True)
     details: Mapped[Optional[dict]] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class User(Base):
+    """Application users and their authentication credentials."""
+    __tablename__ = "users"
+    __table_args__ = (
+        CheckConstraint(
+            "role IN ('admin', 'adjuster', 'viewer')",
+            name="ck_users_role",
+        ),
+    )
+
+    user_id: Mapped[str] = mapped_column(
+        String(32), primary_key=True, default=_new_id
+    )
+    username: Mapped[str] = mapped_column(
+        String(64), unique=True, index=True, nullable=False
+    )
+    password_hash: Mapped[str] = mapped_column(
+        String(255), nullable=False
+    )
+    role: Mapped[str] = mapped_column(
+        String(16), nullable=False, default="viewer"
+    )
+    is_active: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=True
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=_now
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=_now, onupdate=_now
+    )
+    last_login_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
