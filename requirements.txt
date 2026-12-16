@@ -27,7 +27,7 @@ ultralytics
 grad-cam
 
 # ML
-scikit-learn
+scikit-learn==1.7.2
 xgboost
 lightgbm==4.7.0
 shap
