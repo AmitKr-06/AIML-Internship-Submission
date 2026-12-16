@@ -1,4 +1,4 @@
-# ---------------------------------------------------------------
+﻿# ---------------------------------------------------------------
 # PyTorch (reference only - NOT installed from this file)
 # Install the CUDA :
 #   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
@@ -29,7 +29,7 @@ grad-cam
 # ML
 scikit-learn
 xgboost
-lightgbm
+lightgbm==4.7.0
 shap
 imbalanced-learn
 
@@ -45,12 +45,17 @@ python-multipart
 sqlalchemy
 alembic
 psycopg2-binary
-python-jose
-passlib[bcrypt]
+python-jose==3.5.0
+passlib[bcrypt]==1.7.4
 python-json-logger
+bcrypt==4.0.1
 prometheus-client
 
 # Testing
 pytest
 httpx
 pytest-cov
+# Runtime model dependencies
+catboost==1.2.10
+dill
+

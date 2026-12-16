@@ -1,106 +1,173 @@
-"""
-logging configuration for InsureClaim-Vision.
-
-Usage:
-    from src.logger import get_logger
-
-    logger = get_logger(__name__)
-    logger.info("Pipeline started")
-    logger.debug("Debug details")
-"""
-
 import logging
-import os
-import sys
 from logging.handlers import RotatingFileHandler
-from datetime import datetime
 from pathlib import Path
+from typing import Optional, Union
 
+from src.constants import LOGS_DIR
 
-# Project root = parent of the src/ folder that contains this file
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-
-# Constants: log file configuration
-LOG_DIR = "logs"
-LOG_FILE = f"{datetime.now().strftime('%m_%d_%Y_%H_%M_%S')}.log"
-MAX_LOG_SIZE = 5 * 1024 * 1024   # 5 MB
-BACKUP_COUNT = 3                 # number of backup log files to keep
-
+# LOGGER SETTINGS
 LOGGER_NAME = "insureclaim"
-LOG_FORMAT = "[%(asctime)s] %(name)s - %(levelname)s - %(message)s"
+LOG_FORMAT = ("[%(asctime)s] %(name)s - %(levelname)s - %(message)s")
+
+DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
+
+MAX_LOG_FILE_SIZE = 5 * 1024 * 1024  # 5 MB
+BACKUP_COUNT = 3
+
 _FILE_HANDLER_NAME = "insureclaim_file"
 _CONSOLE_HANDLER_NAME = "insureclaim_console"
 
-# Construct log file path
-log_dir_path = os.path.join(PROJECT_ROOT, LOG_DIR)
-os.makedirs(log_dir_path, exist_ok=True)
-log_file_path = os.path.join(log_dir_path, LOG_FILE)
+# INTERNAL HELPERS
+
+def _to_level(level: Union[str, int]) -> int:
+    """Convert a logging level name or integer into a valid level."""
+
+    if isinstance(level, int):
+        if level not in (logging.DEBUG, logging.INFO, logging.WARNING, logging.ERROR, logging.CRITICAL):
+            raise ValueError(f"Invalid logging level: {level}")
+        return level
+
+    if not isinstance(level, str):
+        raise TypeError("Logging level must be a string or integer.")
+
+    numeric_level = getattr(logging, level.strip().upper(), None)
+
+    if not isinstance(numeric_level, int):
+        raise ValueError(f"Invalid logging level: {level}")
+
+    return numeric_level
 
 
-def _to_level(level) -> int:
-    """Accepts 10 / 'DEBUG' logging.DEBUG and returns the numeric level."""
-    if isinstance(level, str):
-        return logging.getLevelName(level.upper())
-    return int(level)
+def _find_handler(logger: logging.Logger, handler_name: str) -> Optional[logging.Handler]:
+    """Find a handler by its assigned name."""
+
+    for handler in logger.handlers:
+        if handler.get_name() == handler_name:
+            return handler
+
+    return None
 
 
-def _find_handler(logger: logging.Logger, name: str):
-    return next((h for h in logger.handlers if h.get_name() == name), None)
+def _create_formatter() -> logging.Formatter:
+    return logging.Formatter(fmt=LOG_FORMAT, datefmt=DATE_FORMAT)
 
+# LOGGER CONFIGURATION
 
-def configure_logger(console_level = logging.INFO, file_level = logging.DEBUG,
-                     log_to_file: bool = True) -> logging.Logger:
+def configure_logger(logger_name: str = LOGGER_NAME, console_level: Union[str, int] = "INFO", file_level: Union[str, int] = "DEBUG", log_to_file: bool = True) -> logging.Logger:
     """
-    Configures the project logger with a rotating file handler and a console handler.
-    Safe to call repeatedly (e.g. re-running a notebook cell): handlers are never duplicated.
+    Configure a project logger.
+
+    Console:
+        Displays messages at console_level and above.
+
+    File:
+        Writes messages at file_level and above using rotation.
+
+    Repeated calls do not create duplicate handlers.
     """
-    logger = logging.getLogger(LOGGER_NAME)
+
+    console_level = _to_level(console_level)
+    file_level = _to_level(file_level)
+
+    logger = logging.getLogger(logger_name)
+
     logger.setLevel(logging.DEBUG)
-    logger.propagate = False             # avoids duplicate lines when root already has handlers (Jupyter, ultralytics)
+    logger.propagate = False
 
-    formatter = logging.Formatter(LOG_FORMAT)
+    formatter = _create_formatter()
 
-    # Console handler 
+    # CONSOLE HANDLER
+
     console_handler = _find_handler(logger, _CONSOLE_HANDLER_NAME)
+
     if console_handler is None:
         console_handler = logging.StreamHandler()
         console_handler.set_name(_CONSOLE_HANDLER_NAME)
-        console_handler.setFormatter(formatter)
         logger.addHandler(console_handler)
-    console_handler.setLevel(_to_level(console_level))
 
-    # File handler with rotation (delay=True: the file is created on the first message)
+    console_handler.setLevel(console_level)
+    console_handler.setFormatter(formatter)
+
+    # ROTATING FILE HANDLER
+
     file_handler = _find_handler(logger, _FILE_HANDLER_NAME)
-    if log_to_file and file_handler is None:
-        file_handler = RotatingFileHandler(log_file_path, maxBytes=MAX_LOG_SIZE,
-                                           backupCount=BACKUP_COUNT, encoding="utf-8", delay=True)
-        file_handler.set_name(_FILE_HANDLER_NAME)
+
+    if log_to_file:
+        Path(LOGS_DIR).mkdir(parents=True, exist_ok=True)
+        if file_handler is None:
+            log_file = Path(LOGS_DIR) / "insureclaim.log"
+            file_handler = RotatingFileHandler(filename=str(log_file), maxBytes=MAX_LOG_FILE_SIZE,backupCount=BACKUP_COUNT, encoding="utf-8")
+
+            file_handler.set_name(_FILE_HANDLER_NAME)
+            logger.addHandler(file_handler)
+
+        file_handler.setLevel(file_level)
         file_handler.setFormatter(formatter)
-        logger.addHandler(file_handler)
-    if file_handler is not None:
-        file_handler.setLevel(_to_level(file_level))
+
+    elif file_handler is not None:
+
+        logger.removeHandler(file_handler)
+        file_handler.close()
 
     return logger
 
-def get_logger(name: str = None) -> logging.Logger:
-    """Returns a child of the project logger, e.g. get_logger(__name___)."""
-    base = configure_logger() if not logging.getLogger(LOGGER_NAME).handlers \
-        else logging.getLogger(LOGGER_NAME)
+# PUBLIC LOGGER ACCESS
+
+def get_logger(name: Optional[str] = None) -> logging.Logger:
+    """
+    Return a project logger or a named child logger.
+
+    Examples:
+        get_logger()
+        get_logger(__name__)
+    """
+
+    root_logger = logging.getLogger(LOGGER_NAME)
+
+    if not any(handler.get_name() == _CONSOLE_HANDLER_NAME
+        for handler in root_logger.handlers):
+        configure_logger()
+
     if not name or name == LOGGER_NAME:
-        return base
+        return root_logger
+
+    if name.startswith(LOGGER_NAME + "."):
+        return logging.getLogger(name)
+
     return logging.getLogger(f"{LOGGER_NAME}.{name}")
 
+# LOGGER LEVEL CONTROL
 
-def set_console_level(level) -> None:
-    handler = _find_handler(configure_logger(), _FILE_HANDLER_NAME)
-    if handler is not None:
-        handler.setLevel(_to_level(level))
+def set_console_level(level: Union[str, int], logger_name: str = LOGGER_NAME) -> None:
+    """Change the console handler level without changing file logging."""
+
+    logger = logging.getLogger(logger_name)
+    handler = _find_handler(logger, _CONSOLE_HANDLER_NAME)
+
+    if handler is None:
+        raise RuntimeError(f"Console handler not configured for logger: {logger_name}")
+
+    handler.setLevel(_to_level(level))
 
 
-def setup_notebook_logging(level="INFO", log_to_file: bool = False) -> logging.Logger:
-    """Call once at the top of a notebook. Console only by default, so no log file per kernel."""
-    return configure_logger(console_level=level, log_to_file=log_to_file)
+def set_file_level(level: Union[str, int], logger_name: str = LOGGER_NAME) -> None:
+    """Change the rotating file handler level."""
 
+    logger = logging.getLogger(logger_name)
+    handler = _find_handler(logger, _FILE_HANDLER_NAME)
 
-# Configure the logger on import
+    if handler is None:
+        raise RuntimeError(f"File handler not configured for logger: {logger_name}")
+
+    handler.setLevel(_to_level(level))
+
+# NOTEBOOK LOGGING
+
+def setup_notebook_logging(level: Union[str, int] = "INFO") -> logging.Logger:
+    """Configure console-only logging for notebook execution."""
+
+    return configure_logger(logger_name=LOGGER_NAME, console_level=level, log_to_file=False)
+
+# INITIAL PROJECT LOGGER
+
 configure_logger()

@@ -28,7 +28,7 @@ logger = get_logger(__name__)
 # What the risk model returns for one image.
 @dataclass(frozen=True)
 class RiskResult:
-    risk_score: float        # P(moderate or severe) from the model (a ranking score)
+    risk_score: float        # Uncalibrated model ranking score for moderate-or-severe damage
     tier: str                # "low_risk_preliminary" | "human_review" | "priority_inspection"
 
 

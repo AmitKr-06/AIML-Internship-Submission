@@ -25,6 +25,8 @@ from src.severity.triage import TIER_LOW, models_disagree
 def assess_from_dets(dets: Sequence[Dict], risk_model, severity_model) -> Dict:
     cfg = get_config().severity_and_cost
     dets, warnings = validate_boxes(dets)
+    # Match NB09: only detections at or above the configured YOLO threshold
+    dets = [d for d in dets if d['conf'] >= cfg.yolo_conf]
 
     # No boxes: the models are not run and no cost is given.
     if not dets:

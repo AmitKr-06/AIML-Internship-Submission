@@ -1,198 +1,249 @@
-import hashlib, json, os, sys, dill, yaml
+import hashlib, json, dill, yaml
 from pathlib import Path
+from typing import Any, Iterable, Optional, Union
+
 import numpy as np
 from pandas import DataFrame
 
-from src.exception import (ArtifactNotFoundError, ChecksumMismatchError, DatasetNotFoundError, InsureClaimError)
 from src.constants import IMAGE_EXTENSIONS, PROJECT_ROOT
-from src.logger import  get_logger
+from src.exception import (ArtifactNotFoundError, ChecksumMismatchError, DataError)
+from src.logger import get_logger
+
 
 logger = get_logger(__name__)
 
-def _ensure_parent_dir(file_path) -> None:
-    """Creates the parent folder of a file path (safe when the path has no folder part)."""
-    parent = os.path.dirname(os.fspath(file_path))
-    if parent:
-        os.makedirs(parent, exist_ok= True)
+PathLike = Union[str, Path]
 
-def resolve_path(path) -> Path:
+# PATH HELPERS
+def _ensure_parent_dir(file_path: PathLike) -> Path:
+    """Create the parent directory of a file if it does not exist."""
+
+    path = Path(file_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    return path
+
+
+def resolve_path(path: PathLike) -> Path:
     """
-    Resolves a project-relative path (as stored in configs/input_gate_contract.json)
-    against the project root, so it works from any working directory.
+    Resolve a path.
+
+    Absolute paths remain absolute.
+    Relative paths are resolved from PROJECT_ROOT.
     """
-    p = Path(path)
-    return p if p.is_absolute() else (PROJECT_ROOT / p).resolve()
+    if path is None:
+        raise ValueError("Path cannot be None.")
+    resolved = Path(path).expanduser()
+    if not resolved.is_absolute():
+        resolved = PROJECT_ROOT / resolved
+    return resolved.resolve()
 
-def read_yaml_file(file_path: str) -> dict:
+# JSON UTILITIES
+def read_json_file(file_path: PathLike) -> Any:
+    """Read and return JSON content."""
+    path = resolve_path(file_path)
+
+    if not path.is_file():
+        raise ArtifactNotFoundError(f"JSON file not found: {path}")
+
     try:
-        if not os.path.exists(file_path):
-            raise ArtifactNotFoundError(f"YAML file not found: {file_path}", sys)
-        with open(file_path, "rb") as yaml_file:
-            return yaml.safe_load(yaml_file)
-    except InsureClaimError:
-        raise
-    except Exception as e:
-        raise InsureClaimError(e, sys) from e
+        with path.open("r", encoding="utf-8") as file:
+            return json.load(file)
+    except json.JSONDecodeError as exc:
+        raise DataError(f"Invalid JSON in {path}: {exc}") from exc
 
+    except OSError as exc:
+        raise DataError(f"Could not read JSON file {path}: {exc}") from exc
 
-def write_yaml_file(file_path: str, content: object, replace: bool = False) -> None:
-    """Writes content to a YAML file. With replace= False an existing file is not overwritten."""
+def write_json_file(file_path: PathLike, data: Any, indent: int = 4) -> Path:
+    """Write data to a JSON file."""
+    path = _ensure_parent_dir(resolve_path(file_path))
+
     try:
-        if os.path.exists(file_path):
-            if not replace:
-                raise FileExistsError(f"{file_path} already exists (use replace=True)")
-            os.remove(file_path)
-        _ensure_parent_dir(file_path)
-        with open(file_path, "w", encoding="utf-8") as file:
-            yaml.dump(content, file)
+        with path.open("w", encoding="utf-8") as file:
+            json.dump(data, file, indent=indent, ensure_ascii=False)
+        logger.info("JSON file saved: %s", path)
+        return path
 
-    except Exception as e:
-        raise InsureClaimError(e, sys) from e
+    except (TypeError, ValueError, OSError) as exc:
+        raise DataError(f"Could not write JSON file {path}: {exc}") from exc
 
+# YAML UTILITIES
 
-def read_json_file(file_path: str) -> dict:
-    """Reads a JSON file (used for the frozen configs in configs/*.json)."""
+def read_yaml_file(file_path: PathLike) -> Any:
+    """Read YAML safely."""
+    path = resolve_path(file_path)
+    if not path.is_file():
+        raise ArtifactNotFoundError(f"YAML file not found: {path}")
     try:
-        if not os.path.exists(file_path):
-            raise ArtifactNotFoundError(f"JSON file not found: {file_path}", sys)
-        with open(file_path, "r", encoding="utf-8") as json_file:
-            return json.load(json_file)
-    except InsureClaimError:
-        raise
-    except Exception as e:
-        raise InsureClaimError(e, sys) from e
+        with path.open("r", encoding="utf-8") as file:
+            return yaml.safe_load(file)
+
+    except yaml.YAMLError as exc:
+        raise DataError(f"Invalid YAML in {path}: {exc}") from exc
+    except OSError as exc:
+        raise DataError(f"Could not read YAML file {path}: {exc}") from exc
 
 
-def write_json_file(file_path: str, content: object, replace: bool = True) -> None:
+def write_yaml_file(file_path: PathLike, data: Any) -> Path:
+    """Write data to a YAML file safely."""
+    path = _ensure_parent_dir(resolve_path(file_path))
+
     try:
-        if os.path.exists(file_path) and not replace:
-            raise FileExistsError(f"{file_path} already exists (use replace = True)")
-        _ensure_parent_dir(file_path)
-        with open(file_path, "w", encoding="utf-8") as json_file:
-            json.dump(content, json_file, indent=2, default=str)
-    except Exception as e:
-        raise InsureClaimError(e, sys) from e
+        with path.open("w", encoding="utf-8") as file:
+            yaml.safe_dump(data, file, sort_keys=False, allow_unicode=True)
+        logger.info("YAML file saved: %s", path)
+        return path
 
+    except (yaml.YAMLError, TypeError, ValueError, OSError) as exc:
+        raise DataError(f"Could not write YAML file {path}: {exc}") from exc
 
-def load_object(file_path: str) -> object:
+# SERIALIZATION UTILITIES
+
+def load_object(file_path: PathLike) -> Any:
     """
-    Returns a model/object from the project directory.
-    file_path: str location of file to load
-    return: Model/Obj
-    Only load files you created yourself: dill/pickle can execute code when loading.
+    Load a serialized Python object.
+
+    Only load trusted project artifacts. Dill/pickle-based files
+    can execute code during deserialization.
     """
+    path = resolve_path(file_path)
+    if not path.is_file():
+        raise ArtifactNotFoundError(f"Serialized object not found: {path}")
     try:
-        if not os.path.exists(file_path):
-            raise ArtifactNotFoundError(f"Object file not found: {file_path}", sys)
-        with open(file_path, "rb") as file_obj:
-            obj = dill.load(file_obj)
+        with path.open("rb") as file:
+            obj = dill.load(file)
+        logger.info("Serialized object loaded: %s", path)
         return obj
 
-    except InsureClaimError:
-        raise
-    except Exception as e:
-        raise InsureClaimError(e, sys) from e
+    except Exception as exc:
+        raise DataError(f"Could not load serialized object {path}: {exc}") from exc
 
-
-def save_object(file_path: str, obj: object) -> None:
-    logger.info("Entered the save_object method of utils")
+def save_object(file_path: PathLike, obj: Any) -> Path:
+    """Serialize a Python object using dill."""
+    path = _ensure_parent_dir(resolve_path(file_path))
 
     try:
-        _ensure_parent_dir(file_path)
-        with open(file_path, "wb") as file_obj:
-            dill.dump(obj, file_obj)
-        logger.info("Exited the save_object method of utils")
+        with path.open("wb") as file:
+            dill.dump(obj, file, protocol=dill.HIGHEST_PROTOCOL)
+        logger.info("Serialized object saved: %s", path)
+        return path
 
-    except Exception as e:
-        raise InsureClaimError(e, sys) from e
+    except Exception as exc:
+        raise DataError(f"Could not save serialized object {path}: {exc}") from exc
 
+# NUMPY UTILITIES
 
-def save_numpy_array_data(file_path: str, array: np.ndarray) -> None:
-    """
-    Save numpy array data to file
-    file_path: str location of file to save
-    array: np.ndarray data to save
-    """
+def save_numpy_array_data(file_path: PathLike, array: np.ndarray) -> Path:
+    """Save a NumPy array in .npy format."""
+    path = _ensure_parent_dir(resolve_path(file_path))
+
     try:
-        _ensure_parent_dir(file_path)
-        with open(file_path, "wb") as file_obj:
-            np.save(file_obj, array)
+        with path.open("wb") as file:
+            np.save(file, np.asarray(array), allow_pickle=False)
+        logger.info("NumPy array saved: %s", path)
+        return path
 
-    except Exception as e:
-        raise InsureClaimError(e, sys) from e
+    except (TypeError, ValueError, OSError) as exc:
+        raise DataError(f"Could not save NumPy array {path}: {exc}") from exc
 
 
-def load_numpy_array_data(file_path: str) -> np.ndarray:
-    """
-    load numpy array data from file
-    file_path: str location of file to load
-    return: np.ndarray data loaded
-    """
+def load_numpy_array_data(file_path: PathLike) -> np.ndarray:
+    """Load a NumPy .npy array without enabling pickle."""
+    path = resolve_path(file_path)
+
+    if not path.is_file():
+        raise ArtifactNotFoundError(f"NumPy array file not found: {path}")
+
     try:
-        if not os.path.exists(file_path):
-            raise ArtifactNotFoundError(f"Array file not found: {file_path}", sys)
-        with open(file_path, "rb") as file_obj:
-            return np.load(file_obj)
+        with path.open("rb") as file:
+            array = np.load(file, allow_pickle=False)
 
-    except InsureClaimError:
-        raise
-    except Exception as e:
-        raise InsureClaimError(e, sys) from e
+        if not isinstance(array, np.ndarray):
+            raise DataError(f"Expected a NumPy array in {path}")
 
+        return array
+    except (ValueError, OSError) as exc:
+        raise DataError(f"Could not load NumPy array {path}: {exc}") from exc
 
-def sha256_file(file_path: str) -> str:
-    """SHA-256 of a file, read in 1 MB chunks (the same method used to write the contract)."""
+# CHECKSUM UTILITIES
+
+def sha256_file(file_path: PathLike) -> str:
+    """Calculate the SHA256 checksum of a file."""
+    path = resolve_path(file_path)
+
+    if not path.is_file():
+        raise ArtifactNotFoundError(f"File not found for SHA256 calculation: {path}")
+    sha256 = hashlib.sha256()
+
     try:
-        if not os.path.exists(file_path):
-            raise ArtifactNotFoundError(f"File not found: {file_path}", sys)
-        h = hashlib.sha256()
-        with open(file_path, "rb") as f:
-            for chunk in iter(lambda: f.read(1 << 20), b""):
-                h.update(chunk)
-        return h.hexdigest()
+        with path.open("rb") as file:
+            for chunk in iter(lambda: file.read(1024 * 1024), b""):
+                sha256.update(chunk)
+        return sha256.hexdigest()
 
-    except InsureClaimError:
-        raise
-    except Exception as e:
-        raise InsureClaimError(e, sys) from e
+    except OSError as exc:
+        raise DataError(f"Could not calculate SHA256 for {path}: {exc}") from exc
 
+def verify_checksum(file_path: PathLike, expected_sha256: str) -> bool:
+    """
+    Verify a file against an expected SHA256 checksum.
 
-def verify_checksum(file_path: str, expected_sha256: str) -> None:
-    """Raises ChecksumMismatchError if a weights file differs from the frozen contract."""
+    Returns True when the checksum matches.
+    Raises ChecksumMismatchError when it does not.
+    """
+    if not isinstance(expected_sha256, str):
+        raise ValueError("Expected SHA256 must be a string.")
+
+    expected = expected_sha256.strip().lower()
+
+    if (len(expected) != 64 or any(char not in "0123456789abcdef" for char in expected)):
+        raise ValueError("Expected SHA256 must contain exactly 64 hexadecimal characters.")
     actual = sha256_file(file_path)
-    if actual.lower() != str(expected_sha256).lower():
-        raise ChecksumMismatchError(
-            f"Checksum mismatch for {file_path}: expected {str(expected_sha256)[:12]}..., got {actual[:12]}...", sys
-        )
-    logger.debug("Checksum OK: %s", file_path)
+    if actual != expected:
+        raise ChecksumMismatchError(f"SHA256 mismatch for {resolve_path(file_path)}. " f"Expected: {expected}; actual: {actual}")
 
+    logger.info("SHA256 verified: %s", resolve_path(file_path))
+    return True
 
-def list_images(folder: str) -> list:
-    """Sorted list of image files (jpg/jpeg/png, any case) under a folder, searched recursively."""
-    try:
-        if not os.path.isdir(folder):
-            raise DatasetNotFoundError(f"Image folder not found: {folder}", sys)
-        return sorted(p for p in Path(folder).rglob("*") if p.suffix.lower() in IMAGE_EXTENSIONS)
+# IMAGE UTILITIES
 
-    except InsureClaimError:
-        raise
-    except Exception as e:
-        raise InsureClaimError(e, sys) from e
-
-
-def drop_columns(df: DataFrame, cols: list) -> DataFrame:
+def list_images(directory: PathLike, recursive: bool = True) -> list:
     """
-    drop the columns from a pandas DataFrame
-    df: pandas DataFrame
-    cols: list of columns to be dropped
+    Return image file paths from a directory.
+
+    Supported extensions are defined in src.constants.
     """
-    logger.info("Entered drop_columns method of utils")
+    path = resolve_path(directory)
+    if not path.is_dir():
+        raise ArtifactNotFoundError(f"Image directory not found: {path}")
+    iterator: Iterable[Path]
+    if recursive:
+        iterator = path.rglob("*")
+    else:
+        iterator = path.iterdir()
 
-    try:
-        df = df.drop(columns=cols)
+    images = sorted(
+        file.resolve() for file in iterator if file.is_file() and file.suffix.lower() in IMAGE_EXTENSIONS)
 
-        logger.info("Exited the drop_columns method of utils")
+    logger.info("Found %d images in %s", len(images), path)
+    return images
 
-        return df
-    except Exception as e:
-        raise InsureClaimError(e, sys) from e
+# PANDAS UTILITIES
+
+def drop_columns(dataframe: DataFrame, columns: list) -> DataFrame:
+    """
+    Drop selected columns from a DataFrame.
+
+    Missing columns are ignored to preserve the previous
+    drop_columns behavior.
+    """
+    if not isinstance(dataframe, DataFrame):
+        raise TypeError("dataframe must be a pandas DataFrame.")
+
+    if columns is None:
+        raise ValueError("columns cannot be None.")
+
+    if isinstance(columns, str):
+        columns = [columns]
+    return dataframe.drop(columns=list(columns), errors="ignore")
