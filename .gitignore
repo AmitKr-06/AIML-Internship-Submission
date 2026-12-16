@@ -240,3 +240,52 @@ catboost_info/
 
 *.db
 storage/
+
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.example.*
+
+# Python environments
+.venv/
+venv/
+ENV/
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Logs and runtime data
+logs/
+storage/
+uploads/
+*.log
+
+# Local databases and temporary files
+*.db
+*.sqlite
+*.sqlite3
+tempCodeRunnerFile.py
+inspect_*.py
+docker_image_download_test.jpg
+
+# Backup files
+*.backup
+*.bak
+*.backup_*
+*.bak_*
+
+# Local development and editor files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Test and coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/
