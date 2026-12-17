@@ -6,10 +6,7 @@ Modules:
     - src.exception: Custom exception hierarchy
 """
 
-from src.logger import (
-    configure_logger,
-    get_logger,
-)
+from src.logger import (configure_logger, get_logger)
 
 from src.exception import (
     # Base

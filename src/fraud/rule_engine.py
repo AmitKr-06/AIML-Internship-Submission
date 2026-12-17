@@ -1,4 +1,3 @@
-
 """
 Rule-based fraud screening signals.
 
@@ -32,11 +31,9 @@ PHASH_HEX_LENGTH = 16
 
 _HEX_PATTERN = re.compile(r"^[0-9a-fA-F]+$")
 
-NOTE = (
-    "Investigation signals only. These rules are not a fraud probability "
+NOTE = ("Investigation signals only. These rules are not a fraud probability "
     "and prove nothing; the adjuster decides whether to investigate. "
-    "Frequency and timestamp thresholds are provisional heuristics."
-)
+    "Frequency and timestamp thresholds are provisional heuristics.")
 
 
 @dataclass(frozen=True)
@@ -73,11 +70,9 @@ class FraudScreening:
 
 def _is_valid_hex_hash(value: object, expected_length: int) -> bool:
     """Return whether a value is a correctly sized hexadecimal hash."""
-    return (
-        isinstance(value, str)
+    return (isinstance(value, str)
         and len(value) == expected_length
-        and _HEX_PATTERN.fullmatch(value) is not None
-    )
+        and _HEX_PATTERN.fullmatch(value) is not None)
 
 
 def _valid_sha256(value: object) -> bool:
@@ -111,21 +106,14 @@ def hamming_distance(a: str, b: str) -> int:
     return (int(a, 16) ^ int(b, 16)).bit_count()
 
 
-def _validate_image_sequence(
-    images: Sequence[StoredImage],
-    name: str,
-) -> None:
-    if (
-        isinstance(images, (str, bytes, bytearray))
-        or not isinstance(images, Sequence)
-    ):
+def _validate_image_sequence(images: Sequence[StoredImage], name: str) -> None:
+    if (isinstance(images, (str, bytes, bytearray))
+        or not isinstance(images, Sequence)):
         raise TypeError(f"{name} must be a sequence of StoredImage records.")
 
     for index, image in enumerate(images):
         if not isinstance(image, StoredImage):
-            raise TypeError(
-                f"{name}[{index}] must be a StoredImage instance."
-            )
+            raise TypeError(f"{name}[{index}] must be a StoredImage instance.")
 
 
 def _as_utc(value: Optional[datetime]) -> Optional[datetime]:
@@ -148,23 +136,13 @@ def _as_utc(value: Optional[datetime]) -> Optional[datetime]:
     return value.astimezone(timezone.utc)
 
 
-def _timestamp_signal(
-    rule: str,
-    description: str,
-    evidence: Dict,
-) -> FraudSignal:
+def _timestamp_signal(rule: str, description: str, evidence: Dict) -> FraudSignal:
     return FraudSignal(rule, description, evidence)
 
 
-def _screen_claim_events(
-    *,
-    incident_at: Optional[datetime],
-    reported_at: Optional[datetime],
-    created_at: Optional[datetime],
-    customer_reference: Optional[str],
-    prior_claim_count: int,
-    config: FraudRuleConfig,
-) -> List[FraudSignal]:
+def _screen_claim_events(*, incident_at: Optional[datetime], reported_at: Optional[datetime], 
+                         created_at: Optional[datetime], customer_reference: Optional[str], 
+                         prior_claim_count: int, config: FraudRuleConfig) -> List[FraudSignal]:
     """Evaluate timestamp and claim-frequency rules without database access."""
 
     signals: List[FraudSignal] = []
@@ -175,25 +153,19 @@ def _screen_claim_events(
 
     if incident is not None and reported is not None:
         if reported < incident:
-            signals.append(
-                _timestamp_signal(
-                    "reported_before_incident",
+            signals.append(_timestamp_signal("reported_before_incident",
                     "The reported timestamp precedes the incident timestamp.",
                     {
                         "incident_at": incident.isoformat(),
-                        "reported_at": reported.isoformat(),
-                    },
+                        "reported_at": reported.isoformat()},
                 )
             )
         else:
             delay = reported - incident
-            limit = timedelta(
-                hours=config.max_reporting_delay_hours
-            )
+            limit = timedelta(hours=config.max_reporting_delay_hours)
 
             if delay > limit:
-                signals.append(
-                    _timestamp_signal(
+                signals.append(_timestamp_signal(
                         "excessive_reporting_delay",
                         "The time between the incident and its reported "
                         "timestamp exceeds the provisional reporting-delay "
@@ -209,13 +181,10 @@ def _screen_claim_events(
                 )
 
     if reported is not None and created is not None:
-        tolerance = timedelta(
-            minutes=config.future_report_tolerance_minutes
-        )
+        tolerance = timedelta(minutes=config.future_report_tolerance_minutes)
 
         if reported > created + tolerance:
-            signals.append(
-                _timestamp_signal(
+            signals.append(_timestamp_signal(
                     "future_report_timestamp",
                     "The reported timestamp is materially later than "
                     "the server-side claim submission timestamp.",
@@ -230,8 +199,7 @@ def _screen_claim_events(
 
     if customer_reference and customer_reference.strip():
         if prior_claim_count >= config.frequency_prior_claim_threshold:
-            signals.append(
-                FraudSignal(
+            signals.append(FraudSignal(
                     "claim_frequency",
                     "Multiple previous claims exist for this customer "
                     "within the provisional rolling frequency window.",
@@ -247,17 +215,10 @@ def _screen_claim_events(
     return signals
 
 
-def screen_claim(
-    claim_images: Sequence[StoredImage],
-    other_images: Sequence[StoredImage],
-    *,
-    incident_at: Optional[datetime] = None,
-    reported_at: Optional[datetime] = None,
-    created_at: Optional[datetime] = None,
-    customer_reference: Optional[str] = None,
-    prior_claim_count: int = 0,
-    config: FraudRuleConfig = FraudRuleConfig(),
-) -> FraudScreening:
+def screen_claim(claim_images: Sequence[StoredImage], other_images: Sequence[StoredImage],
+    *, incident_at: Optional[datetime] = None, reported_at: Optional[datetime] = None,
+    created_at: Optional[datetime] = None, customer_reference: Optional[str] = None,
+    prior_claim_count: int = 0,  config: FraudRuleConfig = FraudRuleConfig) -> FraudScreening:
     """
     Combine image, timestamp, and frequency investigation rules.
 
@@ -273,11 +234,9 @@ def screen_claim(
     if not isinstance(config, FraudRuleConfig):
         raise TypeError("config must be a FraudRuleConfig instance.")
 
-    if (
-        isinstance(prior_claim_count, bool)
+    if (isinstance(prior_claim_count, bool)
         or not isinstance(prior_claim_count, int)
-        or prior_claim_count < 0
-    ):
+        or prior_claim_count < 0):
         raise ValueError("prior_claim_count must be a non-negative integer.")
 
     if config.frequency_window_days <= 0:
