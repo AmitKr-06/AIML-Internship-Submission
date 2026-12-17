@@ -57,15 +57,11 @@ def init_db(engine) -> None:
 
     if engine.dialect.name == "postgresql":
         if not inspect(engine).has_table("alembic_version"):
-            raise RuntimeError(
-                "PostgreSQL schema is not initialized. "
-                "Run 'alembic upgrade head' before starting the API."
-            )
+            raise RuntimeError("PostgreSQL schema is not initialized. "
+                "Run 'alembic upgrade head' before starting the API.")
         return
 
-    raise RuntimeError(
-        f"Unsupported database dialect: {engine.dialect.name}"
-    )
+    raise RuntimeError(f"Unsupported database dialect: {engine.dialect.name}")
 
 
 def make_session_factory(engine):

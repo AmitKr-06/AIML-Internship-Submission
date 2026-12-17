@@ -37,39 +37,23 @@ class Base(DeclarativeBase):
 class Claim(Base):
     __tablename__ = "claims"
 
-    claim_id: Mapped[str] = mapped_column(
-        String(32), primary_key=True, default=_new_id
-    )
-    claim_number: Mapped[str] = mapped_column(
-        String(64), unique=True, index=True
-    )
+    claim_id: Mapped[str] = mapped_column(String(32), primary_key=True, default=_new_id)
+    claim_number: Mapped[str] = mapped_column(String(64), unique=True, index=True)
     customer_reference: Mapped[Optional[str]] = mapped_column(String(64))
     vehicle_details: Mapped[Optional[dict]] = mapped_column(JSON)
 
     # Claim lifecycle timestamps. created_at remains the submission timestamp.
-    incident_at: Mapped[Optional[datetime]] = mapped_column(
-        DateTime(timezone=True), nullable=True
-    )
-    reported_at: Mapped[Optional[datetime]] = mapped_column(
-        DateTime(timezone=True), nullable=True
-    )
+    incident_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    reported_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
 
     # Coordinates of the reported incident, not a trusted policy location.
-    incident_latitude: Mapped[Optional[float]] = mapped_column(
-        Float, nullable=True
-    )
-    incident_longitude: Mapped[Optional[float]] = mapped_column(
-        Float, nullable=True
-    )
+    incident_latitude: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    incident_longitude: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
 
     status: Mapped[str] = mapped_column(String(32), default="open")
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), default=_now
-    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
-    images: Mapped[List["ClaimImage"]] = relationship(
-        back_populates="claim"
-    )
+    images: Mapped[List["ClaimImage"]] = relationship(back_populates="claim")
 
 
 class ClaimFraudProfile(Base):
@@ -179,34 +163,17 @@ class AuditLog(Base):
 class User(Base):
     """Application users and their authentication credentials."""
     __tablename__ = "users"
-    __table_args__ = (
-        CheckConstraint(
+    __table_args__ = (CheckConstraint(
             "role IN ('admin', 'adjuster', 'viewer')",
             name="ck_users_role",
         ),
     )
 
-    user_id: Mapped[str] = mapped_column(
-        String(32), primary_key=True, default=_new_id
-    )
-    username: Mapped[str] = mapped_column(
-        String(64), unique=True, index=True, nullable=False
-    )
-    password_hash: Mapped[str] = mapped_column(
-        String(255), nullable=False
-    )
-    role: Mapped[str] = mapped_column(
-        String(16), nullable=False, default="viewer"
-    )
-    is_active: Mapped[bool] = mapped_column(
-        Boolean, nullable=False, default=True
-    )
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False, default=_now
-    )
-    updated_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False, default=_now, onupdate=_now
-    )
-    last_login_at: Mapped[Optional[datetime]] = mapped_column(
-        DateTime(timezone=True), nullable=True
-    )
+    user_id: Mapped[str] = mapped_column(String(32), primary_key=True, default=_new_id)
+    username: Mapped[str] = mapped_column(String(64), unique=True, index=True, nullable=False)
+    password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
+    role: Mapped[str] = mapped_column(String(16), nullable=False, default="viewer")
+    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=_now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=_now, onupdate=_now)
+    last_login_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)

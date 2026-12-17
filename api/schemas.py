@@ -11,31 +11,19 @@ from src.schemas.assessment import AssessmentResponse, ErrorResponse
 
 class ClaimCreate(BaseModel):
     claim_number: str = Field(min_length=1, max_length=64)
-    customer_reference: Optional[str] = Field(
-        default=None, max_length=64
-    )
+    customer_reference: Optional[str] = Field(default=None, max_length=64)
     vehicle_details: Optional[Dict[str, Any]] = None
 
     incident_at: Optional[AwareDatetime] = None
     reported_at: Optional[AwareDatetime] = None
 
-    incident_latitude: Optional[float] = Field(
-        default=None, ge=-90, le=90
-    )
-    incident_longitude: Optional[float] = Field(
-        default=None, ge=-180, le=180
-    )
+    incident_latitude: Optional[float] = Field(default=None, ge=-90, le=90)
+    incident_longitude: Optional[float] = Field(default=None, ge=-180, le=180)
 
     @model_validator(mode="after")
     def validate_incident_coordinates(self):
-        if (
-            (self.incident_latitude is None)
-            != (self.incident_longitude is None)
-        ):
-            raise ValueError(
-                "incident_latitude and incident_longitude must be "
-                "provided together"
-            )
+        if ((self.incident_latitude is None) != (self.incident_longitude is None)):
+            raise ValueError("incident_latitude and incident_longitude must be " "provided together")
         return self
 
 

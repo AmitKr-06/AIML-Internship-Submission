@@ -1,4 +1,3 @@
-
 """Shared API dependencies: database sessions, authentication, authorization and inference."""
 
 import os
@@ -30,17 +29,11 @@ def _jwt_secret() -> str:
     """Load the signing secret without providing an insecure fallback."""
     secret = os.getenv("JWT_SECRET_KEY", "")
     if len(secret.encode("utf-8")) < 32:
-        raise HTTPException(
-            status_code=503,
-            detail="Authentication is not configured correctly",
-        )
+        raise HTTPException(status_code=503, detail="Authentication is not configured correctly")
     return secret
 
 
-def get_current_user(
-    token: str = Depends(oauth2_scheme),
-    db: Session = Depends(get_db),
-) -> User:
+def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)) -> User:
     """Verify the bearer token and load the active database user."""
     try:
         payload = jwt.decode(
@@ -51,28 +44,16 @@ def get_current_user(
         )
         user_id = payload.get("sub")
         if not isinstance(user_id, str) or not user_id:
-            raise HTTPException(
-                status_code=401,
-                detail="Invalid authentication credentials",
-                headers={"WWW-Authenticate": "Bearer"},
-            )
+            raise HTTPException(status_code=401, detail="Invalid authentication credentials", headers={"WWW-Authenticate": "Bearer"})
     except HTTPException:
         raise
     except JWTError:
-        raise HTTPException(
-            status_code=401,
-            detail="Invalid or expired authentication token",
-            headers={"WWW-Authenticate": "Bearer"},
-        )
+        raise HTTPException(status_code=401, detail="Invalid or expired authentication token", headers={"WWW-Authenticate": "Bearer"})
 
     user = db.scalar(select(User).where(User.user_id == user_id))
 
     if user is None or not user.is_active:
-        raise HTTPException(
-            status_code=401,
-            detail="User is unavailable or inactive",
-            headers={"WWW-Authenticate": "Bearer"},
-        )
+        raise HTTPException(status_code=401, detail="User is unavailable or inactive", headers={"WWW-Authenticate": "Bearer"})
 
     return user
 
@@ -80,22 +61,15 @@ def get_current_user(
 def require_role(*allowed_roles: str) -> Callable:
     """Create a dependency that permits only the specified roles."""
 
-    def role_dependency(
-        user: User = Depends(get_current_user),
-    ) -> User:
+    def role_dependency(user: User = Depends(get_current_user)) -> User:
         if user.role not in allowed_roles:
-            raise HTTPException(
-                status_code=403,
-                detail="You do not have permission to perform this action",
-            )
+            raise HTTPException(status_code=403, detail="You do not have permission to perform this action")
         return user
 
     return role_dependency
 
 
-def get_actor(
-    user: User = Depends(require_role("admin", "adjuster")),
-) -> str:
+def get_actor(user: User = Depends(require_role("admin", "adjuster"))) -> str:
     """
     Compatibility dependency for existing write routes.
     The actor is now the authenticated database user, never a request header.
@@ -116,10 +90,7 @@ def read_limited(file: UploadFile, max_bytes: int) -> bytes:
     while chunk := file.file.read(1024 * 1024):
         data.extend(chunk)
         if len(data) > max_bytes:
-            raise HTTPException(
-                status_code=413,
-                detail=f"File is larger than {max_bytes // 2**20} MB",
-            )
+            raise HTTPException(status_code=413, detail=f"File is larger than {max_bytes // 2**20} MB")
 
     return bytes(data)
 
