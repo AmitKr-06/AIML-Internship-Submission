@@ -1,15 +1,9 @@
 import io
-
 import numpy as np
 from PIL import Image
 
-from src.data_ingestion.image_validator import (
-    REASON_FILE_TOO_LARGE,
-    REASON_IMAGE_TOO_LARGE,
-    REASON_UNSUPPORTED_FORMAT,
-    load_rgb_image,
-    validate_image,
-)
+from src.data_ingestion.image_validator import (REASON_FILE_TOO_LARGE, REASON_IMAGE_TOO_LARGE, 
+                                                REASON_UNSUPPORTED_FORMAT, load_rgb_image, validate_image)
 
 LIM = dict(min_side=64, min_gray_std=3.0, max_bytes=25 * 2**20, max_pixels=60_000_000,
            allowed_formats=("JPEG", "MPO", "PNG", "WEBP", "BMP"))

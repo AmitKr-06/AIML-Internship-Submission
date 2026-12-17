@@ -5,11 +5,10 @@ the database is in memory and the upload folder is temporary (see conftest.py).
 Authentication: every request carries a real JWT bearer token for a test user stored in the isolated SQLite database.
 Identity and audit actors come only from the authenticated database user, never from a request header.
 """
-import io
+import io, pytest
 from datetime import timedelta
 from typing import get_args
 
-import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
 from sqlalchemy import select

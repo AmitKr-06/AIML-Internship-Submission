@@ -2,10 +2,8 @@
 Tests for the risk model. The parity test reproduces NB10 Cell 9: the 120 saved test2 probabilities
 (reports/metrics/severity/test2_predictions.csv). NB10 result: largest difference 1.11e-16, same flag on 100%.
 """
-import json
-
+import json, pytest
 import pandas as pd
-import pytest
 
 from src.config import get_config
 from src.constants import REPORTS_DIR

@@ -7,10 +7,8 @@ from PIL import Image
 
 from src.constants import REPORTS_DIR, DATA_DIR
 from src.exception import InvalidImageError
-from src.data_ingestion.image_validator import (
-    REASON_NEAR_UNIFORM, REASON_TOO_SMALL, REASON_UNREADABLE,
-    require_valid_image, validate_image,
-)
+from src.data_ingestion.image_validator import (REASON_NEAR_UNIFORM, REASON_TOO_SMALL, 
+                                                REASON_UNREADABLE, require_valid_image, validate_image)
 
 LIMITS = dict(min_side=64, min_gray_std=3.0)      # the frozen contract values
 

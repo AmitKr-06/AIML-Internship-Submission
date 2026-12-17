@@ -3,9 +3,7 @@ Tests for the pipeline. The NB09 batch test reproduces NB10 Cell 14: the 20 imag
 reports/metrics/severity/sample_estimates_v4.json must give the same box count, severity class,
 risk score (+-0.0011) and cost range (+-1 INR).
 """
-import json
-
-import pytest
+import json, pytest
 
 from src.constants import DATA_DIR, REPORTS_DIR, Outcome
 from src.data_ingestion.image_validator import load_rgb_image
