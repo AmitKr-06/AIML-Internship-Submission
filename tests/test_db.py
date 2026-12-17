@@ -14,8 +14,7 @@ from api.db.models import AdjusterReview, AuditLog, DamageDetection, ClaimFraudP
 from api.db.session import init_db, make_engine, make_session_factory
 
 # A result shaped like ClaimPipeline.assess() output.
-RESULT = {
-    "status": "ok", "decision": "advisory_only", "adjuster_review_required": True, "image": "a.jpg",
+RESULT = {"status": "ok", "decision": "advisory_only", "adjuster_review_required": True, "image": "a.jpg",
     "gate": {"outcome": "continue_to_severity", "reason": "x", "manual_review": False},
     "severity_assessment": {
         "triage_tier": "human_review", "risk_score": 0.22, "severity_class": "minor", "expected_multiplier": 1.28,
@@ -79,54 +78,28 @@ def test_zero_cost_override_without_reason_is_refused(db, image):
     assessment = save_assessment(db, image, RESULT)
 
     with pytest.raises(ValueError, match="override needs a non-empty reason"):
-        add_review(
-            db,
-            "adj-7",
-            assessment.assessment_id,
-            "approve",
-            override_cost_low_inr=0,
-        )
+        add_review(db, "adj-7", assessment.assessment_id, "approve", override_cost_low_inr=0)
 
 
 def test_whitespace_only_override_reason_is_refused(db, image):
     assessment = save_assessment(db, image, RESULT)
 
     with pytest.raises(ValueError, match="override needs a non-empty reason"):
-        add_review(
-            db,
-            "adj-7",
-            assessment.assessment_id,
-            "approve",
-            override_severity="severe",
-            override_reason="   ",
-        )
+        add_review(db, "adj-7", assessment.assessment_id, "approve", override_severity="severe", override_reason="   ")
 
 
 def test_override_reason_without_override_is_refused(db, image):
     assessment = save_assessment(db, image, RESULT)
 
     with pytest.raises(ValueError, match="cannot be supplied without an override"):
-        add_review(
-            db,
-            "adj-7",
-            assessment.assessment_id,
-            "approve",
-            override_reason="No actual override",
-        )
+        add_review(db, "adj-7", assessment.assessment_id, "approve", override_reason="No actual override")
 
 
 def test_zero_cost_override_with_reason_is_accepted(db, image):
     assessment = save_assessment(db, image, RESULT)
 
-    review = add_review(
-        db,
-        "adj-7",
-        assessment.assessment_id,
-        "approve",
-        override_cost_low_inr=0,
-        override_cost_high_inr=0,
-        override_reason="Verified zero repair cost",
-    )
+    review = add_review(db, "adj-7", assessment.assessment_id, "approve", override_cost_low_inr=0,
+        override_cost_high_inr=0, override_reason="Verified zero repair cost")
 
     assert review.override_cost_low_inr == 0
     assert review.override_cost_high_inr == 0
@@ -208,8 +181,7 @@ def test_fraud_submission_saves_profile_screening_and_audit_atomically(db):
 
     actions = db.scalars(
         select(AuditLog).where(
-            AuditLog.action.in_(["fraud_profile_created", "fraud_screening_created"])
-        )).all()
+            AuditLog.action.in_(["fraud_profile_created", "fraud_screening_created"]))).all()
 
     assert {entry.action for entry in actions} == {"fraud_profile_created", "fraud_screening_created"}
     assert all(entry.actor == "adj-1" for entry in actions)
@@ -257,13 +229,7 @@ def test_fraud_submission_rejects_automatic_rejection(db):
     }
 
     with pytest.raises(ValueError, match="Automatic fraud rejection"):
-        save_fraud_submission(
-            db,
-            "adj-1",
-            claim.claim_id,
-            FRAUD_METADATA,
-            unsafe_result,
-        )
+        save_fraud_submission(db, "adj-1", claim.claim_id, FRAUD_METADATA, unsafe_result)
 
     assert get_fraud_profile(db, claim.claim_id) is None
     assert get_fraud_screening(db, claim.claim_id) is None
@@ -272,9 +238,7 @@ def test_fraud_submission_rejects_automatic_rejection(db):
 def test_repeated_fraud_submissions_preserve_screening_history(db):
     claim = create_claim(db, "adj-1", "FRAUD-004")
 
-    _, first = save_fraud_submission(
-        db, "adj-1", claim.claim_id, FRAUD_METADATA, FRAUD_RESULT
-    )
+    _, first = save_fraud_submission(db, "adj-1", claim.claim_id, FRAUD_METADATA, FRAUD_RESULT)
 
     updated_result = {
         **FRAUD_RESULT,
@@ -282,9 +246,7 @@ def test_repeated_fraud_submissions_preserve_screening_history(db):
         "priority_band": "HIGH",
     }
 
-    _, second = save_fraud_submission(
-        db, "adj-1", claim.claim_id, FRAUD_METADATA, updated_result
-    )
+    _, second = save_fraud_submission(db, "adj-1", claim.claim_id, FRAUD_METADATA, updated_result)
 
     history = list_fraud_screenings(db, claim.claim_id)
 
@@ -299,40 +261,26 @@ def test_repeated_fraud_submissions_preserve_screening_history(db):
 def test_count_prior_customer_claims_respects_window_and_excludes_current(db):
     now = datetime(2026, 12, 15, 12, tzinfo=timezone.utc)
 
-    old = create_claim(
-        db, "adj-1", "FREQ-OLD", "CUST-FREQ",
-    )
+    old = create_claim(db, "adj-1", "FREQ-OLD", "CUST-FREQ")
     old.created_at = now - timedelta(days=40)
 
-    first = create_claim(
-        db, "adj-1", "FREQ-001", "CUST-FREQ",
-    )
+    first = create_claim(db, "adj-1", "FREQ-001", "CUST-FREQ")
     first.created_at = now - timedelta(days=10)
 
-    second = create_claim(
-        db, "adj-1", "FREQ-002", "CUST-FREQ",
-    )
+    second = create_claim(db, "adj-1", "FREQ-002", "CUST-FREQ")
     second.created_at = now - timedelta(days=2)
 
-    current = create_claim(
-        db, "adj-1", "FREQ-CURRENT", "CUST-FREQ",
-    )
+    current = create_claim(db, "adj-1", "FREQ-CURRENT", "CUST-FREQ")
     current.created_at = now
 
-    future = create_claim(
-        db, "adj-1", "FREQ-FUTURE", "CUST-FREQ",
-    )
+    future = create_claim(db, "adj-1", "FREQ-FUTURE", "CUST-FREQ")
     future.created_at = now + timedelta(days=1)
 
     db.commit()
 
     count = count_prior_customer_claims(
-        db,
-        customer_reference="CUST-FREQ",
-        current_claim_id=current.claim_id,
-        window_start=now - timedelta(days=30),
-        current_created_at=current.created_at,
-    )
+        db, customer_reference="CUST-FREQ", current_claim_id=current.claim_id,
+        window_start=now - timedelta(days=30), current_created_at=current.created_at)
 
     assert count == 2
 
@@ -346,8 +294,7 @@ def test_count_prior_customer_claims_does_not_mix_customers(db):
     db.commit()
 
     count = count_prior_customer_claims(
-        db,
-        customer_reference="CUST-B",
+        db, customer_reference="CUST-B",
         current_claim_id=current.claim_id,
         window_start=now - timedelta(days=30),
         current_created_at=current.created_at,
@@ -360,8 +307,7 @@ def test_count_prior_customer_claims_missing_reference_returns_zero(db):
     current = create_claim(db, "adj-1", "FREQ-MISSING", None)
 
     count = count_prior_customer_claims(
-        db,
-        customer_reference=None,
+        db, customer_reference=None,
         current_claim_id=current.claim_id,
         window_start=datetime(2026, 12, 1, tzinfo=timezone.utc),
         current_created_at=current.created_at,

@@ -1,8 +1,5 @@
-﻿import copy
-import json
+﻿import copy, json, pytest
 from pathlib import Path
-
-import pytest
 
 from src.config import _parse_fraud_screening, load_config
 from src.exception import ConfigError, ContractViolationError

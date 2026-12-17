@@ -2,12 +2,7 @@
 
 from src.config import get_config
 from src.exception import ContractViolationError, ValidationError
-from src.fraud.inference import (
-    FraudRiskResult,
-    _prepare_record,
-    load_fraud_pipeline,
-    predict_fraud_risk,
-)
+from src.fraud.inference import (FraudRiskResult, _prepare_record, load_fraud_pipeline, predict_fraud_risk)
 
 
 @pytest.fixture
@@ -184,17 +179,10 @@ def test_malformed_fraud_artifact_is_rejected_cleanly(monkeypatch):
 
     fraud_inference.load_fraud_pipeline.cache_clear()
 
-    monkeypatch.setattr(
-        fraud_inference.joblib,
-        "load",
-        lambda path: object(),
-    )
+    monkeypatch.setattr(fraud_inference.joblib, "load", lambda path: object())
 
     try:
-        with pytest.raises(
-            ContractViolationError,
-            match="not a compatible sklearn Pipeline",
-        ):
+        with pytest.raises(ContractViolationError, match="not a compatible sklearn Pipeline"):
             fraud_inference.load_fraud_pipeline()
     finally:
         fraud_inference.load_fraud_pipeline.cache_clear()

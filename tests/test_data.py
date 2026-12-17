@@ -1,23 +1,8 @@
-﻿import hashlib
-import json
+﻿import hashlib, pytest, json
 
-import pytest
-
-from src.constants import (
-    INPUT_GATE_CONTRACT_PATH,
-    PROJECT_ROOT,
-)
-from src.exception import (
-    ArtifactNotFoundError,
-    ChecksumMismatchError,
-)
-from src.utils import (
-    list_images,
-    read_json_file,
-    resolve_path,
-    sha256_file,
-    verify_checksum,
-)
+from src.constants import (INPUT_GATE_CONTRACT_PATH, PROJECT_ROOT)
+from src.exception import (ArtifactNotFoundError, ChecksumMismatchError)
+from src.utils import (list_images, read_json_file, resolve_path, sha256_file, verify_checksum)
 
 
 def test_resolve_path_absolute(tmp_path):
@@ -54,10 +39,7 @@ def test_vehicle_gate_artifact_checksum():
     weights_path = resolve_path(vehicle_config["weights"])
 
     assert weights_path.is_file()
-    assert verify_checksum(
-        weights_path,
-        vehicle_config["sha256"],
-    )
+    assert verify_checksum(weights_path, vehicle_config["sha256"])
 
 
 def test_sha256_file_matches_expected(tmp_path):
@@ -131,9 +113,7 @@ def test_list_images_missing_directory(tmp_path):
 
 
 def test_validation_whole_image_dataset_count():
-    directory = resolve_path(
-        "data/raw/data1a/validation/01-whole"
-    )
+    directory = resolve_path("data/raw/data1a/validation/01-whole")
 
     if not directory.is_dir():
         pytest.skip("Validation dataset is not available in this environment")
