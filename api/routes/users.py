@@ -40,9 +40,7 @@ class UserCreate(BaseModel):
     def _valid_username(cls, value: str) -> str:
         value = value.strip().lower()
         if not USERNAME_PATTERN.match(value):
-            raise ValueError(
-                "Username must be 3 to 64 characters: letters, digits, '.', '_' or '-', starting with a letter or digit"
-            )
+            raise ValueError("Username must be 3 to 64 characters: letters, digits, '.', '_' or '-', starting with a letter or digit")
         return value
 
 
@@ -55,11 +53,7 @@ def _check_password(password: str) -> None:
 
 
 @router.post("", response_model=UserOut, status_code=201)
-def create_user(
-    body: UserCreate,
-    db: Session = Depends(get_db),
-    admin: User = Depends(require_role("admin")),
-):
+def create_user(body: UserCreate, db: Session = Depends(get_db), admin: User = Depends(require_role("admin"))):
     _check_password(body.password)
 
     if db.scalar(select(User.user_id).where(func.lower(User.username) == body.username)) is not None:
@@ -69,8 +63,7 @@ def create_user(
         username=body.username,
         password_hash=password_context.hash(body.password),
         role=body.role,
-        is_active=True,
-    )
+        is_active=True)
     db.add(user)
 
     try:
@@ -129,18 +122,10 @@ def _set_active(db: Session, admin: User, user_id: str, active: bool) -> User:
 
 
 @router.post("/{user_id}/activate", response_model=UserOut)
-def activate_user(
-    user_id: str,
-    db: Session = Depends(get_db),
-    admin: User = Depends(require_role("admin")),
-):
+def activate_user(user_id: str, db: Session = Depends(get_db), admin: User = Depends(require_role("admin"))):
     return _set_active(db, admin, user_id, True)
 
 
 @router.post("/{user_id}/deactivate", response_model=UserOut)
-def deactivate_user(
-    user_id: str,
-    db: Session = Depends(get_db),
-    admin: User = Depends(require_role("admin")),
-):
+def deactivate_user(user_id: str, db: Session = Depends(get_db), admin: User = Depends(require_role("admin"))):
     return _set_active(db, admin, user_id, False)

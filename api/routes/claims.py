@@ -37,16 +37,9 @@ from sqlalchemy.orm import Session
 
 from api.db import crud
 from api.deps import get_actor, get_current_user, get_db, read_limited, stored_image_path
-from api.schemas import (
-    ClaimCreate,
-    ClaimOut,
-    FraudMetadataIn,
-    FraudScreeningHistoryOut,
-    FraudScreeningOut,
-    FraudScreeningRecord,
-    FraudSignalOut,
-    ImageOut,
-)
+from api.schemas import (ClaimCreate, ClaimOut, 
+                         FraudMetadataIn, FraudScreeningHistoryOut, FraudScreeningOut, 
+                         FraudScreeningRecord, FraudSignalOut, ImageOut)
 from src.exception import ValidationError
 from src.data_ingestion.image_validator import load_rgb_image, validate_image
 from src.fraud.inference import predict_fraud_risk
@@ -92,39 +85,17 @@ def create_claim(
         )
     except IntegrityError:
         db.rollback()
-        raise HTTPException(
-            status_code=409,
-            detail="A claim with this claim_number already exists",
-        )
+        raise HTTPException(status_code=409, detail="A claim with this claim_number already exists")
 
 
 # Newest first; used by the dashboard.
-@router.get(
-    "",
-    response_model=List[ClaimOut],
-    dependencies=[Depends(get_current_user)],
-)
-def list_claims(
-    db: Session = Depends(get_db),
-    limit: int = 100,
-    offset: int = 0,
-):
-    return crud.list_claims(
-        db,
-        limit=min(max(limit, 1), 500),
-        offset=max(offset, 0),
-    )
+@router.get("", response_model=List[ClaimOut], dependencies=[Depends(get_current_user)])
+def list_claims(db: Session = Depends(get_db), limit: int = 100, offset: int = 0):
+    return crud.list_claims(db, limit=min(max(limit, 1), 500), offset=max(offset, 0))
 
 
-@router.get(
-    "/{claim_id}",
-    response_model=ClaimOut,
-    dependencies=[Depends(get_current_user)],
-)
-def read_claim(
-    claim_id: str,
-    db: Session = Depends(get_db),
-):
+@router.get("/{claim_id}", response_model=ClaimOut, dependencies=[Depends(get_current_user)])
+def read_claim(claim_id: str, db: Session = Depends(get_db)):
     claim = crud.get_claim(db, claim_id)
 
     if claim is None:
@@ -133,18 +104,9 @@ def read_claim(
     return claim
 
 
-@router.post(
-    "/{claim_id}/images",
-    response_model=ImageOut,
-    status_code=201,
-)
-def upload_image(
-    claim_id: str,
-    request: Request,
-    file: UploadFile = File(...),
-    db: Session = Depends(get_db),
-    actor: str = Depends(get_actor),
-):
+@router.post("/{claim_id}/images", response_model=ImageOut, status_code=201)
+def upload_image(claim_id: str, request: Request,
+    file: UploadFile = File(...), db: Session = Depends(get_db), actor: str = Depends(get_actor)):
     if crud.get_claim(db, claim_id) is None:
         raise HTTPException(status_code=404, detail="Claim not found")
 
@@ -164,10 +126,7 @@ def upload_image(
     sha256 = hashlib.sha256(data).hexdigest()
 
     if crud.find_image(db, claim_id, sha256) is not None:
-        raise HTTPException(
-            status_code=409,
-            detail="This image was already uploaded to this claim",
-        )
+        raise HTTPException(status_code=409, detail="This image was already uploaded to this claim")
 
     relative = f"{claim_id}/{sha256}.{EXTENSIONS[check.format]}"
     path = stored_image_path(request.app, relative)
@@ -192,16 +151,8 @@ def upload_image(
 
 
 # Serves a stored image. It must belong to the claim in the URL.
-@router.get(
-    "/{claim_id}/images/{image_id}/file",
-    dependencies=[Depends(get_current_user)],
-)
-def image_file(
-    claim_id: str,
-    image_id: str,
-    request: Request,
-    db: Session = Depends(get_db),
-):
+@router.get("/{claim_id}/images/{image_id}/file", dependencies=[Depends(get_current_user)])
+def image_file(claim_id: str, image_id: str, request: Request, db: Session = Depends(get_db)):
     image = crud.get_image(db, image_id)
 
     if image is None or image.claim_id != claim_id:
@@ -230,15 +181,8 @@ def image_file(
 # Runs reused-photo rules against images from every other claim.
 # These signals are independent of the ML fraud probability.
 
-@router.get(
-    "/{claim_id}/fraud-signals",
-    response_model=FraudScreeningOut,
-    dependencies=[Depends(get_current_user)],
-)
-def fraud_signals(
-    claim_id: str,
-    db: Session = Depends(get_db),
-):
+@router.get("/{claim_id}/fraud-signals", response_model=FraudScreeningOut, dependencies=[Depends(get_current_user)])
+def fraud_signals(claim_id: str, db: Session = Depends(get_db)):
     claim = crud.get_claim(db, claim_id)
 
     if claim is None:
@@ -260,13 +204,9 @@ def fraud_signals(
 
     if current_created_at is not None:
         if current_created_at.tzinfo is None:
-            current_created_at = current_created_at.replace(
-                tzinfo=timezone.utc
-            )
+            current_created_at = current_created_at.replace(tzinfo=timezone.utc)
         else:
-            current_created_at = current_created_at.astimezone(
-                timezone.utc
-            )
+            current_created_at = current_created_at.astimezone(timezone.utc)
 
     # Count previous claims for this customer in the configured window.
     window_start = (
@@ -315,17 +255,8 @@ def fraud_signals(
 
 # Runs fraud inference and saves metadata, result and audit entries
 # in one database transaction.
-@router.post(
-    "/{claim_id}/fraud-screenings",
-    response_model=FraudScreeningRecord,
-    status_code=201,
-)
-def create_fraud_screening(
-    claim_id: str,
-    metadata: FraudMetadataIn,
-    actor: str = Depends(get_actor),
-    db: Session = Depends(get_db),
-):
+@router.post("/{claim_id}/fraud-screenings", response_model=FraudScreeningRecord, status_code=201)
+def create_fraud_screening(claim_id: str, metadata: FraudMetadataIn, actor: str = Depends(get_actor), db: Session = Depends(get_db)):
     claim = crud.get_claim(db, claim_id)
 
     if claim is None:
@@ -355,15 +286,8 @@ def create_fraud_screening(
 
 
 # Returns all fraud-screening runs, newest first.
-@router.get(
-    "/{claim_id}/fraud-screenings",
-    response_model=FraudScreeningHistoryOut,
-    dependencies=[Depends(get_current_user)],
-)
-def fraud_screening_history(
-    claim_id: str,
-    db: Session = Depends(get_db),
-):
+@router.get("/{claim_id}/fraud-screenings", response_model=FraudScreeningHistoryOut, dependencies=[Depends(get_current_user)])
+def fraud_screening_history(claim_id: str, db: Session = Depends(get_db)):
     claim = crud.get_claim(db, claim_id)
 
     if claim is None:
@@ -371,22 +295,12 @@ def fraud_screening_history(
 
     screenings = crud.list_fraud_screenings(db, claim_id)
 
-    return FraudScreeningHistoryOut(
-        claim_id=claim_id,
-        screenings=screenings,
-    )
+    return FraudScreeningHistoryOut(claim_id=claim_id, screenings=screenings)
 
 
 # Returns the latest fraud-screening run.
-@router.get(
-    "/{claim_id}/fraud-screenings/latest",
-    response_model=FraudScreeningRecord,
-    dependencies=[Depends(get_current_user)],
-)
-def latest_fraud_screening(
-    claim_id: str,
-    db: Session = Depends(get_db),
-):
+@router.get("/{claim_id}/fraud-screenings/latest", response_model=FraudScreeningRecord, dependencies=[Depends(get_current_user)])
+def latest_fraud_screening(claim_id: str, db: Session = Depends(get_db)):
     claim = crud.get_claim(db, claim_id)
 
     if claim is None:
@@ -395,9 +309,6 @@ def latest_fraud_screening(
     screening = crud.get_fraud_screening(db, claim_id)
 
     if screening is None:
-        raise HTTPException(
-            status_code=404,
-            detail="No fraud screening found for this claim",
-        )
+        raise HTTPException(status_code=404, detail="No fraud screening found for this claim")
 
     return screening

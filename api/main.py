@@ -1,4 +1,3 @@
-
 """
 FastAPI service for the advisory assessment.
 
@@ -25,9 +24,7 @@ Environment:
     JWT_SECRET_KEY   (at least 32 bytes)
 """
 
-import os
-import time
-import uuid
+import os, time, uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 from threading import Lock
@@ -37,12 +34,7 @@ from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
-from prometheus_client import (
-    CONTENT_TYPE_LATEST,
-    Counter,
-    Histogram,
-    generate_latest,
-)
+from prometheus_client import (CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest)
 
 from api.db.session import init_db, make_engine, make_session_factory
 from api.deps import get_current_user, require_role, run_pipeline
@@ -68,23 +60,11 @@ HTTP_REQUEST_DURATION = Histogram(
 )
 
 
-def _record_http_metrics(
-    method: str,
-    endpoint: str,
-    status_code: int,
-    duration_seconds: float,
-) -> None:
+def _record_http_metrics(method: str, endpoint: str, status_code: int, duration_seconds: float) -> None:
     """Record one completed HTTP request."""
-    HTTP_REQUESTS.labels(
-        method=method,
-        endpoint=endpoint,
-        status_code=str(status_code),
-    ).inc()
+    HTTP_REQUESTS.labels(method=method, endpoint=endpoint, status_code=str(status_code)).inc()
 
-    HTTP_REQUEST_DURATION.labels(
-        method=method,
-        endpoint=endpoint,
-    ).observe(duration_seconds)
+    HTTP_REQUEST_DURATION.labels(method=method, endpoint=endpoint).observe(duration_seconds)
 
 
 def _validate_auth_config() -> None:
@@ -95,10 +75,7 @@ def _validate_auth_config() -> None:
     secret = os.environ.get("JWT_SECRET_KEY", "")
 
     if len(secret.encode("utf-8")) < 32:
-        raise RuntimeError(
-            "JWT_SECRET_KEY is missing or shorter than 32 bytes; "
-            "refusing to start"
-        )
+        raise RuntimeError("JWT_SECRET_KEY is missing or shorter than 32 bytes; " "refusing to start")
 
 
 # Startup: verify the auth configuration, load and verify every model once,
@@ -115,9 +92,7 @@ async def lifespan(app: FastAPI):
     init_db(engine)
 
     app.state.session_factory = make_session_factory(engine)
-    app.state.upload_dir = Path(
-        os.environ.get("UPLOAD_DIR", "storage/uploads")
-    )
+    app.state.upload_dir = Path(os.environ.get("UPLOAD_DIR", "storage/uploads"))
     app.state.upload_dir.mkdir(parents=True, exist_ok=True)
 
     logger.info("Models loaded, database ready, service ready")
@@ -163,10 +138,7 @@ if FRONTEND_DIR.is_dir():
     )
 else:
     # Not fatal: API tests and API-only runs work without a frontend build.
-    logger.warning(
-        "Frontend build not found at %s; run 'npm run build' in frontend/",
-        FRONTEND_DIR,
-    )
+    logger.warning("Frontend build not found at %s; run 'npm run build' in frontend/", FRONTEND_DIR)
 
 
 # Request ID, structured request logging and Prometheus instrumentation.
@@ -266,10 +238,7 @@ def health(request: Request):
     }
 
 
-@app.get(
-    "/api/v1/models",
-    dependencies=[Depends(get_current_user)],
-)
+@app.get("/api/v1/models", dependencies=[Depends(get_current_user)])
 def models(request: Request):
     pipeline = request.app.state.pipeline
 
@@ -280,8 +249,7 @@ def models(request: Request):
     }
 
 
-@app.post(
-    "/api/v1/assess",
+@app.post("/api/v1/assess",
     response_model=AssessmentResponse,
     responses={
         401: {"description": "Missing or invalid token"},
@@ -291,14 +259,8 @@ def models(request: Request):
     },
     dependencies=[Depends(require_role("admin", "adjuster"))],
 )
-async def assess(
-    request: Request,
-    file: UploadFile = File(...),
-):
-    data = await _read_limited(
-        file,
-        request.app.state.max_bytes,
-    )
+async def assess(request: Request, file: UploadFile = File(...)):
+    data = await _read_limited(file, request.app.state.max_bytes)
 
     out = await run_in_threadpool(
         run_pipeline,
@@ -306,9 +268,7 @@ async def assess(
         data,
     )
 
-    out["image"] = Path(
-        file.filename or "upload"
-    ).name[:100]
+    out["image"] = Path(file.filename or "upload").name[:100]
 
     if out["status"] == "error":
         logger.error(

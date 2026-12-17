@@ -1,4 +1,3 @@
-
 """Authentication endpoints: login and JWT access-token issuance."""
 
 import os
@@ -17,10 +16,7 @@ from api.schemas import LoginIn, TokenOut
 
 router = APIRouter(prefix="/api/v1/auth", tags=["authentication"])
 
-password_context = CryptContext(
-    schemes=["bcrypt"],
-    deprecated="auto",
-)
+password_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 ACCESS_TOKEN_MINUTES = 30
 
@@ -29,10 +25,8 @@ def _get_jwt_secret() -> str:
     """Require a sufficiently strong signing secret."""
     secret = os.getenv("JWT_SECRET_KEY", "")
     if len(secret.encode("utf-8")) < 32:
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Authentication is not configured correctly",
-        )
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Authentication is not configured correctly")
     return secret
 
 
@@ -59,30 +53,18 @@ def create_access_token(user: User) -> str:
         "exp": expires_at,
     }
 
-    return jwt.encode(
-        payload,
-        _get_jwt_secret(),
-        algorithm=JWT_ALGORITHM,
-    )
+    return jwt.encode(payload, _get_jwt_secret(), algorithm=JWT_ALGORITHM)
 
 
 @router.post("/login", response_model=TokenOut)
-def login(
-    body: LoginIn,
-    db: Session = Depends(get_db),
-):
+def login(body: LoginIn, db: Session = Depends(get_db)):
     """Authenticate a user and return a short-lived bearer token."""
     username = body.username.strip()
 
-    user = db.scalar(
-        select(User).where(User.username == username)
-    )
+    user = db.scalar(select(User).where(User.username == username))
 
-    if (
-        user is None
-        or not user.is_active
-        or not verify_password(body.password, user.password_hash)
-    ):
+    if (user is None or not user.is_active
+        or not verify_password(body.password, user.password_hash)):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid username or password",
@@ -94,7 +76,4 @@ def login(
 
     token = create_access_token(user)
 
-    return TokenOut(
-        access_token=token,
-        expires_in=ACCESS_TOKEN_MINUTES * 60,
-    )
+    return TokenOut(access_token=token, expires_in=ACCESS_TOKEN_MINUTES * 60)
