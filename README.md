@@ -1,4 +1,4 @@
-# B4-AIML Internship Submission
+# Internship Project Submission
 
 Submission for two projects of the AI / Machine Learning track.
 
