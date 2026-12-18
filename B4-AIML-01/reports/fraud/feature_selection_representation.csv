@@ -1,0 +1,17 @@
+label,model,d_prauc,sd_prauc,d_roc,sd_roc
+policy: A PolicyType,LogReg,0.0,0.0,0.0,0.0
+policy: A PolicyType,RF,0.0,0.0,0.0,0.0
+policy: B BasePolicy + VehicleCategory,LogReg,-0.0042,0.0026,-0.0026,0.002
+policy: B BasePolicy + VehicleCategory,RF,-0.0074,0.0053,-0.0055,0.0056
+policy: C BasePolicy only,LogReg,-0.0067,0.0046,-0.0062,0.0044
+policy: C BasePolicy only,RF,-0.0123,0.0103,-0.0039,0.0048
+age: AgeOfPolicyHolder,LogReg,0.0,0.0,0.0,0.0
+age: AgeOfPolicyHolder,RF,0.0,0.0,0.0,0.0
+age: Age (numeric),LogReg,-0.0006,0.0019,-0.0004,0.0016
+age: Age (numeric),RF,0.0006,0.008,-0.0009,0.006
+age: both,LogReg,-0.0005,0.0018,-0.0003,0.001
+age: both,RF,0.0036,0.0094,-0.0015,0.0076
+vehicle_age: vehicle_age_num,LogReg,0.0,0.0,0.0,0.0
+vehicle_age: vehicle_age_num,RF,0.0,0.0,0.0,0.0
+vehicle_age: AgeOfVehicle (band),LogReg,0.0003,0.0026,0.0008,0.0013
+vehicle_age: AgeOfVehicle (band),RF,0.0037,0.0092,-0.0004,0.0057

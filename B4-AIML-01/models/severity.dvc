@@ -1,0 +1,6 @@
+outs:
+- md5: 06a3144858b3c3fea84902388b30b478.dir
+  size: 1085939
+  nfiles: 9
+  hash: md5
+  path: severity

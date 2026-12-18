@@ -1,0 +1,6 @@
+outs:
+- md5: 6b7aefb15e0b78db145dc554407817c3.dir
+  size: 1652651
+  nfiles: 19
+  hash: md5
+  path: input_gate

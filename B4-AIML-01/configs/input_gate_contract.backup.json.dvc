@@ -1,0 +1,5 @@
+outs:
+- md5: 7bf494dd287f1c472ec8a9c8d3526f5a
+  size: 4175
+  hash: md5
+  path: input_gate_contract.backup.json

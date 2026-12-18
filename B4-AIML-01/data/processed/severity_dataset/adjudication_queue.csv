@@ -1,0 +1,120 @@
+key,image,reason,split,set
+val/003100.jpg,003100.jpg,"component present, minor in both passes",val,dev
+val/003906.jpg,003906.jpg,"component present, minor in both passes",val,dev
+val/003083.jpg,003083.jpg,"component present, minor in both passes",val,dev
+val/001089.jpg,001089.jpg,"component present, minor in both passes",val,dev
+val/003084.jpg,003084.jpg,"component present, minor in both passes",val,dev
+val/002579.jpg,002579.jpg,passes disagree,val,dev
+val/002215.jpg,002215.jpg,passes disagree,val,dev
+val/003041.jpg,003041.jpg,passes disagree,val,dev
+val/003722.jpg,003722.jpg,passes disagree,val,dev
+val/002316.jpg,002316.jpg,passes disagree,val,dev
+val/000259.jpg,000259.jpg,passes disagree,val,dev
+val/001025.jpg,001025.jpg,"component present, minor in both passes",val,dev
+val/003451.jpg,003451.jpg,passes disagree,val,dev
+val/003657.jpg,003657.jpg,passes disagree,val,dev
+val/001711.jpg,001711.jpg,passes disagree,val,dev
+val/003510.jpg,003510.jpg,passes disagree,val,dev
+val/003912.jpg,003912.jpg,passes disagree,val,dev
+val/002280.jpg,002280.jpg,passes disagree,val,dev
+val/003475.jpg,003475.jpg,"component present, minor in both passes",val,dev
+val/000300.jpg,000300.jpg,"component present, minor in both passes",val,dev
+val/002276.jpg,002276.jpg,passes disagree,val,dev
+val/001686.jpg,001686.jpg,"component present, minor in both passes",val,dev
+val/000332.jpg,000332.jpg,"component present, minor in both passes",val,dev
+val/000192.jpg,000192.jpg,passes disagree,val,dev
+val/001445.jpg,001445.jpg,"component present, minor in both passes",val,dev
+val/003735.jpg,003735.jpg,passes disagree,val,dev
+val/001714.jpg,001714.jpg,passes disagree,val,dev
+val/001008.jpg,001008.jpg,passes disagree,val,dev
+val/003168.jpg,003168.jpg,passes disagree,val,dev
+val/000260.jpg,000260.jpg,passes disagree,val,dev
+val/000186.jpg,000186.jpg,passes disagree,val,dev
+val/000331.jpg,000331.jpg,passes disagree,val,dev
+val/000322.jpg,000322.jpg,passes disagree,val,dev
+val/001431.jpg,001431.jpg,passes disagree,val,dev
+val/000614.jpg,000614.jpg,passes disagree,val,dev
+val/000235.jpg,000235.jpg,passes disagree,val,dev
+val/003371.jpg,003371.jpg,"component present, minor in both passes",val,dev
+val/003770.jpg,003770.jpg,"component present, minor in both passes",val,dev
+val/003203.jpg,003203.jpg,"component present, minor in both passes",val,dev
+val/003442.jpg,003442.jpg,passes disagree,val,dev
+val/001537.jpg,001537.jpg,"component present, minor in both passes",val,dev
+val/001560.jpg,001560.jpg,"component present, minor in both passes",val,dev
+val/003373.jpg,003373.jpg,"component present, minor in both passes",val,dev
+val/001595.jpg,001595.jpg,passes disagree,val,dev
+val/003204.jpg,003204.jpg,passes disagree,val,dev
+val/003796.jpg,003796.jpg,passes disagree,val,dev
+val/003158.jpg,003158.jpg,passes disagree,val,dev
+val/000407.jpg,000407.jpg,passes disagree,val,dev
+val/001672.jpg,001672.jpg,passes disagree,val,dev
+val/002331.jpg,002331.jpg,"component present, minor in both passes",val,dev
+val/002925.jpg,002925.jpg,passes disagree,val,dev
+val/002816.jpg,002816.jpg,passes disagree,val,dev
+val/002155.jpg,002155.jpg,passes disagree,val,dev
+val/001317.jpg,001317.jpg,passes disagree,val,dev
+val/001026.jpg,001026.jpg,"component present, minor in both passes",val,dev
+val/001060.jpg,001060.jpg,"component present, minor in both passes",val,dev
+val/000578.jpg,000578.jpg,passes disagree,val,dev
+val/000086.jpg,000086.jpg,passes disagree,val,dev
+val/001215.jpg,001215.jpg,"component present, minor in both passes",val,dev
+val/001933.jpg,001933.jpg,passes disagree,val,dev
+val/003029.jpg,003029.jpg,passes disagree,val,dev
+val/002488.jpg,002488.jpg,passes disagree,val,dev
+val/000824.jpg,000824.jpg,"component present, minor in both passes",val,dev
+val/003858.jpg,003858.jpg,passes disagree,val,dev
+val/003896.jpg,003896.jpg,passes disagree,val,dev
+val/000958.jpg,000958.jpg,passes disagree,val,dev
+val/001974.jpg,001974.jpg,"component present, minor in both passes",val,dev
+val/000343.jpg,000343.jpg,passes disagree,val,dev
+val/001361.jpg,001361.jpg,passes disagree,val,dev
+val/001370.jpg,001370.jpg,"component present, minor in both passes",val,dev
+val/001243.jpg,001243.jpg,"component present, minor in both passes",val,dev
+val/001308.jpg,001308.jpg,passes disagree,val,dev
+val/003859.jpg,003859.jpg,passes disagree,val,dev
+val/000289.jpg,000289.jpg,passes disagree,val,dev
+val/001244.jpg,001244.jpg,"component present, minor in both passes",val,dev
+val/000427.jpg,000427.jpg,passes disagree,val,dev
+val/001061.jpg,001061.jpg,"component present, minor in both passes",val,dev
+val/003875.jpg,003875.jpg,passes disagree,val,dev
+val/000299.jpg,000299.jpg,"component present, minor in both passes",val,dev
+val/000347.jpg,000347.jpg,"component present, minor in both passes",val,dev
+val/003348.jpg,003348.jpg,"component present, minor in both passes",val,dev
+val/000595.jpg,000595.jpg,passes disagree,val,dev
+val/003213.jpg,003213.jpg,passes disagree,val,dev
+val/003297.jpg,003297.jpg,"component present, minor in both passes",val,dev
+val/002577.jpg,002577.jpg,passes disagree,val,dev
+val/000750.jpg,000750.jpg,"component present, minor in both passes",val,dev
+val/002547.jpg,002547.jpg,passes disagree,val,dev
+val/002987.jpg,002987.jpg,"component present, minor in both passes",val,dev
+val/001619.jpg,001619.jpg,passes disagree,val,dev
+val/003329.jpg,003329.jpg,passes disagree,val,dev
+val/003769.jpg,003769.jpg,passes disagree,val,dev
+val/002625.jpg,002625.jpg,passes disagree,val,dev
+val/001245.jpg,001245.jpg,"component present, minor in both passes",val,dev
+val/001090.jpg,001090.jpg,passes disagree,val,dev
+val/001856.jpg,001856.jpg,passes disagree,val,dev
+val/001018.jpg,001018.jpg,"component present, minor in both passes",val,dev
+val/001128.jpg,001128.jpg,passes disagree,val,dev
+val/001242.jpg,001242.jpg,"component present, minor in both passes",val,dev
+val/003355.jpg,003355.jpg,"component present, minor in both passes",val,dev
+val/000751.jpg,000751.jpg,passes disagree,val,dev
+val/002343.jpg,002343.jpg,passes disagree,val,dev
+val/000242.jpg,000242.jpg,passes disagree,val,dev
+val/000933.jpg,000933.jpg,"component present, minor in both passes",val,dev
+val/001661.jpg,001661.jpg,"component present, minor in both passes",val,dev
+val/000970.jpg,000970.jpg,"component present, minor in both passes",val,dev
+val/000156.jpg,000156.jpg,passes disagree,val,dev
+val/001531.jpg,001531.jpg,"component present, minor in both passes",val,dev
+val/001934.jpg,001934.jpg,passes disagree,val,dev
+val/001984.jpg,001984.jpg,"component present, minor in both passes",val,dev
+val/002164.jpg,002164.jpg,passes disagree,val,dev
+val/002115.jpg,002115.jpg,passes disagree,val,dev
+val/001845.jpg,001845.jpg,passes disagree,val,dev
+val/001398.jpg,001398.jpg,"component present, minor in both passes",val,dev
+val/001674.jpg,001674.jpg,passes disagree,val,dev
+val/003849.jpg,003849.jpg,passes disagree,val,dev
+val/003402.jpg,003402.jpg,passes disagree,val,dev
+val/001484.jpg,001484.jpg,"component present, minor in both passes",val,dev
+val/003783.jpg,003783.jpg,passes disagree,val,dev
+val/001379.jpg,001379.jpg,passes disagree,val,dev

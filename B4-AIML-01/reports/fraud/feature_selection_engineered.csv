@@ -1,0 +1,13 @@
+label,model,d_prauc,sd_prauc,d_roc,sd_roc
+report_delay_months,LogReg,-0.0004,0.0013,-0.0006,0.0011
+report_delay_months,RF,-0.0066,0.0066,-0.001,0.0039
+report_delay_weeks,LogReg,-0.0004,0.0013,-0.0006,0.0011
+report_delay_weeks,RF,-0.0034,0.0079,0.0006,0.0056
+early_accident_flag,LogReg,-0.0001,0.0006,-0.0001,0.0005
+early_accident_flag,RF,-0.0051,0.007,-0.0012,0.0038
+early_claim_flag,LogReg,0.0,0.0006,-0.0002,0.0004
+early_claim_flag,RF,-0.0009,0.0067,-0.0008,0.0059
+fault_x_basepolicy,LogReg,0.0004,0.0007,0.0001,0.0015
+fault_x_basepolicy,RF,-0.004,0.0112,-0.0001,0.0044
+accident_weekend,LogReg,0.0002,0.0003,0.0001,0.0004
+accident_weekend,RF,-0.0032,0.0058,-0.0011,0.0037

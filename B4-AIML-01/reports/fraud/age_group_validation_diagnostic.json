@@ -1,0 +1,92 @@
+[
+  {
+    "age_group": "16 to 17",
+    "claims": 53,
+    "frauds": 2,
+    "observed_fraud_rate": 0.03773584905660377,
+    "review_flag_rate": 0.2830188679245283,
+    "precision": 0.13333333333333333,
+    "recall": 1.0,
+    "small_group_warning": false
+  },
+  {
+    "age_group": "18 to 20",
+    "claims": 2,
+    "frauds": 0,
+    "observed_fraud_rate": 0.0,
+    "review_flag_rate": 1.0,
+    "precision": 0.0,
+    "recall": NaN,
+    "small_group_warning": true
+  },
+  {
+    "age_group": "21 to 25",
+    "claims": 19,
+    "frauds": 4,
+    "observed_fraud_rate": 0.21052631578947367,
+    "review_flag_rate": 0.5789473684210527,
+    "precision": 0.36363636363636365,
+    "recall": 1.0,
+    "small_group_warning": true
+  },
+  {
+    "age_group": "26 to 30",
+    "claims": 97,
+    "frauds": 5,
+    "observed_fraud_rate": 0.05154639175257732,
+    "review_flag_rate": 0.20618556701030927,
+    "precision": 0.15,
+    "recall": 0.6,
+    "small_group_warning": false
+  },
+  {
+    "age_group": "31 to 35",
+    "claims": 818,
+    "frauds": 56,
+    "observed_fraud_rate": 0.06845965770171149,
+    "review_flag_rate": 0.25794621026894865,
+    "precision": 0.18009478672985782,
+    "recall": 0.6785714285714286,
+    "small_group_warning": false
+  },
+  {
+    "age_group": "36 to 40",
+    "claims": 601,
+    "frauds": 34,
+    "observed_fraud_rate": 0.056572379367720464,
+    "review_flag_rate": 0.26622296173044924,
+    "precision": 0.1625,
+    "recall": 0.7647058823529411,
+    "small_group_warning": false
+  },
+  {
+    "age_group": "41 to 50",
+    "claims": 422,
+    "frauds": 26,
+    "observed_fraud_rate": 0.061611374407582936,
+    "review_flag_rate": 0.2109004739336493,
+    "precision": 0.1348314606741573,
+    "recall": 0.46153846153846156,
+    "small_group_warning": false
+  },
+  {
+    "age_group": "51 to 65",
+    "claims": 224,
+    "frauds": 9,
+    "observed_fraud_rate": 0.04017857142857143,
+    "review_flag_rate": 0.23660714285714285,
+    "precision": 0.1320754716981132,
+    "recall": 0.7777777777777778,
+    "small_group_warning": false
+  },
+  {
+    "age_group": "over 65",
+    "claims": 77,
+    "frauds": 3,
+    "observed_fraud_rate": 0.03896103896103896,
+    "review_flag_rate": 0.3116883116883117,
+    "precision": 0.125,
+    "recall": 1.0,
+    "small_group_warning": false
+  }
+]

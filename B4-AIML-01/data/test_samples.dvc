@@ -1,0 +1,6 @@
+outs:
+- md5: b68853ced8818964eced59046b3e878e.dir
+  size: 24627287
+  nfiles: 10
+  hash: md5
+  path: test_samples

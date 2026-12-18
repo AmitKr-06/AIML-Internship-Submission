@@ -1,0 +1,11 @@
+,impurity_importance,perm_drop_PR_AUC_validation,perm_std
+Fault,0.073,0.1095,0.0127
+PolicyType,0.1219,0.0931,0.0117
+AddressChange_Claim,0.0335,0.0453,0.0043
+Deductible,0.0266,0.044,0.0045
+AgeOfPolicyHolder,0.129,0.0319,0.0116
+Month,0.1838,0.0074,0.0105
+Make,0.1411,0.003,0.0085
+vehicle_age_num,0.0835,-0.0016,0.0068
+WeekOfMonth,0.1166,-0.0059,0.0046
+NumberOfSuppliments,0.091,-0.0066,0.0072

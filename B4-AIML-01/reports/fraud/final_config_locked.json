@@ -1,0 +1,32 @@
+{
+  "locked_on": "2026-12-13 13:50:27.328006",
+  "model": "LightGBM",
+  "params": {
+    "n_estimators": 500,
+    "learning_rate": 0.05,
+    "num_leaves": 7,
+    "min_child_samples": 40,
+    "subsample": 0.8,
+    "colsample_bytree": 1.0,
+    "reg_lambda": 1,
+    "scale_pos_weight": 1.0
+  },
+  "imbalance_method": "none",
+  "calibration": "none (unweighted model is already calibrated)",
+  "features": [
+    "Month",
+    "WeekOfMonth",
+    "Make",
+    "Fault",
+    "PolicyType",
+    "Deductible",
+    "AgeOfPolicyHolder",
+    "AddressChange_Claim",
+    "vehicle_age_num"
+  ],
+  "cost_ratio_R": 10,
+  "threshold_rule": "investigate if calibrated probability >= 1/R",
+  "threshold": 0.1,
+  "trained_on": "training rows only (10794)",
+  "test_evaluations_so_far": 1
+}

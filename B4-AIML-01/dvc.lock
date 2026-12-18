@@ -1,0 +1,23 @@
+schema: '2.0'
+stages:
+  verify_contract:
+    cmd: python scripts/verify_contract.py
+    deps:
+    - path: configs/input_gate_contract.json
+      hash: md5
+      md5: cf6b29a022957f4c54b15ea5fa862eb8
+      size: 5344
+    - path: models
+      hash: md5
+      md5: ae02449fe850a422e3467cd1630af0e8.dir
+      size: 772113413
+      nfiles: 67
+    - path: scripts/verify_contract.py
+      hash: md5
+      md5: 4dcfa0e8d1b6f7f7d296c0419e436909
+      size: 598
+    outs:
+    - path: reports/metrics/contract_check.json
+      hash: md5
+      md5: 0573b40ab1389cb8ce7e81c2ecf950ab
+      size: 56

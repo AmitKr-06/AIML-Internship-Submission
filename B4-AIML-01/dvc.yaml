@@ -1,0 +1,10 @@
+stages:
+  verify_contract:
+    cmd: python scripts/verify_contract.py
+    deps:
+      - configs/input_gate_contract.json
+      - models
+      - scripts/verify_contract.py
+    metrics:
+      - reports/metrics/contract_check.json:
+          cache: false

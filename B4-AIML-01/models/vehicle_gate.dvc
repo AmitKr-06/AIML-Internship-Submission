@@ -1,0 +1,6 @@
+outs:
+- md5: f9f1944525f317c2d77a70a6fab7735a.dir
+  size: 22588772
+  nfiles: 1
+  hash: md5
+  path: vehicle_gate

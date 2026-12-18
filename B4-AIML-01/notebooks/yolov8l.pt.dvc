@@ -1,0 +1,5 @@
+outs:
+- md5: ddeef65794bbf47ddad918fb9c1155fe
+  size: 87792836
+  hash: md5
+  path: yolov8l.pt

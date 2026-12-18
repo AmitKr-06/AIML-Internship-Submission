@@ -1,0 +1,6 @@
+outs:
+- md5: d687409ca7ac16d8c8cb72c0bbb972a5.dir
+  size: 9357341
+  nfiles: 6
+  hash: md5
+  path: fraud

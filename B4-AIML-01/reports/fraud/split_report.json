@@ -1,0 +1,28 @@
+{
+  "seed": 42,
+  "rows": {
+    "train": 10794,
+    "validation": 2313,
+    "test": 2313
+  },
+  "fraud_cases": {
+    "train": 646,
+    "validation": 139,
+    "test": 138
+  },
+  "final_columns": [
+    "Month",
+    "WeekOfMonth",
+    "Make",
+    "Fault",
+    "PolicyType",
+    "Deductible",
+    "AgeOfPolicyHolder",
+    "NumberOfSuppliments",
+    "AddressChange_Claim",
+    "vehicle_age_num"
+  ],
+  "reload_as_text": [
+    "Deductible"
+  ]
+}

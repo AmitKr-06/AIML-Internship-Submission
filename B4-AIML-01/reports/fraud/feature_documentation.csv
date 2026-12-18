@@ -1,0 +1,8 @@
+feature,derived_from,definition,available_at_assessment,note
+vehicle_age_num,AgeOfVehicle,"new = 0, 2 to 7 years = 2 to 7, more than 7 = 8",yes,Approximate; no 1-year level exists
+report_delay_months,"Month, MonthClaimed",(claim month - accident month) mod 12,yes,"No claim year, so delays of 6+ months may be wrap-around"
+report_delay_weeks,"report_delay_months, WeekOfMonth(Claimed)","4 * months + week difference, floored at 0",yes,Approximate (4 weeks per month)
+early_accident_flag,Days_Policy_Accident,accident within 30 days of policy start,yes,Merges sparse bands (173 claims)
+early_claim_flag,Days_Policy_Claim,claim within 30 days of policy start,yes,Merges sparse bands (78 claims)
+fault_x_basepolicy,"Fault, BasePolicy",Fault | BasePolicy,confirm Fault timing,Candidate; decide in Stage 6
+accident_weekend,DayOfWeek,accident on Saturday or Sunday,yes,Weak in EDA (DayOfWeek p = 0.12)

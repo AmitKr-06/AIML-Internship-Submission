@@ -1,0 +1,6 @@
+outs:
+- md5: def42a51e89410688eea3b38eb525dac.dir
+  size: 300927
+  nfiles: 1
+  hash: md5
+  path: input_gate

@@ -1,0 +1,84 @@
+{
+  "final_columns": [
+    "Month",
+    "WeekOfMonth",
+    "Make",
+    "Fault",
+    "PolicyType",
+    "Deductible",
+    "AgeOfPolicyHolder",
+    "AddressChange_Claim",
+    "vehicle_age_num"
+  ],
+  "numeric": [
+    "WeekOfMonth",
+    "vehicle_age_num"
+  ],
+  "categorical": [
+    "Month",
+    "Make",
+    "Fault",
+    "PolicyType",
+    "Deductible",
+    "AgeOfPolicyHolder",
+    "AddressChange_Claim"
+  ],
+  "rule_excluded": [
+    "PolicyNumber",
+    "Year",
+    "MonthClaimed"
+  ],
+  "representation_choices": {
+    "policy": "A PolicyType",
+    "age": "AgeOfPolicyHolder",
+    "vehicle_age": "vehicle_age_num"
+  },
+  "engineered_kept": [],
+  "dropped_by_ablation": [
+    "RepNumber",
+    "MaritalStatus",
+    "WitnessPresent",
+    "PoliceReportFiled",
+    "NumberOfCars",
+    "DayOfWeekClaimed",
+    "WeekOfMonthClaimed",
+    "DriverRating",
+    "DayOfWeek",
+    "Days_Policy_Claim",
+    "Days_Policy_Accident"
+  ],
+  "needs_business_confirmation": [
+    "Fault",
+    "NumberOfSuppliments"
+  ],
+  "thresholds": {
+    "MIN_GAIN": 0.002,
+    "MAX_LOSS": 0.002,
+    "metric": "PR-AUC, paired over identical folds, training rows only"
+  },
+  "dropped_round2": [
+    "Sex",
+    "AgentType",
+    "AccidentArea",
+    "VehiclePrice",
+    "PastNumberOfClaims"
+  ],
+  "user_excluded": [],
+  "superseded_10_column_set": [
+    "Month",
+    "WeekOfMonth",
+    "Make",
+    "Fault",
+    "PolicyType",
+    "Deductible",
+    "AgeOfPolicyHolder",
+    "NumberOfSuppliments",
+    "AddressChange_Claim",
+    "vehicle_age_num"
+  ],
+  "core_check_adopted": false,
+  "excluded_for_availability": [
+    "NumberOfSuppliments"
+  ],
+  "stage_log": "10 columns after Stage 6; NumberOfSuppliments excluded before the test evaluation (Cells 88 and 89)"
+}

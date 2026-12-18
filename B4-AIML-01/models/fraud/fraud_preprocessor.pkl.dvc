@@ -1,0 +1,5 @@
+outs:
+- md5: c90e64bae998b198fc29ee2eb66bc707
+  size: 6132
+  hash: md5
+  path: fraud_preprocessor.pkl

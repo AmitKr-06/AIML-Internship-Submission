@@ -1,0 +1,241 @@
+key,p1,p2,p3,reason,image,label,rule
+val/002206.jpg,minor,minor,,,002206.jpg,minor,agreed (pass 1 = pass 2)
+val/002573.jpg,minor,minor,,,002573.jpg,minor,agreed (pass 1 = pass 2)
+val/001511.jpg,moderate,moderate,,,001511.jpg,moderate,agreed (pass 1 = pass 2)
+val/001772.jpg,minor,minor,,,001772.jpg,minor,agreed (pass 1 = pass 2)
+val/002343.jpg,severe,moderate,minor,passes disagree,002343.jpg,ambiguous,no majority
+val/000086.jpg,severe,minor,minor,passes disagree,000086.jpg,minor,majority of 3
+val/000156.jpg,moderate,minor,minor,passes disagree,000156.jpg,minor,majority of 3
+val/001711.jpg,unsure,minor,minor,passes disagree,001711.jpg,minor,majority of 3
+val/003510.jpg,moderate,minor,minor,passes disagree,003510.jpg,minor,majority of 3
+val/001714.jpg,minor,moderate,minor,passes disagree,001714.jpg,minor,majority of 3
+val/001856.jpg,unsure,minor,minor,passes disagree,001856.jpg,minor,majority of 3
+val/003722.jpg,severe,minor,moderate,passes disagree,003722.jpg,ambiguous,no majority
+val/002255.jpg,minor,minor,,,002255.jpg,minor,agreed (pass 1 = pass 2)
+val/002613.jpg,minor,minor,,,002613.jpg,minor,agreed (pass 1 = pass 2)
+val/002440.jpg,minor,minor,,,002440.jpg,minor,agreed (pass 1 = pass 2)
+val/003285.jpg,moderate,moderate,,,003285.jpg,moderate,agreed (pass 1 = pass 2)
+val/000595.jpg,moderate,minor,minor,passes disagree,000595.jpg,minor,majority of 3
+val/003658.jpg,minor,minor,,,003658.jpg,minor,agreed (pass 1 = pass 2)
+val/001008.jpg,moderate,minor,minor,passes disagree,001008.jpg,minor,majority of 3
+val/002129.jpg,minor,minor,,,002129.jpg,minor,agreed (pass 1 = pass 2)
+val/003222.jpg,moderate,moderate,,,003222.jpg,moderate,agreed (pass 1 = pass 2)
+val/002577.jpg,moderate,minor,minor,passes disagree,002577.jpg,minor,majority of 3
+val/003041.jpg,moderate,minor,moderate,passes disagree,003041.jpg,moderate,majority of 3
+val/001456.jpg,minor,minor,,,001456.jpg,minor,agreed (pass 1 = pass 2)
+val/002579.jpg,moderate,minor,minor,passes disagree,002579.jpg,minor,majority of 3
+val/000176.jpg,moderate,moderate,,,000176.jpg,moderate,agreed (pass 1 = pass 2)
+val/001541.jpg,minor,minor,,,001541.jpg,minor,agreed (pass 1 = pass 2)
+val/002280.jpg,severe,moderate,moderate,passes disagree,002280.jpg,moderate,majority of 3
+val/003203.jpg,minor,minor,minor,"component present, minor in both passes",003203.jpg,minor,pass 3 referee (component rule)
+val/001361.jpg,moderate,minor,minor,passes disagree,001361.jpg,minor,majority of 3
+val/002547.jpg,moderate,minor,minor,passes disagree,002547.jpg,minor,majority of 3
+val/000260.jpg,severe,minor,moderate,passes disagree,000260.jpg,ambiguous,no majority
+val/000352.jpg,minor,minor,,,000352.jpg,minor,agreed (pass 1 = pass 2)
+val/002987.jpg,minor,minor,minor,"component present, minor in both passes",002987.jpg,minor,pass 3 referee (component rule)
+val/001248.jpg,minor,minor,,,001248.jpg,minor,agreed (pass 1 = pass 2)
+val/001090.jpg,moderate,minor,minor,passes disagree,001090.jpg,minor,majority of 3
+val/003373.jpg,minor,minor,minor,"component present, minor in both passes",003373.jpg,minor,pass 3 referee (component rule)
+val/002155.jpg,moderate,minor,minor,passes disagree,002155.jpg,minor,majority of 3
+val/001428.jpg,minor,minor,,,001428.jpg,minor,agreed (pass 1 = pass 2)
+val/001308.jpg,moderate,minor,minor,passes disagree,001308.jpg,minor,majority of 3
+val/000322.jpg,severe,moderate,moderate,passes disagree,000322.jpg,moderate,majority of 3
+val/000059.jpg,severe,severe,,,000059.jpg,severe,agreed (pass 1 = pass 2)
+val/003961.jpg,moderate,moderate,,,003961.jpg,moderate,agreed (pass 1 = pass 2)
+val/000423.jpg,severe,severe,,,000423.jpg,severe,agreed (pass 1 = pass 2)
+val/002509.jpg,minor,minor,,,002509.jpg,minor,agreed (pass 1 = pass 2)
+val/001431.jpg,minor,moderate,moderate,passes disagree,001431.jpg,moderate,majority of 3
+val/003753.jpg,severe,severe,,,003753.jpg,severe,agreed (pass 1 = pass 2)
+val/003213.jpg,severe,minor,minor,passes disagree,003213.jpg,minor,majority of 3
+val/001244.jpg,minor,minor,minor,"component present, minor in both passes",001244.jpg,minor,pass 3 referee (component rule)
+val/001947.jpg,severe,severe,,,001947.jpg,severe,agreed (pass 1 = pass 2)
+val/003083.jpg,minor,minor,minor,"component present, minor in both passes",003083.jpg,minor,pass 3 referee (component rule)
+val/003204.jpg,minor,severe,moderate,passes disagree,003204.jpg,ambiguous,no majority
+val/001759.jpg,minor,minor,,,001759.jpg,minor,agreed (pass 1 = pass 2)
+val/003875.jpg,moderate,minor,minor,passes disagree,003875.jpg,minor,majority of 3
+val/000289.jpg,moderate,severe,severe,passes disagree,000289.jpg,severe,majority of 3
+val/003073.jpg,moderate,moderate,,,003073.jpg,moderate,agreed (pass 1 = pass 2)
+val/001504.jpg,minor,minor,,,001504.jpg,minor,agreed (pass 1 = pass 2)
+val/001686.jpg,minor,minor,minor,"component present, minor in both passes",001686.jpg,minor,pass 3 referee (component rule)
+val/001560.jpg,minor,minor,minor,"component present, minor in both passes",001560.jpg,minor,pass 3 referee (component rule)
+val/001061.jpg,minor,minor,minor,"component present, minor in both passes",001061.jpg,minor,pass 3 referee (component rule)
+val/002073.jpg,minor,minor,,,002073.jpg,minor,agreed (pass 1 = pass 2)
+val/001245.jpg,minor,minor,minor,"component present, minor in both passes",001245.jpg,minor,pass 3 referee (component rule)
+val/001770.jpg,moderate,moderate,,,001770.jpg,moderate,agreed (pass 1 = pass 2)
+val/003442.jpg,moderate,minor,minor,passes disagree,003442.jpg,minor,majority of 3
+val/003858.jpg,moderate,severe,severe,passes disagree,003858.jpg,severe,majority of 3
+val/002992.jpg,minor,minor,,,002992.jpg,minor,agreed (pass 1 = pass 2)
+val/002647.jpg,minor,minor,,,002647.jpg,minor,agreed (pass 1 = pass 2)
+val/001379.jpg,moderate,severe,moderate,passes disagree,001379.jpg,moderate,majority of 3
+val/001984.jpg,minor,minor,minor,"component present, minor in both passes",001984.jpg,minor,pass 3 referee (component rule)
+val/000933.jpg,minor,minor,minor,"component present, minor in both passes",000933.jpg,minor,pass 3 referee (component rule)
+val/001825.jpg,minor,minor,,,001825.jpg,minor,agreed (pass 1 = pass 2)
+val/003481.jpg,minor,minor,,,003481.jpg,minor,agreed (pass 1 = pass 2)
+val/002204.jpg,minor,minor,,,002204.jpg,minor,agreed (pass 1 = pass 2)
+val/003474.jpg,minor,minor,,,003474.jpg,minor,agreed (pass 1 = pass 2)
+val/003912.jpg,minor,moderate,minor,passes disagree,003912.jpg,minor,majority of 3
+val/003577.jpg,minor,minor,,,003577.jpg,minor,agreed (pass 1 = pass 2)
+val/001120.jpg,moderate,moderate,,,001120.jpg,moderate,agreed (pass 1 = pass 2)
+val/003707.jpg,minor,minor,,,003707.jpg,minor,agreed (pass 1 = pass 2)
+val/002254.jpg,minor,minor,,,002254.jpg,minor,agreed (pass 1 = pass 2)
+val/001370.jpg,minor,minor,minor,"component present, minor in both passes",001370.jpg,minor,pass 3 referee (component rule)
+val/002603.jpg,minor,minor,,,002603.jpg,minor,agreed (pass 1 = pass 2)
+val/002215.jpg,minor,moderate,minor,passes disagree,002215.jpg,minor,majority of 3
+val/003084.jpg,minor,minor,minor,"component present, minor in both passes",003084.jpg,minor,pass 3 referee (component rule)
+val/003355.jpg,minor,minor,minor,"component present, minor in both passes",003355.jpg,minor,pass 3 referee (component rule)
+val/003451.jpg,minor,moderate,moderate,passes disagree,003451.jpg,moderate,majority of 3
+val/001540.jpg,minor,minor,,,001540.jpg,minor,agreed (pass 1 = pass 2)
+val/003214.jpg,minor,minor,,,003214.jpg,minor,agreed (pass 1 = pass 2)
+val/002009.jpg,minor,minor,,,002009.jpg,minor,agreed (pass 1 = pass 2)
+val/002924.jpg,minor,minor,,,002924.jpg,minor,agreed (pass 1 = pass 2)
+val/001848.jpg,minor,minor,,,001848.jpg,minor,agreed (pass 1 = pass 2)
+val/000407.jpg,minor,moderate,severe,passes disagree,000407.jpg,ambiguous,no majority
+val/002331.jpg,minor,minor,minor,"component present, minor in both passes",002331.jpg,minor,pass 3 referee (component rule)
+val/003849.jpg,moderate,severe,moderate,passes disagree,003849.jpg,moderate,majority of 3
+val/003295.jpg,minor,minor,,,003295.jpg,minor,agreed (pass 1 = pass 2)
+val/002791.jpg,minor,minor,,,002791.jpg,minor,agreed (pass 1 = pass 2)
+val/001089.jpg,minor,minor,minor,"component present, minor in both passes",001089.jpg,minor,pass 3 referee (component rule)
+val/001284.jpg,minor,minor,,,001284.jpg,minor,agreed (pass 1 = pass 2)
+val/003735.jpg,moderate,severe,severe,passes disagree,003735.jpg,severe,majority of 3
+val/000699.jpg,minor,minor,,,000699.jpg,minor,agreed (pass 1 = pass 2)
+val/001583.jpg,minor,minor,,,001583.jpg,minor,agreed (pass 1 = pass 2)
+val/001702.jpg,minor,minor,,,001702.jpg,minor,agreed (pass 1 = pass 2)
+val/000300.jpg,minor,minor,minor,"component present, minor in both passes",000300.jpg,minor,pass 3 referee (component rule)
+val/003447.jpg,minor,minor,,,003447.jpg,minor,agreed (pass 1 = pass 2)
+val/003402.jpg,minor,moderate,moderate,passes disagree,003402.jpg,moderate,majority of 3
+val/002488.jpg,minor,moderate,moderate,passes disagree,002488.jpg,moderate,majority of 3
+val/003896.jpg,minor,moderate,moderate,passes disagree,003896.jpg,moderate,majority of 3
+val/003029.jpg,minor,severe,moderate,passes disagree,003029.jpg,ambiguous,no majority
+val/000347.jpg,minor,minor,minor,"component present, minor in both passes",000347.jpg,minor,pass 3 referee (component rule)
+val/002128.jpg,minor,minor,,,002128.jpg,minor,agreed (pass 1 = pass 2)
+val/002826.jpg,minor,minor,,,002826.jpg,minor,agreed (pass 1 = pass 2)
+val/002093.jpg,minor,minor,,,002093.jpg,minor,agreed (pass 1 = pass 2)
+val/001588.jpg,minor,minor,,,001588.jpg,minor,agreed (pass 1 = pass 2)
+val/001980.jpg,moderate,moderate,,,001980.jpg,moderate,agreed (pass 1 = pass 2)
+val/001215.jpg,minor,minor,minor,"component present, minor in both passes",001215.jpg,minor,pass 3 referee (component rule)
+val/002332.jpg,minor,minor,,,002332.jpg,minor,agreed (pass 1 = pass 2)
+val/000186.jpg,minor,severe,moderate,passes disagree,000186.jpg,ambiguous,no majority
+val/001317.jpg,minor,moderate,minor,passes disagree,001317.jpg,minor,majority of 3
+val/000343.jpg,minor,moderate,moderate,passes disagree,000343.jpg,moderate,majority of 3
+val/003020.jpg,minor,minor,,,003020.jpg,minor,agreed (pass 1 = pass 2)
+val/003297.jpg,minor,minor,minor,"component present, minor in both passes",003297.jpg,minor,pass 3 referee (component rule)
+val/002452.jpg,minor,minor,,,002452.jpg,minor,agreed (pass 1 = pass 2)
+val/002316.jpg,minor,severe,minor,passes disagree,002316.jpg,minor,majority of 3
+val/000482.jpg,minor,minor,,,000482.jpg,minor,agreed (pass 1 = pass 2)
+val/001852.jpg,minor,minor,,,001852.jpg,minor,agreed (pass 1 = pass 2)
+val/003478.jpg,minor,minor,,,003478.jpg,minor,agreed (pass 1 = pass 2)
+val/001912.jpg,moderate,moderate,,,001912.jpg,moderate,agreed (pass 1 = pass 2)
+val/000259.jpg,minor,moderate,minor,passes disagree,000259.jpg,minor,majority of 3
+val/001538.jpg,minor,minor,,,001538.jpg,minor,agreed (pass 1 = pass 2)
+val/002923.jpg,minor,minor,,,002923.jpg,minor,agreed (pass 1 = pass 2)
+val/003100.jpg,minor,minor,moderate,"component present, minor in both passes",003100.jpg,moderate,pass 3 referee (component rule)
+val/001794.jpg,moderate,moderate,,,001794.jpg,moderate,agreed (pass 1 = pass 2)
+val/001243.jpg,minor,minor,minor,"component present, minor in both passes",001243.jpg,minor,pass 3 referee (component rule)
+val/001505.jpg,minor,minor,,,001505.jpg,minor,agreed (pass 1 = pass 2)
+val/000578.jpg,minor,moderate,moderate,passes disagree,000578.jpg,moderate,majority of 3
+val/002268.jpg,minor,minor,,,002268.jpg,minor,agreed (pass 1 = pass 2)
+val/001531.jpg,minor,minor,moderate,"component present, minor in both passes",001531.jpg,moderate,pass 3 referee (component rule)
+val/002115.jpg,moderate,minor,minor,passes disagree,002115.jpg,minor,majority of 3
+val/000751.jpg,minor,moderate,moderate,passes disagree,000751.jpg,moderate,majority of 3
+val/003859.jpg,minor,moderate,moderate,passes disagree,003859.jpg,moderate,majority of 3
+val/002925.jpg,moderate,minor,minor,passes disagree,002925.jpg,minor,majority of 3
+val/003168.jpg,minor,moderate,severe,passes disagree,003168.jpg,ambiguous,no majority
+val/000235.jpg,minor,moderate,moderate,passes disagree,000235.jpg,moderate,majority of 3
+val/001398.jpg,minor,minor,minor,"component present, minor in both passes",001398.jpg,minor,pass 3 referee (component rule)
+val/001440.jpg,minor,minor,,,001440.jpg,minor,agreed (pass 1 = pass 2)
+val/003635.jpg,minor,minor,,,003635.jpg,minor,agreed (pass 1 = pass 2)
+val/000537.jpg,minor,minor,,,000537.jpg,minor,agreed (pass 1 = pass 2)
+val/003018.jpg,minor,minor,,,003018.jpg,minor,agreed (pass 1 = pass 2)
+val/001722.jpg,minor,minor,,,001722.jpg,minor,agreed (pass 1 = pass 2)
+val/002893.jpg,minor,minor,,,002893.jpg,minor,agreed (pass 1 = pass 2)
+val/000631.jpg,minor,minor,,,000631.jpg,minor,agreed (pass 1 = pass 2)
+val/003271.jpg,minor,minor,,,003271.jpg,minor,agreed (pass 1 = pass 2)
+val/001484.jpg,minor,minor,minor,"component present, minor in both passes",001484.jpg,minor,pass 3 referee (component rule)
+val/000483.jpg,minor,minor,,,000483.jpg,minor,agreed (pass 1 = pass 2)
+val/001728.jpg,minor,minor,,,001728.jpg,minor,agreed (pass 1 = pass 2)
+val/003770.jpg,minor,minor,minor,"component present, minor in both passes",003770.jpg,minor,pass 3 referee (component rule)
+val/000576.jpg,minor,minor,,,000576.jpg,minor,agreed (pass 1 = pass 2)
+val/003274.jpg,minor,minor,,,003274.jpg,minor,agreed (pass 1 = pass 2)
+val/000192.jpg,minor,moderate,moderate,passes disagree,000192.jpg,moderate,majority of 3
+val/000892.jpg,minor,minor,,,000892.jpg,minor,agreed (pass 1 = pass 2)
+val/001128.jpg,minor,moderate,moderate,passes disagree,001128.jpg,moderate,majority of 3
+val/002895.jpg,minor,minor,,,002895.jpg,minor,agreed (pass 1 = pass 2)
+val/001672.jpg,minor,moderate,moderate,passes disagree,001672.jpg,moderate,majority of 3
+val/003836.jpg,minor,minor,,,003836.jpg,minor,agreed (pass 1 = pass 2)
+val/000110.jpg,minor,minor,,,000110.jpg,minor,agreed (pass 1 = pass 2)
+val/001400.jpg,minor,minor,,,001400.jpg,minor,agreed (pass 1 = pass 2)
+val/003158.jpg,minor,moderate,moderate,passes disagree,003158.jpg,moderate,majority of 3
+val/001025.jpg,minor,minor,minor,"component present, minor in both passes",001025.jpg,minor,pass 3 referee (component rule)
+val/002164.jpg,minor,moderate,minor,passes disagree,002164.jpg,minor,majority of 3
+val/001315.jpg,minor,minor,,,001315.jpg,minor,agreed (pass 1 = pass 2)
+val/000475.jpg,minor,minor,,,000475.jpg,minor,agreed (pass 1 = pass 2)
+val/002411.jpg,minor,minor,,,002411.jpg,minor,agreed (pass 1 = pass 2)
+val/001619.jpg,minor,moderate,moderate,passes disagree,001619.jpg,moderate,majority of 3
+val/003493.jpg,minor,minor,,,003493.jpg,minor,agreed (pass 1 = pass 2)
+val/003284.jpg,minor,minor,,,003284.jpg,minor,agreed (pass 1 = pass 2)
+val/002202.jpg,minor,minor,,,002202.jpg,minor,agreed (pass 1 = pass 2)
+val/000516.jpg,minor,minor,,,000516.jpg,minor,agreed (pass 1 = pass 2)
+val/001934.jpg,minor,moderate,minor,passes disagree,001934.jpg,minor,majority of 3
+val/001026.jpg,minor,minor,minor,"component present, minor in both passes",001026.jpg,minor,pass 3 referee (component rule)
+val/003371.jpg,minor,minor,minor,"component present, minor in both passes",003371.jpg,minor,pass 3 referee (component rule)
+val/002606.jpg,severe,severe,,,002606.jpg,severe,agreed (pass 1 = pass 2)
+val/003963.jpg,minor,minor,,,003963.jpg,minor,agreed (pass 1 = pass 2)
+val/003636.jpg,minor,minor,,,003636.jpg,minor,agreed (pass 1 = pass 2)
+val/003475.jpg,minor,minor,minor,"component present, minor in both passes",003475.jpg,minor,pass 3 referee (component rule)
+val/000242.jpg,moderate,severe,severe,passes disagree,000242.jpg,severe,majority of 3
+val/002754.jpg,minor,minor,,,002754.jpg,minor,agreed (pass 1 = pass 2)
+val/001674.jpg,minor,moderate,minor,passes disagree,001674.jpg,minor,majority of 3
+val/000572.jpg,minor,minor,,,000572.jpg,minor,agreed (pass 1 = pass 2)
+val/003348.jpg,minor,minor,minor,"component present, minor in both passes",003348.jpg,minor,pass 3 referee (component rule)
+val/000970.jpg,minor,minor,minor,"component present, minor in both passes",000970.jpg,minor,pass 3 referee (component rule)
+val/003704.jpg,minor,minor,,,003704.jpg,minor,agreed (pass 1 = pass 2)
+val/003906.jpg,minor,minor,minor,"component present, minor in both passes",003906.jpg,minor,pass 3 referee (component rule)
+val/001661.jpg,minor,minor,minor,"component present, minor in both passes",001661.jpg,minor,pass 3 referee (component rule)
+val/002954.jpg,minor,minor,,,002954.jpg,minor,agreed (pass 1 = pass 2)
+val/002269.jpg,minor,minor,,,002269.jpg,minor,agreed (pass 1 = pass 2)
+val/000517.jpg,minor,minor,,,000517.jpg,minor,agreed (pass 1 = pass 2)
+val/002816.jpg,minor,moderate,minor,passes disagree,002816.jpg,minor,majority of 3
+val/000890.jpg,moderate,moderate,,,000890.jpg,moderate,agreed (pass 1 = pass 2)
+val/002141.jpg,moderate,moderate,,,002141.jpg,moderate,agreed (pass 1 = pass 2)
+val/003206.jpg,moderate,moderate,,,003206.jpg,moderate,agreed (pass 1 = pass 2)
+val/003796.jpg,minor,moderate,minor,passes disagree,003796.jpg,minor,majority of 3
+val/003910.jpg,moderate,moderate,,,003910.jpg,moderate,agreed (pass 1 = pass 2)
+val/001060.jpg,minor,minor,minor,"component present, minor in both passes",001060.jpg,minor,pass 3 referee (component rule)
+val/001595.jpg,moderate,minor,minor,passes disagree,001595.jpg,minor,majority of 3
+val/003657.jpg,moderate,minor,minor,passes disagree,003657.jpg,minor,majority of 3
+val/000427.jpg,moderate,minor,minor,passes disagree,000427.jpg,minor,majority of 3
+val/002412.jpg,minor,minor,,,002412.jpg,minor,agreed (pass 1 = pass 2)
+val/001933.jpg,moderate,minor,minor,passes disagree,001933.jpg,minor,majority of 3
+val/002553.jpg,minor,minor,,,002553.jpg,minor,agreed (pass 1 = pass 2)
+val/000332.jpg,minor,minor,minor,"component present, minor in both passes",000332.jpg,minor,pass 3 referee (component rule)
+val/001445.jpg,minor,minor,minor,"component present, minor in both passes",001445.jpg,minor,pass 3 referee (component rule)
+val/001974.jpg,minor,minor,minor,"component present, minor in both passes",001974.jpg,minor,pass 3 referee (component rule)
+val/003783.jpg,minor,moderate,moderate,passes disagree,003783.jpg,moderate,majority of 3
+val/003329.jpg,minor,moderate,moderate,passes disagree,003329.jpg,moderate,majority of 3
+val/000824.jpg,minor,minor,minor,"component present, minor in both passes",000824.jpg,minor,pass 3 referee (component rule)
+val/002441.jpg,minor,minor,,,002441.jpg,minor,agreed (pass 1 = pass 2)
+val/002561.jpg,minor,minor,,,002561.jpg,minor,agreed (pass 1 = pass 2)
+val/002276.jpg,moderate,severe,severe,passes disagree,002276.jpg,severe,majority of 3
+val/000157.jpg,minor,minor,,,000157.jpg,minor,agreed (pass 1 = pass 2)
+val/001845.jpg,moderate,severe,severe,passes disagree,001845.jpg,severe,majority of 3
+val/002571.jpg,minor,minor,,,002571.jpg,minor,agreed (pass 1 = pass 2)
+val/001242.jpg,minor,minor,minor,"component present, minor in both passes",001242.jpg,minor,pass 3 referee (component rule)
+val/000331.jpg,minor,moderate,moderate,passes disagree,000331.jpg,moderate,majority of 3
+val/000614.jpg,moderate,minor,minor,passes disagree,000614.jpg,minor,majority of 3
+val/001537.jpg,minor,minor,minor,"component present, minor in both passes",001537.jpg,minor,pass 3 referee (component rule)
+val/002625.jpg,moderate,minor,minor,passes disagree,002625.jpg,minor,majority of 3
+val/001411.jpg,minor,minor,,,001411.jpg,minor,agreed (pass 1 = pass 2)
+val/002244.jpg,minor,minor,,,002244.jpg,minor,agreed (pass 1 = pass 2)
+val/003832.jpg,moderate,moderate,,,003832.jpg,moderate,agreed (pass 1 = pass 2)
+val/001345.jpg,moderate,moderate,,,001345.jpg,moderate,agreed (pass 1 = pass 2)
+val/001018.jpg,minor,minor,minor,"component present, minor in both passes",001018.jpg,minor,pass 3 referee (component rule)
+val/000299.jpg,minor,minor,minor,"component present, minor in both passes",000299.jpg,minor,pass 3 referee (component rule)
+val/003769.jpg,minor,moderate,moderate,passes disagree,003769.jpg,moderate,majority of 3
+val/003479.jpg,minor,minor,,,003479.jpg,minor,agreed (pass 1 = pass 2)
+val/003982.jpg,moderate,moderate,,,003982.jpg,moderate,agreed (pass 1 = pass 2)
+val/002755.jpg,minor,minor,,,002755.jpg,minor,agreed (pass 1 = pass 2)
+val/000750.jpg,minor,minor,minor,"component present, minor in both passes",000750.jpg,minor,pass 3 referee (component rule)
+val/001269.jpg,minor,minor,,,001269.jpg,minor,agreed (pass 1 = pass 2)
+val/001273.jpg,minor,minor,,,001273.jpg,minor,agreed (pass 1 = pass 2)
+val/001771.jpg,minor,minor,,,001771.jpg,minor,agreed (pass 1 = pass 2)
+val/000958.jpg,minor,moderate,moderate,passes disagree,000958.jpg,moderate,majority of 3

@@ -1,0 +1,5 @@
+outs:
+- md5: eb0acd66709664a0dd463f57cbc2fcd7
+  size: 2244
+  hash: md5
+  path: fraud_feature_columns.json

@@ -1,0 +1,63 @@
+﻿# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Version control and DVC metadata
+.git/
+.dvc/
+
+# Local development and experiment data
+data/
+notebooks/
+reports/
+references/
+docs/
+tests/
+scripts/
+.vscode/
+
+# Python caches and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local databases and runtime files
+*.db
+*.sqlite
+*.sqlite3
+logs/
+storage/
+uploads/
+
+# Unneeded classification checkpoints
+models/classification/*
+!models/classification/exp03_resnet18_finetuned.pth
+
+# Unneeded severity experiments and backups
+models/severity/*
+!models/severity/severity_final_v3.pkl
+!models/severity/severity_3class_v1.pkl
+
+# Fraud experiment artifacts are not needed for inference
+models/fraud/experiments/
+
+# YOLO training checkpoints and visual reports
+models/yolo/**/weights/epoch*.pt
+models/yolo/**/weights/last.pt
+models/yolo/**/train_batch*.jpg
+models/yolo/**/val_batch*.jpg
+models/yolo/**/BoxF1_curve.png
+models/yolo/**/BoxPR_curve.png
+models/yolo/**/BoxP_curve.png
+models/yolo/**/BoxR_curve.png
+models/yolo/**/confusion_matrix*.png
+models/yolo/**/labels.jpg
+models/yolo/**/results.png
+
+# React frontend build artifacts
+frontend/node_modules/
+frontend/dist/

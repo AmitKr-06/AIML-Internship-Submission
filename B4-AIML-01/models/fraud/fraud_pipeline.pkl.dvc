@@ -1,0 +1,5 @@
+outs:
+- md5: e4097f46619feabc34b071e7aaa6acea
+  size: 467839
+  hash: md5
+  path: fraud_pipeline.pkl

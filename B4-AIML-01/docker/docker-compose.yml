@@ -1,0 +1,56 @@
+
+services:
+  db:
+    image: postgres:16
+    container_name: insureclaim-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: insureclaim
+      POSTGRES_USER: insureclaim_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the root .env file}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U insureclaim_user -d insureclaim"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  api:
+    image: amiitkr/insureclaim-vision:latest
+    pull_policy: always
+    container_name: insureclaim-api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg2://insureclaim_user:${POSTGRES_PASSWORD}@db:5432/insureclaim
+      UPLOAD_DIR: /app/storage/uploads
+      PYTHONPATH: /app
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in the root .env file}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - uploads_data:/app/storage/uploads
+      - logs_data:/app/logs
+    command:
+      - sh
+      - -c
+      - alembic upgrade head && uvicorn api.main:app --host 0.0.0.0 --port 8000 --workers 1
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=5)"
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 120s
+
+volumes:
+  postgres_data:
+  uploads_data:
+  logs_data:

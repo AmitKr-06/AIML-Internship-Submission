@@ -1,0 +1,7 @@
+damage_type,unit_cost_usd,labor_hours,description,source
+dent,450,4,Paintless dent repair or body filler + respray,US average body shop rate ($75-120/hr)
+scratch,250,2,"Sand, prime, and repaint affected panel",US average body shop rate
+crack,350,3,Plastic welding and refinishing,US average plastic repair rate
+glass shatter,600,3,Windshield replacement + ADAS recalibration,US average windshield + ADAS calibration
+lamp broken,400,2,Lamp assembly replacement,US average OEM + labor
+tire flat,200,1,Tire replacement and wheel inspection,US average tire + mount/balance

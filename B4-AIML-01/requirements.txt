@@ -1,0 +1,61 @@
+﻿# ---------------------------------------------------------------
+# PyTorch (reference only - NOT installed from this file)
+# Install the CUDA :
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+# Normal (CPU / default) version, if you ever need it (e.g. Docker):
+# torch
+# torchvision
+# ---------------------------------------------------------------
+
+# Core
+numpy
+pandas
+matplotlib
+seaborn
+pyyaml
+python-dotenv
+imagehash
+tqdm
+jupyter
+ipykernel
+
+# Vision
+opencv-python
+pillow
+albumentations
+ultralytics
+grad-cam
+
+# ML
+scikit-learn==1.7.2
+xgboost
+lightgbm==4.7.0
+shap
+imbalanced-learn
+
+# MLOps
+dvc
+mlflow
+
+# Backend
+fastapi
+uvicorn[standard]
+pydantic
+python-multipart
+sqlalchemy
+alembic
+psycopg2-binary
+python-jose==3.5.0
+passlib[bcrypt]==1.7.4
+python-json-logger
+bcrypt==4.0.1
+prometheus-client
+
+# Testing
+pytest
+httpx
+pytest-cov
+# Runtime model dependencies
+catboost==1.2.10
+dill
+

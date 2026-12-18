@@ -1,0 +1,90 @@
+{
+  "rows": 15420,
+  "rows_removed": 0,
+  "placeholders_to_nan": {
+    "Age (0)": 320,
+    "MonthClaimed ('0')": 1,
+    "DayOfWeekClaimed ('0')": 1
+  },
+  "make_spelling_fixes": {
+    "Accura": "Acura",
+    "Nisson": "Nissan",
+    "Porche": "Porsche",
+    "Mecedes": "Mercedes"
+  },
+  "nominal_codes": [
+    "RepNumber",
+    "Deductible",
+    "DriverRating",
+    "Year"
+  ],
+  "ordinal_order": {
+    "VehiclePrice": [
+      "less than 20000",
+      "20000 to 29000",
+      "30000 to 39000",
+      "40000 to 59000",
+      "60000 to 69000",
+      "more than 69000"
+    ],
+    "AgeOfVehicle": [
+      "new",
+      "2 years",
+      "3 years",
+      "4 years",
+      "5 years",
+      "6 years",
+      "7 years",
+      "more than 7"
+    ],
+    "AgeOfPolicyHolder": [
+      "16 to 17",
+      "18 to 20",
+      "21 to 25",
+      "26 to 30",
+      "31 to 35",
+      "36 to 40",
+      "41 to 50",
+      "51 to 65",
+      "over 65"
+    ],
+    "PastNumberOfClaims": [
+      "none",
+      "1",
+      "2 to 4",
+      "more than 4"
+    ],
+    "NumberOfSuppliments": [
+      "none",
+      "1 to 2",
+      "3 to 5",
+      "more than 5"
+    ],
+    "NumberOfCars": [
+      "1 vehicle",
+      "2 vehicles",
+      "3 to 4",
+      "5 to 8",
+      "more than 8"
+    ],
+    "Days_Policy_Accident": [
+      "none",
+      "1 to 7",
+      "8 to 15",
+      "15 to 30",
+      "more than 30"
+    ],
+    "Days_Policy_Claim": [
+      "none",
+      "1 to 7",
+      "8 to 15",
+      "15 to 30",
+      "more than 30"
+    ]
+  },
+  "flagged_not_fixed": {
+    "claim_band_before_accident_band": 4,
+    "same_month_earlier_week": 3
+  },
+  "imputation": "none here; values are learned on training data only in Stage 8"
+}
