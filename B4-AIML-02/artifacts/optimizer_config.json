@@ -1,0 +1,54 @@
+{
+  "seed": 42,
+  "offers": [
+    "d10",
+    "d20",
+    "upg"
+  ],
+  "offer_names": {
+    "d10": "10% discount",
+    "d20": "20% discount",
+    "upg": "service upgrade"
+  },
+  "illustrative_cost_Rs": {
+    "d10": 100,
+    "d20": 200,
+    "upg": 150
+  },
+  "budgets": [
+    10000,
+    20000,
+    30000,
+    50000
+  ],
+  "default_offer": "d20",
+  "clv": {
+    "base_kind": "tenure",
+    "margin": 0.25,
+    "horizon_months": 12,
+    "inr_per_unit": 83,
+    "note": "illustrative proxy, not observed CLV"
+  },
+  "uplift_input": {
+    "source": "mean(X-Learner, Two-Model LR)",
+    "shrink": 0.8,
+    "margin": 0.01
+  },
+  "eligibility": "no two-year contracts; service upgrade only with internet service",
+  "solver": {
+    "library": "PuLP 3.3.2",
+    "backend": "CBC",
+    "gapRel": 0
+  },
+  "population": "validation + test customers only (train-row scores are in-sample)",
+  "versions": {
+    "pulp": "3.3.2",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2"
+  },
+  "notes": [
+    "synthetic data: results show the optimizer works on simulated effects, not real customer behaviour",
+    "costs and CLV are illustrative assumptions; true_net = simulator uplift x assumed CLV - illustrative cost",
+    "argmax over noisy offer estimates is optimistic; shrinkage and margin are applied before choosing offers"
+  ]
+}

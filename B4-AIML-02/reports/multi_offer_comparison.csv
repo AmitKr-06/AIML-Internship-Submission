@@ -1,0 +1,13 @@
+offer,method,spearman,rmse,mean_est,mean_true,top20%_true
+10% discount,Two-Model LR,0.7152,0.0771,0.0038,-0.0053,0.0865
+10% discount,X-Learner,0.6993,0.0785,0.0056,-0.0053,0.0837
+10% discount,Churn-only,0.8499,,,,0.064
+10% discount,Oracle,1.0,,,,0.1145
+20% discount,Two-Model LR,0.8957,0.0815,0.029,0.0204,0.191
+20% discount,X-Learner,0.8783,0.0838,0.0305,0.0204,0.1911
+20% discount,Churn-only,0.881,,,,0.1591
+20% discount,Oracle,1.0,,,,0.2246
+service upgrade,Two-Model LR,0.8819,0.071,0.0967,0.0932,0.4065
+service upgrade,X-Learner,0.8462,0.0943,0.0998,0.0932,0.3733
+service upgrade,Churn-only,0.9451,,,,0.3718
+service upgrade,Oracle,1.0,,,,0.4282

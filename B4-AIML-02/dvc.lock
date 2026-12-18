@@ -1,0 +1,386 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python -m src.components.data_ingestion
+    deps:
+    - path: data/raw/telco_churn.csv
+      hash: md5
+      md5: 0f9de68e012bd3aed5fa7cdc9fc421af
+      size: 977501
+    - path: src/components/data_ingestion.py
+      hash: md5
+      md5: 870c5224632a6f2b07be44a1eb20ea28
+      size: 3534
+    params:
+      params.yaml:
+        base.seed: 42
+        ingestion.test_size: 0.3
+        ingestion.val_fraction: 0.5
+    outs:
+    - path: data/ingested
+      hash: md5
+      md5: 2ce82bcf0ee4d454702909e6481327e1.dir
+      size: 978807
+      nfiles: 3
+  data_validation:
+    cmd: python -m src.components.data_validation
+    deps:
+    - path: data/ingested
+      hash: md5
+      md5: 2ce82bcf0ee4d454702909e6481327e1.dir
+      size: 978807
+      nfiles: 3
+    - path: src/components/data_validation.py
+      hash: md5
+      md5: 8f443de1a417fa56699dace43c508f52
+      size: 8592
+    outs:
+    - path: reports/data_validation_report.json
+      hash: md5
+      md5: 61334ff021e384d5d636ae75bdb95d7e
+      size: 394
+  data_transformation:
+    cmd: python -m src.components.data_transformation
+    deps:
+    - path: data/ingested
+      hash: md5
+      md5: 2ce82bcf0ee4d454702909e6481327e1.dir
+      size: 978807
+      nfiles: 3
+    - path: reports/data_validation_report.json
+      hash: md5
+      md5: 61334ff021e384d5d636ae75bdb95d7e
+      size: 394
+    - path: src/components/data_transformation.py
+      hash: md5
+      md5: 1184e2b6eb77148578eeb37cefd2601f
+      size: 8972
+    outs:
+    - path: artifacts/feature_names_src.csv
+      hash: md5
+      md5: f5104b95996d9806585f77c7d1b04500
+      size: 1170
+    - path: artifacts/preprocessor_src.joblib
+      hash: md5
+      md5: 9e78c887ef1301879803a0e88285de81
+      size: 7126
+    - path: data/processed_src
+      hash: md5
+      md5: b3e8d691336aa40fdcf3c25abed17666.dir
+      size: 1817536
+      nfiles: 4
+    - path: reports/transformation_summary.csv
+      hash: md5
+      md5: f972a6fb6090f503e456cb14bdedec9e
+      size: 148
+  model_training:
+    cmd: python -m src.components.model_trainer
+    deps:
+    - path: data/processed_src
+      hash: md5
+      md5: b3e8d691336aa40fdcf3c25abed17666.dir
+      size: 1817536
+      nfiles: 4
+    - path: src/components/data_transformation.py
+      hash: md5
+      md5: 1184e2b6eb77148578eeb37cefd2601f
+      size: 8972
+    - path: src/components/model_trainer.py
+      hash: md5
+      md5: 9a95d1b75f09e453cc73740c63e54730
+      size: 6642
+    params:
+      params.yaml:
+        base.seed: 42
+        model.threshold: 0.3
+        model.xgb:
+          n_estimators: 418
+          max_depth: 2
+          learning_rate: 0.029994793096631372
+          subsample: 0.8976170571996461
+          colsample_bytree: 0.7581501741505976
+          min_child_weight: 8
+          reg_lambda: 0.9943613170753106
+          scale_pos_weight: 1
+          base_score: 0.5
+    outs:
+    - path: artifacts/churn_pipeline_src.pkl
+      hash: md5
+      md5: 10dcb6092f6d40814575846517425844
+      size: 382370
+    - path: artifacts/churn_threshold_src.json
+      hash: md5
+      md5: 0a6a498b606bf0e1f6f990abb07aaf62
+      size: 1310
+    - path: reports/churn_metrics_src.json
+      hash: md5
+      md5: 6954670a38d6d2e795562642460fc5b3
+      size: 410
+  campaign_simulation:
+    cmd: python -m src.components.campaign_simulation
+    deps:
+    - path: artifacts/churn_pipeline_src.pkl
+      hash: md5
+      md5: 10dcb6092f6d40814575846517425844
+      size: 382370
+    - path: data/processed_src
+      hash: md5
+      md5: b3e8d691336aa40fdcf3c25abed17666.dir
+      size: 1817536
+      nfiles: 4
+    - path: src/components/campaign_simulation.py
+      hash: md5
+      md5: 31d1e39345a0ecaf6f752b14ded8daf9
+      size: 13445
+    params:
+      params.yaml:
+        base.seed: 42
+        simulation:
+          p_treat: 0.5
+          multi_arm_seed_offset: 100
+          response:
+            b0: -0.2
+            monthly_charges_z: 1.5
+            fiber_no_techsupport: -2.0
+            tenure_le_6: -1.0
+          harm:
+            b0: -3.2
+            two_year: 0.9
+            tenure_over_48: 0.6
+            senior: 0.5
+          arms:
+            d10:
+              r:
+              - -1.0
+              - 1.5
+              - -2.0
+              - -1.0
+              d0: -3.4
+            d20:
+              r:
+              - 0.3
+              - 1.5
+              - -2.0
+              - -1.0
+              d0: -3.0
+            upg:
+              r:
+              - -1.0
+              - 0.2
+              - 2.0
+              - -0.5
+              d0: -3.6
+    outs:
+    - path: data/campaign_simulation_src
+      hash: md5
+      md5: 65ce62a095294da954e2ddf49e620086.dir
+      size: 3306565
+      nfiles: 4
+    - path: reports/campaign_simulation_summary.json
+      hash: md5
+      md5: 00533c4f24076069c920ce1bca76ef80
+      size: 1134
+  uplift_training:
+    cmd: python -m src.components.uplift_trainer
+    deps:
+    - path: data/campaign_simulation_src
+      hash: md5
+      md5: 65ce62a095294da954e2ddf49e620086.dir
+      size: 3306565
+      nfiles: 4
+    - path: src/components/uplift_trainer.py
+      hash: md5
+      md5: eeb2819a645d3164f7dea66abfeb447c
+      size: 14405
+    params:
+      params.yaml:
+        base.seed: 42
+        uplift:
+          two_model_lr:
+            C: 0.1
+            max_iter: 1000
+          xgb_classifier:
+            n_estimators: 200
+            max_depth: 2
+            learning_rate: 0.05
+            subsample: 0.8
+            colsample_bytree: 0.8
+            min_child_weight: 10
+            reg_lambda: 5
+          xlearner_outcome:
+            n_estimators: 200
+            max_depth: 2
+            learning_rate: 0.05
+            subsample: 0.8
+            colsample_bytree: 0.8
+            min_child_weight: 10
+            reg_lambda: 5
+          xlearner_effect:
+            n_estimators: 150
+            max_depth: 2
+            learning_rate: 0.05
+            subsample: 0.8
+            colsample_bytree: 0.8
+            min_child_weight: 20
+            reg_lambda: 10
+          eval_top_fraction: 0.2
+    outs:
+    - path: artifacts/two_model_uplift_src.pkl
+      hash: md5
+      md5: db32782604e0e2dc20150eba55c0329c
+      size: 374859
+    - path: artifacts/uplift_model_config_src.json
+      hash: md5
+      md5: 42c1918a661e91730a7b7c200002a0f9
+      size: 1746
+    - path: artifacts/x_learner_src.pkl
+      hash: md5
+      md5: fc5bfc5f7c3173d89cba1bd2cfccb0ab
+      size: 2555899
+    - path: data/uplift_src
+      hash: md5
+      md5: 988f465aa8e5d1ce68e3fdbf99309b27.dir
+      size: 1741700
+      nfiles: 1
+    - path: reports/uplift_evaluation_src.json
+      hash: md5
+      md5: 3610ab97f5fca78ad68c2b99081245e2
+      size: 1221
+  offer_optimization:
+    cmd: python -m src.components.offer_optimizer
+    deps:
+    - path: data/campaign_simulation_src
+      hash: md5
+      md5: 65ce62a095294da954e2ddf49e620086.dir
+      size: 3306565
+      nfiles: 4
+    - path: data/uplift_src
+      hash: md5
+      md5: 988f465aa8e5d1ce68e3fdbf99309b27.dir
+      size: 1741700
+      nfiles: 1
+    - path: src/components/offer_optimizer.py
+      hash: md5
+      md5: fcebe33ef0a09ca629257aa287d2eaf3
+      size: 16538
+    params:
+      params.yaml:
+        optimization:
+          offer_cost:
+            d10: 100
+            d20: 200
+            upg: 150
+          budgets:
+          - 10000
+          - 20000
+          - 30000
+          - 50000
+          inr_per_unit: 83
+          margin: 0.25
+          horizon_months: 12
+          tenure_months_slope: 0.2
+          max_months: 30
+          shrink: 0.8
+          uplift_safety_margin: 0.01
+          solver_time_limit: 120
+    outs:
+    - path: artifacts/optimizer_config_src.json
+      hash: md5
+      md5: 261fac8bca5eb67498777fb35ab39c7b
+      size: 1479
+    - path: data/optimization_src
+      hash: md5
+      md5: 755b1163045fb081288f5ea2d0a3a891.dir
+      size: 785452
+      nfiles: 2
+    - path: reports/optimization_summary_src.json
+      hash: md5
+      md5: cb5d7619deef810cfbec6d7dbdef09f4
+      size: 2563
+  experiment_analysis:
+    cmd: python -m src.components.experiment_analysis
+    deps:
+    - path: data/campaign_simulation_src
+      hash: md5
+      md5: 65ce62a095294da954e2ddf49e620086.dir
+      size: 3306565
+      nfiles: 4
+    - path: data/optimization_src
+      hash: md5
+      md5: 755b1163045fb081288f5ea2d0a3a891.dir
+      size: 785452
+      nfiles: 2
+    - path: src/components/experiment_analysis.py
+      hash: md5
+      md5: c7561e5d864efc549209ae737d31086d
+      size: 34012
+    params:
+      params.yaml:
+        base.seed: 42
+        experiments:
+          primary_budget: 30000
+          replications: 500
+          bootstrap_resamples: 2000
+          seed_offsets:
+            pilot: 10
+            strategies: 20
+            repeats: 30
+        optimization:
+          offer_cost:
+            d10: 100
+            d20: 200
+            upg: 150
+          budgets:
+          - 10000
+          - 20000
+          - 30000
+          - 50000
+          inr_per_unit: 83
+          margin: 0.25
+          horizon_months: 12
+          tenure_months_slope: 0.2
+          max_months: 30
+          shrink: 0.8
+          uplift_safety_margin: 0.01
+          solver_time_limit: 120
+    outs:
+    - path: artifacts/experiment_config_src.json
+      hash: md5
+      md5: 32bcd9a7211b81b1b4919ac011143fd4
+      size: 641
+    - path: data/experiments_src
+      hash: md5
+      md5: 94f63ef30cbecb8cb4df1cc456fe737f.dir
+      size: 327545
+      nfiles: 8
+    - path: reports/experiments_summary_src.json
+      hash: md5
+      md5: 08958923a5f3dfe84dd7b202d5e32335
+      size: 2799
+  prediction_export:
+    cmd: python -m src.components.prediction_export
+    deps:
+    - path: artifacts/churn_pipeline_src.pkl
+      hash: md5
+      md5: 10dcb6092f6d40814575846517425844
+      size: 382370
+    - path: data/processed_src
+      hash: md5
+      md5: b3e8d691336aa40fdcf3c25abed17666.dir
+      size: 1817536
+      nfiles: 4
+    - path: src/components/prediction_export.py
+      hash: md5
+      md5: fae4c2dbe75fbb7f1d0594db4d467096
+      size: 6022
+    params:
+      params.yaml:
+        model.name: XGB tuned
+        model.threshold: 0.3
+        model.version: xgb_tuned_v1
+    outs:
+    - path: data/predictions_src
+      hash: md5
+      md5: f9dcb8024974e38c28e93717b5f0b1c7.dir
+      size: 65124
+      nfiles: 1

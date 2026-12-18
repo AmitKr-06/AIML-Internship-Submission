@@ -1,0 +1,5 @@
+outs:
+- md5: 048144f0b138a95cd099d8ea0746436d
+  size: 7677
+  hash: md5
+  path: preprocessor.joblib

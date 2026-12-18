@@ -1,0 +1,4 @@
+feature,risk,note
+avg_monthly_spend,medium,Derived from TotalCharges/tenure; close to billing info
+charge_gap,medium,Difference of two billing features; same timing concern
+total_service_count,low,Count of current services; available at prediction time

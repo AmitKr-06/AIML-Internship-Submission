@@ -1,0 +1,31 @@
+[build-system]
+requires = ["flit_core >=3.2,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "ChurnShield"
+version = "0.0.1"
+description = "An end-to-end telecom customer retention platform combining churn prediction, uplift modeling, budget-constrained offer optimization, and A/B testing using Python, XGBoost, EconML, PuLP, FastAPI, and PostgreSQL."
+authors = [
+  { name = "Amit Kumar" },
+]
+
+readme = "README.md"
+classifiers = [
+    "Programming Language :: Python :: 3",
+
+]
+requires-python = ">=3.10,<3.11"
+
+
+[tool.ruff]
+line-length = 99
+src = ["ChurnShield"]
+include = ["pyproject.toml", "ChurnShield/**/*.py"]
+
+[tool.ruff.lint]
+extend-select = ["I"]  # Add import sorting
+
+[tool.ruff.lint.isort]
+known-first-party = ["ChurnShield"]
+force-sort-within-sections = true

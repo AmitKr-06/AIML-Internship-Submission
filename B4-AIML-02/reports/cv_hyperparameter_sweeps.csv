@@ -1,0 +1,54 @@
+model,cv_pr_auc,cv_std
+LR cw=None C=0.01,0.6572,0.0185
+LR cw=None C=0.1,0.6605,0.0194
+LR cw=None C=1,0.6611,0.0197
+LR cw=None C=10,0.6603,0.0197
+LR cw=balanced C=0.01,0.6574,0.0191
+LR cw=balanced C=0.1,0.6591,0.0209
+LR cw=balanced C=1,0.6595,0.0221
+LR cw=balanced C=10,0.6585,0.0222
+RF n_estimators=100,0.6207,0.0165
+RF n_estimators=300,0.626,0.0181
+RF n_estimators=600,0.6271,0.0184
+RF max_depth=3,0.6461,0.0248
+RF max_depth=5,0.661,0.0178
+RF max_depth=8,0.6677,0.0147
+RF max_depth=12,0.6499,0.0135
+RF max_depth=None,0.626,0.0181
+RF min_samples_split=2,0.626,0.0181
+RF min_samples_split=10,0.6529,0.016
+RF min_samples_split=30,0.6666,0.0146
+RF min_samples_leaf=1,0.626,0.0181
+RF min_samples_leaf=3,0.6558,0.0169
+RF min_samples_leaf=5,0.6619,0.0142
+RF min_samples_leaf=10,0.6684,0.0137
+RF class_weight=None,0.626,0.0181
+RF class_weight=balanced,0.625,0.0195
+RF class_weight=balanced_subsample,0.6225,0.0161
+XGB n_estimators=100,0.67,0.0197
+XGB n_estimators=300,0.6688,0.0196
+XGB n_estimators=500,0.6624,0.0199
+XGB max_depth=2,0.6742,0.019
+XGB max_depth=3,0.6688,0.0196
+XGB max_depth=4,0.6634,0.0208
+XGB max_depth=6,0.6449,0.0198
+XGB learning_rate=0.01,0.6687,0.0205
+XGB learning_rate=0.05,0.6688,0.0196
+XGB learning_rate=0.1,0.6585,0.0228
+XGB learning_rate=0.3,0.6249,0.0229
+XGB subsample=0.6,0.6679,0.0193
+XGB subsample=0.8,0.6688,0.0196
+XGB subsample=1.0,0.6691,0.0201
+XGB colsample_bytree=0.6,0.6724,0.0197
+XGB colsample_bytree=0.8,0.6688,0.0196
+XGB colsample_bytree=1.0,0.669,0.0203
+XGB min_child_weight=1,0.6688,0.0196
+XGB min_child_weight=5,0.6683,0.019
+XGB min_child_weight=10,0.6692,0.0184
+XGB reg_lambda=0.1,0.667,0.0213
+XGB reg_lambda=1,0.6688,0.0196
+XGB reg_lambda=5,0.6711,0.0181
+XGB reg_lambda=10,0.672,0.0187
+XGB scale_pos_weight=1,0.6688,0.0196
+XGB scale_pos_weight=1.66,0.6685,0.0192
+XGB scale_pos_weight=2.77,0.668,0.0202

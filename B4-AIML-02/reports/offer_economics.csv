@@ -1,0 +1,10 @@
+group,offer,n_T,n_C,margin_lift_per_customer,cost,profit_per_customer,profit_lo,profit_hi,roi,true_profit_per_customer
+all customers,10% discount,1761,1761,932.596,100,832.596,-357.127,2022.319,8.326,135.347
+all customers,20% discount,1761,1761,2057.963,200,1857.963,673.46,3042.466,9.29,691.506
+all customers,service upgrade,1760,1761,2852.763,150,2702.763,1532.389,3873.137,18.018,2515.88
+"fiber, no tech support",10% discount,553,542,839.659,100,739.659,-1609.564,3088.882,7.397,317.811
+"fiber, no tech support",20% discount,583,542,4107.738,200,3907.738,1613.664,6201.812,19.539,2771.461
+"fiber, no tech support",service upgrade,552,542,8857.577,150,8707.577,6534.492,10880.662,58.051,8916.503
+everyone else,10% discount,1208,1219,973.525,100,873.525,-490.25,2237.3,8.735,50.807
+everyone else,20% discount,1178,1219,1037.341,200,837.341,-528.686,2203.367,4.187,-272.196
+everyone else,service upgrade,1208,1219,107.327,150,-42.673,-1402.765,1317.42,-0.284,-449.711

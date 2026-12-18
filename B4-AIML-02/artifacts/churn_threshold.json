@@ -1,0 +1,60 @@
+{
+  "threshold": 0.3,
+  "model": "XGB tuned",
+  "features": [
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "tenure",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "selection_rule": "max expected net benefit on validation (median of 99%-of-max range); OOF-train used as cross-check",
+  "assumptions": {
+    "save_rate": 0.3,
+    "months": 12,
+    "offer_cost": 60,
+    "status": "PLACEHOLDERS - replace with real business numbers"
+  },
+  "validation_metrics": {
+    "pr_auc": 0.6585605378252731,
+    "roc_auc": 0.852367912371134,
+    "precision": 0.5350467289719626,
+    "recall": 0.8178571428571428,
+    "f1": 0.6468926553672316,
+    "accuracy": 0.7632575757575758,
+    "brier": 0.13331357415649242,
+    "tn": 577.0,
+    "fp": 199.0,
+    "fn": 51.0,
+    "tp": 229.0
+  },
+  "test_metrics": {
+    "pr_auc": 0.6717344702310595,
+    "roc_auc": 0.8407381590050262,
+    "precision": 0.5447368421052632,
+    "recall": 0.7366548042704626,
+    "f1": 0.6263237518910741,
+    "accuracy": 0.7663197729422895,
+    "brier": 0.1364507807805112,
+    "tn": 603.0,
+    "fp": 173.0,
+    "fn": 74.0,
+    "tp": 207.0
+  },
+  "versions": {
+    "sklearn": "1.7.2",
+    "xgboost": "3.2.0"
+  }
+}

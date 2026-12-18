@@ -1,0 +1,7 @@
+split,model,pr_auc,roc_auc,precision,recall,f1,accuracy,brier
+validation (thr=0.5),XGB tuned,0.6586,0.8524,0.6447,0.525,0.5787,0.7973,0.1333
+validation (thr=0.5),XGB chosen,0.6473,0.8487,0.6352,0.5286,0.577,0.7945,0.1349
+validation (thr=0.5),RF chosen,0.6351,0.8457,0.6575,0.5143,0.5772,0.8002,0.1359
+validation (thr=0.5),LR chosen,0.6304,0.8454,0.6484,0.5929,0.6194,0.8068,0.1366
+validation (thr=0.5),Dummy prior,0.2652,0.5,0.0,0.0,0.0,0.7348,0.1948
+test (thr=0.3),"FINAL XGB tuned (test, thr=0.3)",0.6717,0.8407,0.5447,0.7367,0.6263,0.7663,0.1365

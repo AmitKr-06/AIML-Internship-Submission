@@ -1,0 +1,6 @@
+experiment,result,decision
+Original features,Baseline,Retain as baseline
+Engineered features,Small AUC improvement (~+0.003),Further validation in NB02
+Gender removal,No meaningful performance loss,Remove (not predictive)
+PhoneService removal,No meaningful performance loss,Remove (not predictive)
+TotalCharges removal,Performance decreased,Retain (strong signal)

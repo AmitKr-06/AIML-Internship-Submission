@@ -1,0 +1,5 @@
+outs:
+- md5: 1568cb6092f9ea86fa796ae07677c727
+  size: 7126
+  hash: md5
+  path: churn_preprocessor.pkl

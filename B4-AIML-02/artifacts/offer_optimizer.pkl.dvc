@@ -1,0 +1,5 @@
+outs:
+- md5: 94c6b4d4a165fd7755c9720ed7150046
+  size: 79301
+  hash: md5
+  path: offer_optimizer.pkl

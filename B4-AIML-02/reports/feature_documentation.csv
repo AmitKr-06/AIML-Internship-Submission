@@ -1,0 +1,8 @@
+feature,definition,auc_change_logreg,auc_change_rf,decision
+tenure_group,tenure in 4 bins,0.0009,0.0028,KEEP (positive paired diff in RF)
+total_service_count,phone + internet + add-on count,0.0001,0.0012,KEEP (positive paired diff in RF)
+has_support,OnlineSecurity or TechSupport,0.0,-0.0004,DROP (negative paired diff)
+is_autopay,automatic payment method,0.0001,-0.0005,DROP (negative paired diff)
+has_family,has Partner or Dependents,-0.0005,-0.0013,DROP (negative paired diff)
+avg_monthly_spend,TotalCharges / tenure,-0.0002,0.0036,KEEP (positive paired diff in RF)
+charge_gap,MonthlyCharges - avg_monthly_spend,-0.0002,0.0036,KEEP (positive paired diff in RF)

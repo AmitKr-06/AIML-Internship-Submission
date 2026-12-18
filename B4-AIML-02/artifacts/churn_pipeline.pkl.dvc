@@ -1,0 +1,5 @@
+outs:
+- md5: 3fa83916b20f14046b2f7e100ae879a5
+  size: 382410
+  hash: md5
+  path: churn_pipeline.pkl

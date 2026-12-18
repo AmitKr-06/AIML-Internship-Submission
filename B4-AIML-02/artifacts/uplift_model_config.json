@@ -1,0 +1,94 @@
+{
+  "seed": 42,
+  "features": [
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "tenure",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "train_only_fit": true,
+  "simulator_single_offer": {
+    "p_treat": 0.5,
+    "assignment": "complete randomization (exactly half treated)",
+    "response": {
+      "b0": -0.2,
+      "monthly_charges_z": 1.5,
+      "fiber_no_techsupport": -2.0,
+      "tenure_le_6": -1.0
+    },
+    "harm": {
+      "b0": -3.2,
+      "two_year": 0.9,
+      "tenure_over_48": 0.6,
+      "senior": 0.5
+    }
+  },
+  "simulator_multi_offer": {
+    "arms": [
+      "control",
+      "10% discount",
+      "20% discount",
+      "service upgrade"
+    ],
+    "arm_cfg": {
+      "1": {
+        "r": [
+          -1.0,
+          1.5,
+          -2.0,
+          -1.0
+        ],
+        "d0": -3.4
+      },
+      "2": {
+        "r": [
+          0.3,
+          1.5,
+          -2.0,
+          -1.0
+        ],
+        "d0": -3.0
+      },
+      "3": {
+        "r": [
+          -1.0,
+          0.2,
+          2.0,
+          -0.5
+        ],
+        "d0": -3.6
+      }
+    }
+  },
+  "estimators": {
+    "two_model": [
+      "LogisticRegression(C=0.1)",
+      "XGBClassifier(depth2, 200 trees)"
+    ],
+    "x_learner": "econml XLearner, XGBRegressor outcome (depth2, 200) and effect (depth2, 150) models, constant propensity"
+  },
+  "versions": {
+    "sklearn": "1.7.2",
+    "xgboost": "3.2.0",
+    "econml": "0.17.1"
+  },
+  "notes": [
+    "synthetic data: results show the method recovers simulated effects, not real customer behaviour",
+    "single-offer response coefficients adjusted once after finding risk and uplift nearly identical (diagnostics only)",
+    "scores for train rows are in-sample",
+    "no offer costs or margins included; argmax over noisy offer estimates is optimistic (winner's curse)"
+  ]
+}

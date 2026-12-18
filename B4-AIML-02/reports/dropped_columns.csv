@@ -1,0 +1,4 @@
+column,reason
+gender,"chi2 p=0.74, Cramer's V=0.005, drop test +0.0003/+0.0001 AUC"
+PhoneService,"p=0.11, V=0.023, drop test +0.0001/+0.0006 AUC, derivable from MultipleLines"
+is_month_to_month (old feature),exact duplicate of Contract one-hot column

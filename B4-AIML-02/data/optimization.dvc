@@ -1,0 +1,6 @@
+outs:
+- md5: a2e6465bf2d8fd9203883f5aed157abf.dir
+  size: 777830
+  nfiles: 2
+  hash: md5
+  path: optimization

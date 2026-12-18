@@ -1,0 +1,6 @@
+outs:
+- md5: cf5c6fcb8cfd9e2c40be94fd8a0a315d.dir
+  size: 5055672
+  nfiles: 7
+  hash: md5
+  path: campaign_simulation

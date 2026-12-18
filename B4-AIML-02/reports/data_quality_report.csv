@@ -1,0 +1,8 @@
+check,value
+rows,7043
+columns,21
+missing cells,0
+duplicate rows,0
+duplicate customerID,0
+blank TotalCharges,11
+blank with tenure==0,11

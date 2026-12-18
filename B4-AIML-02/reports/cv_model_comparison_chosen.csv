@@ -1,0 +1,4 @@
+model,cv_pr_auc,cv_std,val_pr_auc,val_roc_auc,val_brier,prec@80%recall
+LR chosen,0.6615,0.019,0.6304,0.8454,0.1366,0.5172
+RF chosen,0.6692,0.0193,0.6351,0.8457,0.1359,0.5383
+XGB chosen,0.6728,0.0197,0.6473,0.8487,0.1349,0.545

@@ -1,0 +1,15 @@
+budget,policy,contacted,incremental_retained,per_contact
+all positive,Oracle best offer (true effects),1278,280.5476,0.2195
+all positive,X-Learner best offer,1512,243.5676,0.1611
+all positive,10% discount only (X-Learner),1060,40.2266,0.0379
+all positive,20% discount only (X-Learner),1202,123.3498,0.1026
+all positive,Service upgrade only (X-Learner),1232,233.9659,0.1899
+all positive,"20% discount, churn-only ranking",2113,43.1833,0.0204
+all positive,"Random offer, random customers",2113,73.6802,0.0349
+top 30%,Oracle best offer (true effects),633,240.3749,0.3797
+top 30%,X-Learner best offer,633,216.8874,0.3426
+top 30%,10% discount only (X-Learner),633,40.038,0.0633
+top 30%,20% discount only (X-Learner),633,95.0576,0.1502
+top 30%,Service upgrade only (X-Learner),633,211.4151,0.334
+top 30%,"20% discount, churn-only ranking",633,97.06,0.1533
+top 30%,"Random offer, random customers",633,19.6242,0.031

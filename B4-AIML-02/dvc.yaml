@@ -1,0 +1,124 @@
+stages:
+  data_ingestion:
+    cmd: python -m src.components.data_ingestion
+    deps:
+      - data/raw/telco_churn.csv
+      - src/components/data_ingestion.py
+    params:
+      - base.seed
+      - ingestion.test_size
+      - ingestion.val_fraction
+    outs:
+      - data/ingested
+
+  data_validation:
+    cmd: python -m src.components.data_validation
+    deps:
+      - data/ingested
+      - src/components/data_validation.py
+    outs:
+      - reports/data_validation_report.json
+
+  data_transformation:
+    cmd: python -m src.components.data_transformation
+    deps:
+      - data/ingested
+      - reports/data_validation_report.json
+      - src/components/data_transformation.py
+    outs:
+      - data/processed_src
+      - artifacts/preprocessor_src.joblib
+      - artifacts/feature_names_src.csv
+      - reports/transformation_summary.csv
+
+  model_training:
+    cmd: python -m src.components.model_trainer
+    deps:
+      - data/processed_src
+      - src/components/model_trainer.py
+      - src/components/data_transformation.py
+    params:
+      - base.seed
+      - model.threshold
+      - model.xgb
+    outs:
+      - artifacts/churn_pipeline_src.pkl
+      - artifacts/churn_threshold_src.json
+    metrics:
+      - reports/churn_metrics_src.json:
+          cache: false
+  
+  campaign_simulation:
+    cmd: python -m src.components.campaign_simulation
+    deps:
+      - data/processed_src
+      - artifacts/churn_pipeline_src.pkl
+      - src/components/campaign_simulation.py
+    params:
+      - base.seed
+      - simulation
+    outs:
+      - data/campaign_simulation_src
+      - reports/campaign_simulation_summary.json
+
+  uplift_training:
+    cmd: python -m src.components.uplift_trainer
+    deps:
+      - data/campaign_simulation_src
+      - src/components/uplift_trainer.py
+    params:
+      - base.seed
+      - uplift
+    outs:
+      - data/uplift_src
+      - artifacts/two_model_uplift_src.pkl
+      - artifacts/x_learner_src.pkl
+      - artifacts/uplift_model_config_src.json
+    metrics:
+      - reports/uplift_evaluation_src.json:
+          cache: false
+
+  offer_optimization:
+    cmd: python -m src.components.offer_optimizer
+    deps:
+      - data/uplift_src
+      - data/campaign_simulation_src
+      - src/components/offer_optimizer.py
+    params:
+      - optimization
+    outs:
+      - data/optimization_src
+      - artifacts/optimizer_config_src.json
+    metrics:
+      - reports/optimization_summary_src.json:
+          cache: false
+
+  experiment_analysis:
+    cmd: python -m src.components.experiment_analysis
+    deps:
+      - data/optimization_src
+      - data/campaign_simulation_src
+      - src/components/experiment_analysis.py
+    params:
+      - base.seed
+      - optimization
+      - experiments
+    outs:
+      - data/experiments_src
+      - artifacts/experiment_config_src.json
+    metrics:
+      - reports/experiments_summary_src.json:
+          cache: false
+
+  prediction_export:
+    cmd: python -m src.components.prediction_export
+    deps:
+      - data/processed_src
+      - artifacts/churn_pipeline_src.pkl
+      - src/components/prediction_export.py
+    params:
+      - model.name
+      - model.version
+      - model.threshold
+    outs:
+      - data/predictions_src

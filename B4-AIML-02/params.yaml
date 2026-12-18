@@ -1,0 +1,91 @@
+base:
+  seed: 42
+
+ingestion:
+  test_size: 0.30
+  val_fraction: 0.50
+
+model:
+  name: "XGB tuned"
+  version: xgb_tuned_v1
+  threshold: 0.30
+  parity_atol: 0.001
+  xgb:
+    n_estimators: 418
+    max_depth: 2
+    learning_rate: 0.029994793096631372
+    subsample: 0.8976170571996461
+    colsample_bytree: 0.7581501741505976
+    min_child_weight: 8
+    reg_lambda: 0.9943613170753106
+    scale_pos_weight: 1
+    base_score: 0.5
+
+simulation:
+  p_treat: 0.5
+  multi_arm_seed_offset: 100
+  response:
+    b0: -0.2
+    monthly_charges_z: 1.5
+    fiber_no_techsupport: -2.0
+    tenure_le_6: -1.0
+  harm:
+    b0: -3.2
+    two_year: 0.9
+    tenure_over_48: 0.6
+    senior: 0.5
+  arms:
+    d10: {r: [-1.0, 1.5, -2.0, -1.0], d0: -3.4}
+    d20: {r: [0.3, 1.5, -2.0, -1.0], d0: -3.0}
+    upg: {r: [-1.0, 0.2, 2.0, -0.5], d0: -3.6}
+
+uplift:
+  two_model_lr:
+    C: 0.1
+    max_iter: 1000
+  xgb_classifier:
+    n_estimators: 200
+    max_depth: 2
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    min_child_weight: 10
+    reg_lambda: 5
+  xlearner_outcome:
+    n_estimators: 200
+    max_depth: 2
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    min_child_weight: 10
+    reg_lambda: 5
+  xlearner_effect:
+    n_estimators: 150
+    max_depth: 2
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    min_child_weight: 20
+    reg_lambda: 10
+  eval_top_fraction: 0.2
+
+optimization:
+  offer_cost: {d10: 100, d20: 200, upg: 150}
+  budgets: [10000, 20000, 30000, 50000]
+  inr_per_unit: 83
+  margin: 0.25
+  horizon_months: 12
+  tenure_months_slope: 0.2
+  max_months: 30
+  shrink: 0.8
+  uplift_safety_margin: 0.01
+  solver_time_limit: 120
+
+experiments:
+  primary_budget: 30000
+  replications: 500
+  bootstrap_resamples: 2000
+  seed_offsets:
+    pilot: 10
+    strategies: 20
+    repeats: 30
